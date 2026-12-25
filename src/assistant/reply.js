@@ -1,4 +1,4 @@
-import { groupByDocument, HANDOVER_TOOL } from './request.js';
+import { groupByDocument, HANDOVER_TOOL, SEARCH_TOOL } from './request.js';
 
 const FINISHED = ['end_turn', 'tool_use'];
 
@@ -27,18 +27,24 @@ const isMissingSpace = (before, after) => ENDS_WITH_LETTER.test(before) && START
 
 const partsOf = (content, groups) => content
   .filter(({ type, text }) => type === 'text' && text !== '')
+  // Asked for plain sentences, the model still puts an asterisked word in now and then.
+  .map(({ text, citations }) => ({ text: text.replaceAll('**', ''), citations }))
   .map(({ text, citations }, index, blocks) => ({
     text: index > 0 && isMissingSpace(blocks[index - 1].text, text) ? ` ${text}` : text,
     sources: sourcesOf(citations, groups),
   }));
 
-const handoverIn = (content) => {
-  const call = content.find(({ type, name }) => type === 'tool_use' && name === HANDOVER_TOOL);
+/** Returns what the model wrote for a tool, or null when it did not use it. */
+const writtenFor = (content, tool, field) => {
+  const call = content.find(({ type, name }) => type === 'tool_use' && name === tool);
   if (!call) return null;
-  const { pytanie: question } = call.input;
-  if (typeof question !== 'string' || question.trim() === '') throw new UnusableReplyError('a handover without a question');
-  return question.trim();
+  const text = call.input[field];
+  if (typeof text !== 'string' || text.trim() === '') throw new UnusableReplyError(`${tool} without a word`);
+  return text.trim();
 };
+
+/** What to look for once more, or null when the model has answered. */
+export const readSearch = ({ content, stop_reason: stopReason }) => (stopReason === 'tool_use' ? writtenFor(content, SEARCH_TOOL, 'czego') : null);
 
 const outcomeOf = (parts, handover) => {
   if (handover) return 'handedOver';
@@ -53,7 +59,7 @@ const outcomeOf = (parts, handover) => {
 export const readReply = ({ content, stop_reason: stopReason }, passages) => {
   if (!FINISHED.includes(stopReason)) throw new UnusableReplyError(`stop reason ${stopReason}`);
   const parts = partsOf(content, groupByDocument(passages));
-  const handover = handoverIn(content);
+  const handover = writtenFor(content, HANDOVER_TOOL, 'pytanie');
   if (!parts.length && !handover) throw new UnusableReplyError('an empty reply');
   return { outcome: outcomeOf(parts, handover), parts, handover };
 };

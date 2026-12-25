@@ -69,7 +69,7 @@ export const RULES = [
     paragraphs: [
       'Reklamację przyjmujemy na miejscu, mailem albo listem. Klient podaje numer umowy i opisuje, co było nie tak.',
       'Na reklamację odpowiada kierownik w ciągu 14 dni od jej otrzymania.',
-      'Jeżeli sprzęt nie działał z naszej winy, oddajemy pieniądze za cały czas, w którym nie dało się go używać, i nie pobieramy opłaty za jego odbiór.',
+      'Jeżeli zepsuł się z przyczyn technicznych, a my nie wymieniliśmy go w ciągu 4 godzin roboczych, oddajemy pieniądze za niewykorzystany czas i nie pobieramy opłaty za odbiór.',
       'Nie obiecuj klientowi wyniku reklamacji. Przyjmij zgłoszenie, wpisz datę i przekaż je kierownikowi tego samego dnia.',
     ],
   },
@@ -78,7 +78,7 @@ export const RULES = [
     title: 'Dane klientów',
     version: 'obowiązuje od 1 marca 2026',
     paragraphs: [
-      'Do umowy wpisujemy imię i nazwisko, adres, numer telefonu oraz serię i numer dokumentu. O nic więcej nie pytamy.',
+      'Do umowy wpisujemy imię i nazwisko, adres, numer telefonu oraz serię i numer dokumentu. Od firmy bierzemy też NIP, a przy podnośniku numer zaświadczenia UDT. O nic więcej nie pytamy.',
       'Umowy trzymamy w zamykanej szafie w biurze przez 6 lat, potem je niszczymy.',
       'Nie podajemy nikomu przez telefon, kto co wynajął, także gdy dzwoni ktoś z rodziny klienta albo z jego firmy.',
       'Gdy klient prosi o wgląd w swoje dane albo o ich usunięcie, zapisz prośbę i przekaż ją kierownikowi tego samego dnia.',

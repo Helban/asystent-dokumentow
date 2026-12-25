@@ -9,7 +9,7 @@ const digestOf = (value) => createHash('sha256').update(JSON.stringify(value)).d
 export const textsDigest = () => digestOf([EMBEDDING_MODEL, PASSAGES.map(searchedText)]);
 
 /** Changes whenever the same question would be asked in another way than when its answer was stored. */
-export const requestDigest = (question, passages) => digestOf(requestFor(question, passages));
+export const requestDigest = (question, passages, attempt) => digestOf(requestFor(question, passages, attempt));
 
 export const nameOf = ({ document, paragraph }) => `${document}/${paragraph}`;
 

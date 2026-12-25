@@ -207,11 +207,11 @@ export const MACHINES = [
     title: 'Karta sprzętu: cykliniarka do parkietu',
     version: 'wersja 2, marzec 2026',
     paragraphs: [
-      'Taśmowa, szerokość 20 cm. Pokój 20 m² zajmuje około 4 godzin.',
+      'Walcowa, na arkusze, szerokość 20 cm. Pokój 20 m² zajmuje około 4 godzin.',
       'Szlifuje się trzy razy, papierem 40, 80 i 120. Na pokój 20 m² schodzą zwykle po dwa arkusze każdego.',
       'Krawędzie przy ścianach robi się osobną szlifierką kątową, dajemy ją bezpłatnie.',
       'Waży 75 kg, ale rozkłada się na dwie części. Po schodach niosą ją dwie osoby.',
-      'Przed szlifowaniem trzeba dobić wystające gwoździe, inaczej rwą taśmę.',
+      'Przed szlifowaniem trzeba dobić wystające gwoździe, inaczej rwą papier.',
     ],
   },
   {

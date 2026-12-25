@@ -6,9 +6,8 @@ import { problemsOf } from '../evaluation/grade.js';
 import { QUESTIONS } from '../evaluation/questions.js';
 import { ask } from '../src/assistant/ask.js';
 import { UnusableReplyError } from '../src/assistant/reply.js';
-import { findPassages } from '../src/search/find-passages.js';
 import { nameOf } from './digests.js';
-import { embed } from './embed.js';
+import { search } from './embed.js';
 
 const PARALLEL = 8;
 // USD per million tokens of the model in src/assistant/request.js.
@@ -28,21 +27,20 @@ const costOf = (usage) => (
   + usage.output_tokens * PRICES.output
 ) / 1e6;
 
-const vectors = await embed(questions.map((control) => control.ask));
-const passagesFor = new Map(questions.map((control, index) => [control.id, findPassages(control.ask, vectors[index])]));
-
-const notFound = ({ id, needs = [] }) => needs
-  .filter((name) => !passagesFor.get(id).some((passage) => nameOf(passage) === name))
+const notFound = ({ needs = [] }, passages) => needs
+  .filter((name) => !passages.some((passage) => nameOf(passage) === name))
   .map((name) => `the search did not find ${name}`);
 
 const askOnce = async (control) => {
   const startedAt = performance.now();
+  const measured = () => ({ id: control.id, ms: Math.round(performance.now() - startedAt) });
   try {
-    const { reply, usage } = await ask(client, control.ask, passagesFor.get(control.id));
-    return { id: control.id, problems: [...notFound(control), ...problemsOf(control, reply)], reply, cost: costOf(usage), ms: Math.round(performance.now() - startedAt) };
+    const { reply, passages, usages } = await ask(client, control.ask, search);
+    const cost = usages.reduce((sum, usage) => sum + costOf(usage), 0);
+    return { ...measured(), problems: [...notFound(control, passages), ...problemsOf(control, reply)], reply, searches: usages.length, cost };
   } catch (error) {
     if (!(error instanceof UnusableReplyError)) throw error;
-    return { id: control.id, problems: [error.message], reply: null, cost: 0, ms: Math.round(performance.now() - startedAt) };
+    return { ...measured(), problems: [error.message], reply: null, searches: 0, cost: 0 };
   }
 };
 
@@ -56,5 +54,5 @@ writeFileSync(new URL('../evaluation/last-run.jsonl', import.meta.url), records.
 const failed = records.filter(({ problems }) => problems.length);
 for (const { id, problems, reply } of failed) console.log(`${id}: ${problems.join('; ')} | ${reply?.parts.map(({ text }) => text).join('')}`);
 const times = records.map(({ ms }) => ms).toSorted((a, b) => a - b);
-console.log(`${records.length - failed.length} of ${records.length} pass, ${records.reduce((sum, { cost }) => sum + cost, 0).toFixed(3)} USD, median ${times[Math.floor(times.length / 2)]} ms, slowest ${times.at(-1)} ms`);
+console.log(`${records.length - failed.length} of ${records.length} pass, ${records.filter(({ searches }) => searches === 2).length} searched twice, ${records.reduce((sum, { cost }) => sum + cost, 0).toFixed(3)} USD, median ${times[Math.floor(times.length / 2)]} ms, slowest ${times.at(-1)} ms`);
 process.exitCode = failed.length ? 1 : 0;

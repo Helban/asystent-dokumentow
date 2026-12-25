@@ -1,5 +1,4 @@
-import { DOCUMENTS } from '../documents/index.js';
-import { SAMPLE_QUESTIONS } from '../domain/sample-questions.js';
+import { SHELVES } from '../documents/index.js';
 import { answerQuestion } from './questions.js';
 import { ApiError, json } from './responses.js';
 
@@ -24,8 +23,8 @@ const requireSameOrigin = (request) => {
   if (request.headers.get('Origin') !== new URL(request.url).origin) throw new ApiError(403, 'badRequest');
 };
 
-/** What the page starts with: every document the assistant answers from, and questions to begin with. */
-const showLibrary = () => json({ documents: DOCUMENTS, samples: SAMPLE_QUESTIONS });
+/** Every document the assistant answers from. */
+const showLibrary = () => json({ shelves: SHELVES });
 
 const showSiteKey = ({ env }) => json({ siteKey: env.TURNSTILE_SITE_KEY });
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { after, before, beforeEach, test } from 'node:test';
 import { SAMPLE_QUESTIONS } from '../../src/domain/sample-questions.js';
-import { DOCUMENTS } from '../../src/documents/index.js';
+import { SHELVES } from '../../src/documents/index.js';
 import { OUTAGE } from './mock-ai.js';
 import { ask, CHECK_KEY, openLibrary, ORIGIN, QUESTION, startServer } from './server.js';
 import { citedText, modelReply, startStandIns } from './stand-ins.js';
@@ -105,9 +105,8 @@ test('what is not a question is refused before anything else', async () => {
   assert.equal(standIns.calls.turnstile.length, 0);
 });
 
-test('the page gets every document and the offered questions', async () => {
-  const { answer } = await openLibrary(server);
-  assert.deepEqual(answer, { documents: DOCUMENTS, samples: SAMPLE_QUESTIONS });
+test('the page gets every document', async () => {
+  assert.deepEqual((await openLibrary(server)).answer, { shelves: SHELVES });
 });
 
 test('answers carry the security headers and unknown addresses are 404', async () => {

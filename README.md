@@ -1,9 +1,18 @@
 # asystent-dokumentow
 
-An assistant that answers questions from a company's own documents, in Polish. Every answer shows the paragraph it rests
-on. When the documents do not hold the answer, the question goes to a person instead of being guessed.
+An assistant that answers an employee's question from the company's own documents, in Polish, and opens the paragraph the
+answer comes from. When the documents do not hold the answer, it says so and words the question for the manager.
 
-The company, Wypożyczalnia Borsuk (a tool rental), and all its documents are invented.
+The company, Wypożyczalnia Borsuk (a tool rental), and its 39 documents are invented.
+
+## How an answer is made
+
+1. The question becomes a vector (`bge-m3` on Workers AI). The search takes the 8 paragraphs closest in meaning and the 4 that
+   share the most words with it, together with the paragraphs beside them.
+2. Claude Sonnet 5.6 gets those paragraphs, not the library, and answers with citations.
+3. When something is missing, the model may search once more in its own words ("generator" becomes "agregat prądotwórczy"),
+   and is then asked again with everything found.
+4. The server checks every source against the documents. A text without a source is not reported as an answer.
 
 ## Run
 
@@ -11,43 +20,49 @@ Needs an official Node.js build, 24.11 or later. The `nodejs` package of Ubuntu 
 TypeScript support and cannot load `cloudflare.config.ts`.
 
     npm ci
-    npm run dev           # local Worker with static files, http://localhost:5173
+    npm run dev           # http://localhost:5173, the search asks Workers AI (`npx cf auth login` once)
     npm test              # logic, plain node
-    npm run test:worker   # builds, then runs the real Worker against stand-ins for the Claude API and Turnstile
+    npm run test:worker   # the real Worker, with stand-ins for the Claude API, Workers AI and Turnstile
+    npm run test:browser  # the page in Chromium (`npx playwright install chromium` once)
     npm run lint
 
-Two scripts ask the real model and cost money, about 0.15 and 0.05 USD a run. Both need `ANTHROPIC_API_KEY`:
+After a change of the documents or the instructions, in this order. The last two need `ANTHROPIC_API_KEY` and cost about 0.05
+and 0.55 USD:
 
+    node scripts/save-vectors.js                       # vectors of the paragraphs
+    node scripts/save-answers.js                       # answers to the questions the page offers
     node scripts/evaluate.js [repeats] [question id]   # the control questions, exit code 1 when one fails
-    node scripts/save-answers.js                       # stores new answers to the questions the page offers
 
 ## Map
 
-- `src/api/` requests in, answers out: routes, the check that a visitor is a person.
-- `src/assistant/` the model: what it is asked (`request.js`), what is accepted from it (`reply.js`).
-- `src/domain/` documents, roles, offered questions and their stored answers. No platform objects.
-- `src/limits/` how many questions one address and everybody may ask in a day.
-- `evaluation/` control questions with the expected source and facts, and the rules that grade a reply.
-- `test/unit/`, `test/worker/` node:test files.
-- `scripts/` developer tooling.
+- `public/` the page: `js/app.js` starts it, `answer-view.js` and `library-view.js` draw the two halves.
+- `src/documents/` the library, one file per shelf.
+- `src/search/` search by meaning, by words, and what is taken from both.
+- `src/assistant/` what the model is asked (`request.js`), the one or two tries (`ask.js`), what is accepted (`reply.js`).
+- `src/api/`, `src/limits/` requests, the check that a visitor is a person, daily limits.
+- `src/domain/` the offered questions and their stored answers.
+- `evaluation/` control questions with the expected paragraphs and facts, and the rules that grade a reply.
+- `scripts/` developer tooling. `test/unit/`, `test/worker/`, `test/browser/` node:test files.
 
 ## Business rules
 
-- A document the asker may not read is never sent to the model, so no wording of a question can bring it into an answer.
-- What counts as an answer is decided by its sources, not by its wording: a text without one is reported as `noSource`. This
-  holds for the whole reply. Inside an answer every piece carries its own sources, and a piece without one is the model's own
-  words, so the page has to show the difference.
-- Paragraphs are counted from 0: `regulamin`, paragraph 3 is § 4.
-- A source is a numbered paragraph returned by the citations of the Claude API. The model does not type it.
-- The offered questions are answered from stored replies, free of charge and also past the daily limit. The replies are the
-  model's own words, untouched. A test fails when a document or the instructions change and the replies were not renewed.
-- The role comes from the page, because this is a demo without accounts. In a real deployment it has to come from the login.
+- A source is a paragraph returned by the citations of the Claude API and checked by the server. The model does not type it.
+- On the page only the pieces with a source are marked. The rest is the model's own words, such as a calculation.
+- The offered questions are answered from stored replies, free of charge and also past the daily limit. They are the model's
+  own words, untouched. A test fails when the documents or the instructions change and the replies were not renewed.
+- Paragraphs are counted from 0 in the code: `regulamin`, paragraph 3 is § 4.
+
+## Limits of this demo
+
+- Everybody sees every document. There are no accounts, so there is no filtering by who asks.
+- Each question stands alone, the assistant does not remember the previous one.
+- The question for the manager is only shown, not sent anywhere.
+- All vectors are compared one by one, which is fine for a few thousand paragraphs. Beyond that they belong in a vector index.
 
 ## Traps
 
-- All documents of a role go with every question (about 6,500 tokens, cached for five minutes). That fits a few dozen
-  pages. Thousands of files need a search step before the model.
-- The model has to be told who asks. Without it a manager was given the limits of the front desk.
-- The model sometimes leaves out the space where a quotation begins, `reply.js` puts it back.
+- Questions written by the author of the documents flatter the search: it found 38 of 38 of ours and 29 of 34 of somebody
+  else's. The second search came from that measurement.
 - A control question can pass on a lenient pattern: "nie" is also inside "zaświadczenie". `test/unit/grade.test.js` holds wrong
-  answers that must be caught, so add one there with every new question. Read `evaluation/last-run.jsonl` after a change.
+  answers that must be caught, so add one there with every new question.
+- The model sometimes leaves out the space where a quotation begins, or adds asterisks. `reply.js` repairs both.

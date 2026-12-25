@@ -15,10 +15,12 @@ export const STORED_ANSWERS = [
       "uszkodzenia/0",
       "uszkodzenia/1",
       "uszkodzenia/2",
+      "reklamacje/1",
+      "reklamacje/2",
+      "reklamacje/3",
       "cennik-2026/1",
       "cennik-2026/2",
       "cennik-2026/3",
-      "cennik-2025/0",
       "cennik-2025/1",
       "cennik-2025/2",
       "cennik-2025/3",
@@ -26,16 +28,17 @@ export const STORED_ANSWERS = [
       "mlot/2",
       "mlot/3"
     ],
-    "digest": "67b5c4a1441e8f44375b71b656539470b2c2bff40e769df127254fc4aac6909c",
+    "isLastTry": false,
+    "digest": "d36f3d2aa67aadfcef8a4937006220fdb57267ab021bec96d918c9915fdd0c01",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Klient dopłaca 60 zł, jeśli chodzi o młot wyburzeniowy 15 kg. Zwrot ",
+          "text": "Dopłaca 60 zł, jeśli chodzi o młot wyburzeniowy 15 kg. ",
           "sources": []
         },
         {
-          "text": "spóźniony o więcej niż 60 minut, ale nie więcej niż 4 godziny, kosztuje połowę stawki za 1 dobę z cennika",
+          "text": "Zwrot spóźniony o więcej niż 60 minut, ale nie więcej niż 4 godziny, kosztuje połowę stawki za 1 dobę z cennika",
           "sources": [
             {
               "document": "regulamin",
@@ -94,7 +97,8 @@ export const STORED_ANSWERS = [
       "zgrzewarka/2",
       "zgrzewarka/3"
     ],
-    "digest": "6ddd5ace57903913d5727a1e0c3c159d747e8814de7d4660f677f46329afad63",
+    "isLastTry": false,
+    "digest": "f7214ce09cb1b34ebf53780e28bb39c51627651de5a47c4e26dce117a68c3188",
     "reply": {
       "outcome": "answered",
       "parts": [
@@ -103,7 +107,7 @@ export const STORED_ANSWERS = [
           "sources": []
         },
         {
-          "text": "wypompowuje do 250 litrów na minutę, a zalaną piwnicę 50 m² z wodą po kostki opróżnia w około 20 minut",
+          "text": "wypompowuje do 250 litrów na minutę",
           "sources": [
             {
               "document": "pompa",
@@ -112,7 +116,20 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", więc przy większej powierzchni lub głębszej wodzie potrwa to dłużej. Uprzedź klienta, że pompa ",
+          "text": ". ",
+          "sources": []
+        },
+        {
+          "text": "Zalaną piwnicę 50 m² z wodą po kostki opróżnia w około 20 minut",
+          "sources": [
+            {
+              "document": "pompa",
+              "paragraph": 0
+            }
+          ]
+        },
+        {
+          "text": ", więc przy większej powierzchni lub głębszej wodzie uprzedź, że potrwa to dłużej. Dopytaj, co jest w wodzie, bo pompa ",
           "sources": []
         },
         {
@@ -147,10 +164,11 @@ export const STORED_ANSWERS = [
       "cennik-2026/4",
       "cennik-2026/5",
       "cennik-2026/6",
-      "cennik-2026/7",
       "cennik-2026/10",
       "cennik-2026/11",
       "cennik-2026/12",
+      "cennik-2026/13",
+      "cennik-2026/14",
       "cennik-2026/15",
       "cennik-2026/16",
       "cennik-2026/17",
@@ -163,16 +181,17 @@ export const STORED_ANSWERS = [
       "mlot/3",
       "mlot/4"
     ],
-    "digest": "0d900eee8109f053afddaa27e4923b59a56e14836282e591537ffbaf4d52c115",
+    "isLastTry": false,
+    "digest": "2f8d24eff6be4cf4f216684d007656ef1bc5f23aad96f09615a14aa2bad6e544",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Obowiązuje go stawka z cennika 2025, czyli ",
+          "text": "Klienta obowiązuje stawka ",
           "sources": []
         },
         {
-          "text": "115 zł za dobę i 700 zł kaucji za agregat prądotwórczy 5 kW",
+          "text": "115 zł za dobę za agregat prądotwórczy 5 kW, z kaucją 700 zł",
           "sources": [
             {
               "document": "cennik-2025",
@@ -181,7 +200,7 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ". Jego umowa jest z 20 lutego, a ",
+          "text": ". Wynika to z zasady, że ",
           "sources": []
         },
         {
@@ -216,14 +235,15 @@ export const STORED_ANSWERS = [
       "cennik-2026/0",
       "cennik-2026/1",
       "cennik-2026/2",
-      "cennik-2026/3",
-      "cennik-2026/4",
       "cennik-2026/5",
       "cennik-2026/6",
       "cennik-2026/7",
       "cennik-2026/8",
       "cennik-2026/9",
       "cennik-2026/10",
+      "cennik-2026/12",
+      "cennik-2026/13",
+      "cennik-2026/14",
       "cennik-2026/15",
       "cennik-2026/16",
       "cennik-2026/17",
@@ -237,11 +257,12 @@ export const STORED_ANSWERS = [
       "telefon/1",
       "telefon/2"
     ],
-    "digest": "6020f2a008b512363e7a66a6abe223f503bffefb0e3f1a5ece9e480dea6c55cf",
+    "isLastTry": true,
+    "digest": "795dffe5426cb6d2005e5fd0dc3cffc3ebbc42f663e3cafbd8a3e21f50b9c6fa",
     "reply": {
       "outcome": "handedOver",
       "parts": [],
-      "handover": "Ile kosztuje wynajem minikoparki za dobę i jaka jest kaucja? W cenniku z 2026 roku nie ma takiej pozycji. Czy w ogóle ją wynajmujemy?"
+      "handover": "Ile kosztuje wynajem minikoparki za dobę i czy mamy ją w ofercie?"
     }
   }
 ];

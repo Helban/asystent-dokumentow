@@ -3,17 +3,15 @@
 import { writeFileSync } from 'node:fs';
 import Anthropic from '@anthropic-ai/sdk';
 import { ask } from '../src/assistant/ask.js';
+import { LAST_TRY } from '../src/assistant/request.js';
 import { SAMPLE_QUESTIONS } from '../src/domain/sample-questions.js';
-import { findPassages } from '../src/search/find-passages.js';
 import { nameOf, requestDigest } from './digests.js';
-import { embed } from './embed.js';
+import { search } from './embed.js';
 
 const client = new Anthropic();
-const vectors = await embed(SAMPLE_QUESTIONS);
-const stored = await Promise.all(SAMPLE_QUESTIONS.map(async (question, index) => {
-  const passages = findPassages(question, vectors[index]);
-  const { reply } = await ask(client, question, passages);
-  return { question, passages: passages.map(nameOf), digest: requestDigest(question, passages), reply };
+const stored = await Promise.all(SAMPLE_QUESTIONS.map(async (question) => {
+  const { reply, passages, attempt } = await ask(client, question, search);
+  return { question, passages: passages.map(nameOf), isLastTry: attempt === LAST_TRY, digest: requestDigest(question, passages, attempt), reply };
 }));
 
 writeFileSync(

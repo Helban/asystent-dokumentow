@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { passageCalled } from '../../scripts/digests.js';
 import { readReply, UnusableReplyError } from '../../src/assistant/reply.js';
-import { HANDOVER_TOOL, requestFor } from '../../src/assistant/request.js';
+import { FIRST_TRY, HANDOVER_TOOL, requestFor } from '../../src/assistant/request.js';
 
 // Two documents, and of the second one only paragraphs from its middle.
 const PASSAGES = ['regulamin/3', 'cennik-2026/2', 'cennik-2026/7'].map(passageCalled);
@@ -23,14 +23,15 @@ test('a source is the paragraph of the whole document, not its place among the f
 });
 
 test('the places in a request are the ones a reply is read by', () => {
-  const { content } = requestFor('x', PASSAGES).messages[0];
+  const { content } = requestFor('x', PASSAGES, FIRST_TRY).messages[0];
   assert.deepEqual(content.slice(0, -1).map(({ title, source }) => [title, source.content.length]), [['Regulamin wypożyczalni', 1], ['Cennik wynajmu 2026', 2]]);
   assert.equal(content.at(-1).text, 'Pytanie:\nx');
 });
 
-test('words that ran together where a quotation begins are parted, and nothing else is', () => {
+test('words that ran together where a quotation begins are parted, asterisks go, and nothing else changes', () => {
   const textOf = (...pieces) => read(pieces.map((piece) => text(piece, citation(0, 0)))).parts.map((part) => part.text).join('');
   assert.equal(textOf('Wyślij wezwanie, bo', 'po 7 dniach'), 'Wyślij wezwanie, bo po 7 dniach');
+  assert.equal(textOf('**Zapłaci 65 zł**', ', razem'), 'Zapłaci 65 zł, razem');
   assert.equal(textOf('dopłata', ' ósma', ', czyli ', '60 zł', '.'), 'dopłata ósma, czyli 60 zł.');
 });
 

@@ -38,4 +38,9 @@ export default defineConfig([
     languageOptions: { globals: { ...globals.node } },
     rules: { 'max-lines-per-function': 'off', 'no-console': 'off' },
   },
+  {
+    // Functions given to `evaluate` run in the page.
+    files: ['test/browser/**/*.js'],
+    languageOptions: { globals: { ...globals.browser } },
+  },
 ]);
