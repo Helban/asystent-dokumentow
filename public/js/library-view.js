@@ -11,9 +11,10 @@ const nameOnShelf = (title) => {
 
 /** Moves the text within the sheet only. The page itself stays where the visitor is reading. */
 const scrollToCited = (sheet) => {
-  const first = sheet.querySelector('.cited');
-  const distance = first ? first.getBoundingClientRect().top - sheet.getBoundingClientRect().top : 0;
-  sheet.scrollTop = Math.max(0, sheet.scrollTop + distance - sheet.clientHeight / 3);
+  sheet.scrollTop = 0;
+  const first = sheet.querySelector('.cited')?.getBoundingClientRect();
+  const { top, bottom } = sheet.getBoundingClientRect();
+  if (first && first.bottom > bottom) sheet.scrollTop = first.top - top - sheet.clientHeight / 3;
 };
 
 /**
@@ -44,9 +45,10 @@ export const createLibraryView = (sheet, shelves, goToAnswer) => {
     const ways = [backToList];
     if (cited.length) ways.push(button(TEXTS.backToAnswer, goToAnswer, { className: 'back to-answer' }));
     sheet.replaceChildren(
-      element('p', { className: 'ways' }, ...ways),
-      element('h2', {}, title),
-      element('p', { className: 'version' }, version),
+      element('div', { className: 'sheet-head' },
+        element('p', { className: 'ways' }, ...ways),
+        element('h2', {}, title),
+        element('p', { className: 'version' }, version)),
       element('ol', { className: 'paragraphs' }, ...paragraphs.map((text, index) => paragraphView(text, cited.includes(index)))),
     );
     scrollToCited(sheet);

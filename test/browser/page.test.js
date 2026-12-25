@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { after, afterEach, before, beforeEach, test } from 'node:test';
 import { chromium } from 'playwright';
 import { startServer } from '../worker/server.js';
-import { modelReply, startStandIns } from '../worker/stand-ins.js';
+import { modelReply, replyCiting, startStandIns } from '../worker/stand-ins.js';
 
 // Turnstile lets no automated browser through, so its script is replaced by one that hands out the token of a person.
 const TURNSTILE = "window.turnstile = { render: (area, { callback }) => { setTimeout(callback, 0, 'human'); return 'w'; }, remove() {} };";
@@ -49,16 +49,22 @@ test('a click on an offered question gives the answer and opens its source at th
   assert.match(await page.locator('#sheet .cited').innerText(), /^§ 4\./);
 });
 
-test('another source opens the other document, and the cited place is in sight', async () => {
+test('another source opens the other document', async () => {
   await sample(2).click();
   await page.getByRole('button', { name: /^Cennik wynajmu 2025/ }).click();
   assert.match(await page.locator('#sheet h2').innerText(), /2025/);
   await page.getByRole('button', { name: /^Cennik wynajmu 2026/ }).click();
   assert.match(await page.locator('#sheet h2').innerText(), /2026/);
-  assert.ok(await page.locator('#sheet .cited').first().evaluate((cited) => {
-    const { top, bottom } = cited.getBoundingClientRect();
-    return top >= 0 && bottom <= document.documentElement.clientHeight;
-  }));
+});
+
+test('a cited place far down a document is in sight, below the title of the document', async () => {
+  standIns.replies.anthropic = replyCiting('Weekend: odbiór');
+  await askOwn('Ile kosztuje weekend, odbiór w piątek i zwrot w poniedziałek?');
+  await page.locator('.sources').waitFor();
+  const [title, cited, sheet] = await Promise.all(['#sheet h2', '#sheet .cited', '#sheet'].map((part) => page.locator(part).boundingBox()));
+  assert.ok(title.y >= sheet.y, 'the title has moved out of the sheet');
+  assert.ok(cited.y >= title.y + title.height, 'the cited place is under the title');
+  assert.ok(cited.y + cited.height <= sheet.y + sheet.height, 'the cited place is below the edge');
 });
 
 test('a question without an answer shows what to pass on, and the list of documents instead of the last source', async () => {

@@ -69,13 +69,16 @@ form label { display: block; margin-bottom: 0.375rem; font-weight: 650; }
 .for-manager h3 { font-size: 1rem; font-weight: 650; }
 .waiting { color: var(--quiet); }
 
-.sheet { position: sticky; top: 1.5rem; align-self: start; min-height: min(34rem, calc(100vh - 3rem)); max-height: calc(100vh - 3rem); overflow-y: auto; padding: 2.25rem 2.5rem 2.5rem; background: #fff; box-shadow: 0 1.25rem 2.25rem -1.5rem #1f4a3a80; }
+.sheet { position: sticky; top: 1.5rem; align-self: start; min-height: min(34rem, calc(100vh - 3rem)); max-height: calc(100vh - 3rem); overflow-y: auto; padding: 0 2.5rem 2.5rem; background: #fff; box-shadow: 0 1.25rem 2.25rem -1.5rem #1f4a3a80; }
+/* Stays while the text moves under it: a marked paragraph means little without the name of its document. */
+.sheet-head { position: sticky; top: 0; padding: 1.75rem 0 0.625rem; background: #fff; }
+.sheet > h2 { padding-top: 2.25rem; }
 .sheet h2 { font-size: 1.5625rem; line-height: 1.2; font-weight: 720; letter-spacing: -0.012em; }
 .sheet .version { color: var(--quiet); }
-.ways { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 1.25rem; }
+.ways { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-bottom: 0.625rem; }
 .to-answer { display: none; }
 .sheet .back { padding: 0.25rem 0; border: 0; background: none; color: var(--forest); text-decoration: underline; text-underline-offset: 0.25em; }
-.paragraphs li { margin-top: 0.875rem; scroll-margin: 6rem; }
+.paragraphs li { margin-top: 0.875rem; }
 .paragraphs .cited span { background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 0 / 100% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; box-shadow: 0 0 0 0.25rem var(--marker); }
 .shelf { margin-top: 1.375rem; }
 .shelf h3 { font-size: 1.0625rem; font-weight: 700; }
@@ -93,7 +96,9 @@ footer a { color: var(--forest); text-underline-offset: 0.2em; }
   .sign { padding: 0.625rem 1rem; }
   main { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 1.5rem 1rem; }
   h1 { font-size: 1.75rem; }
-  .sheet { position: static; min-height: 0; max-height: none; padding: 1.375rem 1.25rem 1.625rem; }
+  .sheet { position: static; min-height: 0; max-height: none; padding: 0 1.25rem 1.625rem; }
+  .sheet-head { position: static; padding-top: 1.25rem; }
+  .sheet > h2 { padding-top: 1.375rem; }
   .to-answer { display: block; }
   .shelf ul { columns: 1; }
   .shelf button { padding: 0.5rem 0; }
