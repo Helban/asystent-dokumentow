@@ -123,3 +123,10 @@ test('answers carry the security headers and unknown addresses are 404', async (
   assert.equal(headers.get('Cache-Control'), 'no-store');
   assert.equal((await server.fetch(`${ORIGIN}/api/none`)).status, 404);
 });
+
+test('plain http goes to https, and only the public address may be found', async () => {
+  const plain = await server.fetch(`${ORIGIN.replace('https', 'http')}/`, { redirect: 'manual' });
+  assert.deepEqual([plain.status, plain.headers.get('Location')], [308, `${ORIGIN}/`]);
+  const robotsOf = async (origin) => (await server.fetch(`${origin}/`)).headers.get('X-Robots-Tag');
+  assert.deepEqual([await robotsOf(ORIGIN), await robotsOf('https://try.asystent.test')], [null, 'noindex']);
+});

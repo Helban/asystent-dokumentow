@@ -2,7 +2,8 @@ import { createTestServer } from '@cloudflare/test-server';
 import { bindings } from 'cf/config';
 import { MOCK_AI } from './mock-ai.js';
 
-export const ORIGIN = 'https://asystent.test';
+export const PUBLIC_HOST = 'asystent.test';
+export const ORIGIN = `https://${PUBLIC_HOST}`;
 export const CHECK_KEY = 'the key of our own check';
 export const QUESTION = 'Ile kosztuje zwrot spóźniony o trzy godziny?';
 
@@ -15,9 +16,11 @@ export const startServer = async ({ services, limits = {}, checkKey = CHECK_KEY 
       projectDir: './',
       envOverrides: {
         AI: bindings.worker({ worker: MOCK_AI.name }),
+        PUBLIC_HOST: bindings.text(PUBLIC_HOST),
         LIMITS: bindings.json({ ...LIMITS, ...limits }),
         TIMEOUTS_MS: bindings.json({ turnstile: 500, model: 1000 }),
         CHECK_KEY: bindings.text(checkKey),
+        TURNSTILE_SITE_KEY: bindings.text('1x00000000000000000000AA'),
         TURNSTILE_SECRET: bindings.text('test'),
         TURNSTILE_URL: bindings.text(services.turnstile),
         ANTHROPIC_API_KEY: bindings.text('test'),
