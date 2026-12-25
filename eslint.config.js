@@ -40,7 +40,7 @@ export default defineConfig([
   },
   {
     // Functions given to `evaluate` run in the page.
-    files: ['test/browser/**/*.js'],
+    files: ['test/browser/**/*.js', 'scripts/weekly-check.js'],
     languageOptions: { globals: { ...globals.browser } },
   },
 ]);

@@ -1,5 +1,7 @@
 # asystent-dokumentow
 
+https://asystent.helban.dev, in Polish.
+
 An assistant that answers an employee's question from the company's own documents, in Polish, and opens the paragraph the
 answer comes from. When the documents do not hold the answer, it says so and words the question for the manager.
 
@@ -26,6 +28,7 @@ TypeScript support and cannot load `cloudflare.config.ts`.
     npm run test:worker   # the real Worker, with stand-ins for the Claude API, Workers AI and Turnstile
     npm run test:browser  # the page in Chromium (`npx playwright install chromium` once)
     npm run lint
+    npm run deploy        # needs `npx cf auth login` once and the secrets named in cloudflare.config.ts
 
 After a change of the documents or the instructions, in this order. The last two need `ANTHROPIC_API_KEY` and cost about 0.05
 and 0.55 USD:
@@ -33,6 +36,9 @@ and 0.55 USD:
     node scripts/save-vectors.js                       # vectors of the paragraphs
     node scripts/save-answers.js                       # answers to the questions the page offers
     node scripts/evaluate.js [repeats] [question id]   # the control questions, exit code 1 when one fails
+
+`npx cf deploy --mode check` puts a version on an address of its own, where Turnstile lets programs through. Then
+`node scripts/check-live.js <address> [question ...]`.
 
 ## Map
 
@@ -43,7 +49,7 @@ and 0.55 USD:
 - `src/api/`, `src/limits/` requests, the check that a visitor is a person, daily limits.
 - `src/domain/` the offered questions and their stored answers.
 - `evaluation/` control questions with the expected paragraphs and facts, and the rules that grade a reply.
-- `scripts/` developer tooling. `test/unit/`, `test/worker/`, `test/browser/` node:test files.
+- `scripts/` developer tooling, and `weekly-check.js`, which tells whether the public page still works for a visitor. `test/unit/`, `test/worker/`, `test/browser/` node:test files.
 
 ## Business rules
 
