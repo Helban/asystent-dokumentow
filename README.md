@@ -8,7 +8,7 @@ The company, Wypożyczalnia Borsuk (a tool rental), and its 39 documents are inv
 ## How an answer is made
 
 1. The question becomes a vector (`bge-m3` on Workers AI). The search takes the 8 paragraphs closest in meaning and the 4 that
-   share the most words with it, together with the paragraphs beside them.
+   share the most words with it, together with the paragraphs beside them. The safety rules (`plac`) always go along.
 2. Claude Sonnet 5.6 gets those paragraphs, not the library, and answers with citations.
 3. When something is missing, the model may search once more in its own words ("generator" becomes "agregat prądotwórczy"),
    and is then asked again with everything found.
@@ -71,4 +71,6 @@ and 0.55 USD:
   answers that must be caught, so add one there with every new question.
 - About one reply in a hundred loses a source: the API drops a citation the model wrote wrongly, without a word. `reply.js`
   knows it by two unsourced pieces side by side, and `ask.js` asks again.
+- Accidents need the company's own rules in the documents. Without them the model gave first aid advice from general knowledge,
+  next to a real source, which made it look like a rule of the company.
 - The model sometimes leaves out the space where a quotation begins, or adds asterisks. `reply.js` repairs both.

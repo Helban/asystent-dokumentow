@@ -24,9 +24,10 @@ const together = (some, others) => PASSAGES.filter((passage) => some.includes(pa
 const withKnownPart = async (client, request, message) => {
   const call = callWithoutKnownPart(message);
   if (!call) return [message];
-  const known = await send(client, requestForKnownPart(request, message, call));
+  const replies = await sendWhole(client, requestForKnownPart(request, message, call));
+  const known = replies.at(-1);
   const isWhole = known.stop_reason === 'end_turn';
-  return [message, { ...known, content: [...known.content, call], stop_reason: isWhole ? message.stop_reason : known.stop_reason }];
+  return [message, ...replies.slice(0, -1), { ...known, content: [...known.content, call], stop_reason: isWhole ? message.stop_reason : known.stop_reason }];
 };
 
 /**

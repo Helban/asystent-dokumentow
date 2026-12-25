@@ -86,6 +86,25 @@ test('an own question goes through the check to the model', async () => {
   assert.equal(await page.locator('.sources button').textContent(), 'Regulamin wypożyczalni, § 4');
 });
 
+test('a browser from early 2023 can ask an own question too', async () => {
+  // What iOS 16.4 and Firefox 115 have not got.
+  await page.addInitScript(() => {
+    delete Promise.withResolvers;
+    delete Intl.Segmenter;
+  });
+  await page.reload();
+  await askOwn(OWN_QUESTION);
+  await page.locator('.sources').waitFor();
+  assert.notEqual(await page.locator('.reply strong').innerText(), '');
+});
+
+test('the first sentence alone stands out, and a number with a unit does not end it', async () => {
+  standIns.replies.anthropic = () => modelReply([citedText('Płaci 130 zł. za dobę. Od 3 dób taniej.', 0, 0)]);
+  await askOwn(OWN_QUESTION);
+  await page.locator('.sources').waitFor();
+  assert.equal((await page.locator('.reply strong').innerText()).replaceAll('\u00a0', ' '), 'Płaci 130 zł. za dobę.');
+});
+
 test('what the model writes is shown as text', async () => {
   standIns.replies.anthropic = () => modelReply([{ type: 'text', text: '<img src=x onerror=alert(1)>', citations: null }]);
   await askOwn(OWN_QUESTION);

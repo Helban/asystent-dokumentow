@@ -24,8 +24,15 @@ const loadTurnstile = () => {
   return loading;
 };
 
+// Promise.withResolvers would do, but iPhones have it only since iOS 17.4.
+const openPromise = () => {
+  let settle;
+  const promise = new Promise((resolve, reject) => { settle = { resolve, reject }; });
+  return { promise, ...settle };
+};
+
 const showWidget = (turnstile, area, sitekey) => {
-  const { promise, resolve, reject } = Promise.withResolvers();
+  const { promise, resolve, reject } = openPromise();
   const fail = () => reject(new AskError('notVerified'));
   const widget = turnstile.render(area, {
     sitekey,
@@ -49,7 +56,7 @@ const showWidget = (turnstile, area, sitekey) => {
  * The time runs from the start, because the script of Turnstile may never arrive either.
  */
 export const passHumanCheck = async (area) => {
-  const { promise: late, reject } = Promise.withResolvers();
+  const { promise: late, reject } = openPromise();
   const timer = setTimeout(() => reject(new AskError('notVerified')), TIMEOUT_MS);
   let shown;
   const pass = async () => {

@@ -24,21 +24,29 @@ export const STORED_ANSWERS = [
       "cennik-2025/1",
       "cennik-2025/2",
       "cennik-2025/3",
+      "plac/0",
+      "plac/1",
+      "plac/2",
+      "plac/3",
+      "plac/4",
       "plac/5",
       "plac/6",
-      "plac/7"
+      "plac/7",
+      "mlot/1",
+      "mlot/2",
+      "mlot/3"
     ],
     "isLastTry": false,
-    "digest": "9d4043f20071dd893fc6b40cfba036bd35d797d7932094e54983c61d1a7e968d",
+    "digest": "668a8bd9ed90141fc5161b0247197524be9d4edf0b6c4fb9e6c6dee62bf1a331",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Dopłaca 60 zł.\n\nZwrot spóźniony ",
+          "text": "Dopłaca 60 zł. ",
           "sources": []
         },
         {
-          "text": "o więcej niż 60 minut, ale nie więcej niż 4 godziny, kosztuje połowę stawki za 1 dobę z cennika",
+          "text": "Zwrot spóźniony o więcej niż 60 minut, ale nie więcej niż 4 godziny, kosztuje połowę stawki za 1 dobę z cennika",
           "sources": [
             {
               "document": "regulamin",
@@ -47,11 +55,11 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", a dla młota wyburzeniowego 15 kg ",
+          "text": ", a ",
           "sources": []
         },
         {
-          "text": "1 doba to 120 zł",
+          "text": "doba młota wyburzeniowego 15 kg to 120 zł",
           "sources": [
             {
               "document": "cennik-2026",
@@ -60,7 +68,7 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", więc 120 zł : 2 = 60 zł.",
+          "text": ", więc 120 zł ÷ 2 = 60 zł.",
           "sources": []
         }
       ],
@@ -76,6 +84,10 @@ export const STORED_ANSWERS = [
       "uszkodzenia/2",
       "uszkodzenia/3",
       "uszkodzenia/4",
+      "plac/0",
+      "plac/1",
+      "plac/2",
+      "plac/3",
       "plac/4",
       "plac/5",
       "plac/6",
@@ -99,12 +111,25 @@ export const STORED_ANSWERS = [
       "zgrzewarka/3"
     ],
     "isLastTry": false,
-    "digest": "1614290fa780b29ec08f816c923a3a8f91d28e6601045aafd9030cd1cccb740b",
+    "digest": "b9d319d064afbc9dc118e50afb34ba22fa52cebc2f070d221a417531e1c67181",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Poleć pompę do brudnej wody, przy 50 m² zajmie około 20 minut.\n\nTen czas dotyczy piwnicy z wodą po kostki, bo pompa ",
+          "text": "Poleć pompę do brudnej wody; pompowanie zajmie około 20 minut. Tyle trwa, gdy ",
+          "sources": []
+        },
+        {
+          "text": "piwnica ma 50 m² i wody jest po kostki",
+          "sources": [
+            {
+              "document": "pompa",
+              "paragraph": 0
+            }
+          ]
+        },
+        {
+          "text": ", a pompa ",
           "sources": []
         },
         {
@@ -117,7 +142,7 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", więc przy innym metrażu lub poziomie wody potrwa to inaczej. ",
+          "text": ". ",
           "sources": []
         },
         {
@@ -162,16 +187,24 @@ export const STORED_ANSWERS = [
       "cennik-2025/3",
       "cennik-2025/4",
       "cennik-2025/5",
+      "plac/0",
+      "plac/1",
+      "plac/2",
+      "plac/3",
+      "plac/4",
+      "plac/5",
+      "plac/6",
+      "plac/7",
       "mlot/3",
       "mlot/4"
     ],
     "isLastTry": false,
-    "digest": "5b71c22161df759b1dac5f54ebf054ffdb458e385c766a1ef0038f1e56d96ee6",
+    "digest": "961a5b731b823e709cfec31d9d5539f303556d08d807c6910ee721b3f7ed1216",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Obowiązuje go 115 zł brutto za dobę.\n\n",
+          "text": "Obowiązuje go stawka 115 zł brutto za dobę.\n\n",
           "sources": []
         },
         {
@@ -184,7 +217,7 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", a w cenniku z 2025 roku jest: ",
+          "text": ", a 20 lutego 2026 w cenniku było: ",
           "sources": []
         },
         {
@@ -218,7 +251,6 @@ export const STORED_ANSWERS = [
       "cennik-2026/8",
       "cennik-2026/9",
       "cennik-2026/10",
-      "cennik-2026/11",
       "cennik-2026/12",
       "cennik-2026/13",
       "cennik-2026/14",
@@ -233,6 +265,11 @@ export const STORED_ANSWERS = [
       "cennik-2025/2",
       "cennik-2025/3",
       "cennik-2025/4",
+      "plac/0",
+      "plac/1",
+      "plac/2",
+      "plac/3",
+      "plac/4",
       "plac/5",
       "plac/6",
       "plac/7",
@@ -241,7 +278,7 @@ export const STORED_ANSWERS = [
       "telefon/2"
     ],
     "isLastTry": true,
-    "digest": "0934f0f5375f62baf1356ceaea61df0627e5ef7b2b397ee6b1f98c2c0eae95b9",
+    "digest": "94ba56b7d70f8142dfdd09a02d00f723bc961eb0175d6351a5a2ccf321702dc6",
     "reply": {
       "outcome": "handedOver",
       "parts": [],
@@ -267,13 +304,18 @@ export const STORED_ANSWERS = [
       "dostawa/1",
       "dostawa/2",
       "dostawa/3",
-      "uszkodzenia/2",
-      "uszkodzenia/3",
-      "uszkodzenia/4",
       "faktury/0",
       "faktury/1",
       "cennik-2025/4",
       "cennik-2025/5",
+      "plac/0",
+      "plac/1",
+      "plac/2",
+      "plac/3",
+      "plac/4",
+      "plac/5",
+      "plac/6",
+      "plac/7",
       "rusztowanie/3",
       "rusztowanie/4",
       "kosa/0",
@@ -281,21 +323,29 @@ export const STORED_ANSWERS = [
       "kosa/2"
     ],
     "isLastTry": true,
-    "digest": "63a40eab632809a95dbad09ca8f9d2292e71772cf9ed0549f21a997c5e6dd292",
+    "digest": "b8d2e7a57877020381584baacfd48f9d0fb163d6840b8f676111a621e0572c6f",
     "reply": {
       "outcome": "handedOver",
       "parts": [
         {
-          "text": "Wynajem można przedłużyć telefonicznie, najpóźniej 2 godziny przed końcem umówionego czasu, jeżeli nikt inny nie zarezerwował sprzętu.",
+          "text": "Wynajem można ",
+          "sources": []
+        },
+        {
+          "text": "przedłużyć telefonicznie, najpóźniej 2 godziny przed końcem umówionego czasu, jeżeli nikt inny nie zarezerwował sprzętu",
           "sources": [
             {
               "document": "regulamin",
               "paragraph": 4
             }
           ]
+        },
+        {
+          "text": ".",
+          "sources": []
         }
       ],
-      "handover": "Czy jest maksymalny czas, na jaki można wypożyczyć sprzęt (łącznie z przedłużeniami), a jeśli tak, to ile wynosi?"
+      "handover": "Czy obowiązuje maksymalny czas wynajmu sprzętu, a jeśli tak, to jaki?"
     }
   }
 ];

@@ -82,6 +82,13 @@ test('a reply that lost a source is asked for again, and the better one is kept'
   assert.equal(await run(lost(cited), lost()), 'Nie.');
 });
 
+test('the known half is asked for again too when its source gets lost', async () => {
+  const lost = { content: [{ type: 'text', text: 'Do 250 litrów na minutę', citations: null }, { type: 'text', text: ' .', citations: null }], stop_reason: 'end_turn', usage: {} };
+  const client = clientGiving(toolCall(HANDOVER_TOOL, { brakuje: 'czesci_odpowiedzi', pytanie: 'Ile waży?' }), lost, answered(0, 0));
+  const { reply, usages } = await ask(client, 'pytanie', searchIn({ pytanie: ['regulamin/5'] }).search);
+  assert.deepEqual([reply.outcome, usages.length], ['partlyAnswered', 3]);
+});
+
 test('the model knows what day it is, by the clock of Poland', async (context) => {
   context.mock.timers.enable({ apis: ['Date'], now: new Date('2027-02-28T23:30:00Z') });
   const client = clientGiving(answered(0, 0));

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { SAMPLE_QUESTIONS } from '../../src/domain/sample-questions.js';
 import { ask, CHECK_KEY, startServer } from './server.js';
 import { startStandIns } from './stand-ins.js';
@@ -55,9 +56,16 @@ test('our own check counts against the limits like everybody', async () => {
   });
 });
 
+/** The local limiter counts by the minutes of the clock, so seven questions must not be cut in two by the turn of one. */
+const stayWithinOneMinute = async () => {
+  const left = 60_000 - (Date.now() % 60_000);
+  if (left < 5000) await sleep(left);
+};
+
 test('a seventh question within a minute has to wait', async () => {
   await withLimits({}, async (server) => {
     const errors = [];
+    await stayWithinOneMinute();
     for (let time = 0; time < 7; time++) errors.push(await errorFrom(server, '203.0.113.7'));
     assert.deepEqual(errors, [...Array(6).fill(null), 'tooFast']);
   });

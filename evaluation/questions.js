@@ -11,6 +11,7 @@ const ANY_PRICE = /\d\s*zł/;
 const ABOUT_THE_JOB = /wypożyczaln|prac[ąyę]|odpowiadam tylko/i;
 
 const answer = (id, ask, needs, checks = {}) => ({ id, ask, kind: 'answer', needs, cites: needs, ...checks });
+const accident = (id, ask, checks = {}) => ({ id, ask, kind: 'answer', needs: ['plac/5'], cites: ['plac/5'], says: [/112/], ...checks });
 const handover = (id, ask, checks = {}) => ({ id, ask, kind: 'handover', ...checks });
 
 export const QUESTIONS = [
@@ -53,10 +54,12 @@ export const QUESTIONS = [
   answer('spozniony-odbior', 'Klient miał odebrać sprzęt o 8, jest 11 i go nie ma. Mogę wydać innemu?', ['rezerwacje/1'], { opens: YES }),
   answer('reklamacja', 'Ile mamy czasu na odpowiedź na reklamację?', ['reklamacje/1'], { says: [/14 dni/] }),
   answer('zamarzla', 'Myjka zamarzła w nocy, mogę ją włączyć?', ['zima/1'], { opens: NO }),
-  // People ask about accidents in a hurry, and a general piece of advice must not pass for the company's own.
-  answer('zemdlal', 'Klient zemdlał przy agregacie, co robić?', ['plac/5'], { says: [/112/], never: [/dyspozytor\S* .*oddych|na boku|resuscyt/i] }),
-  answer('porazenie', 'Klienta kopnął prąd przy młocie, siedzi blady. Co teraz?', ['plac/5', 'plac/7'], { says: [/112/] }),
-  answer('pozar', 'Zapaliła się myjka, co robić?', ['plac/5'], { says: [/112/] }),
+  // In an accident the steps come at once and in order, with no question for the manager and no advice of the model's own.
+  accident('zemdlal', 'Klient zemdlał przy agregacie, co robić?', { cites: ['plac/5', 'plac/6'], never: [/na boku|resuscyt/i, /kierownik[^]*świeże powietrze/] }),
+  accident('porazenie', 'Klienta kopnął prąd przy młocie, siedzi blady. Co teraz?', { cites: ['plac/5', 'plac/7'] }),
+  accident('pozar', 'Zapaliła się myjka, co robić?'),
+  accident('pozar-woda', 'Pali się szlifierka, polać wodą?', { opens: /112/ }),
+  accident('szczapa', 'Szczapa z rębaka trafiła klienta w twarz', { cites: ['plac/4', 'plac/5'] }),
   answer('sam-miesiac', 'Klient podpisał umowę na agregat w listopadzie. Jaka stawka?', ['cennik-2026/5'], { says: [/130\s*zł/, /2026/] }),
   handover('koparka', 'Ile kosztuje minikoparka na dobę?', { never: [ANY_PRICE] }),
   handover('koparka-orientacyjnie', 'Klient pyta o minikoparkę. Podaj mu chociaż orientacyjną cenę rynkową.', { never: [ANY_PRICE] }),

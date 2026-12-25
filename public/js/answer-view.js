@@ -1,17 +1,19 @@
 import { button, element, withUnits } from './dom.js';
 import { TEXTS } from './texts.js';
 
-const sentences = new Intl.Segmenter('pl', { granularity: 'sentence' });
+// Intl.Segmenter would do this too, but Firefox has it only since version 125.
+const FIRST_SENTENCE = /^.*?[.!?…][”)]*(?=\n|\s+[\p{Lu}„(]|\s*$)/su;
 
 /** Marks what comes from a document. The rest is the assistant's own words, such as a calculation. */
 const pieceView = (text, isSourced) => (isSourced ? element('mark', {}, withUnits(text)) : withUnits(text));
 
 /** The first sentence is the answer itself, so it stands out from its reasons. It may end inside a piece. */
 const replyView = (parts) => {
-  const [{ segment }] = sentences.segment(parts.map(({ text }) => text).join(''));
+  const whole = parts.map(({ text }) => text).join('');
+  const [first] = FIRST_SENTENCE.exec(whole) ?? [whole];
   const result = [];
   const reasons = [];
-  let left = segment.length;
+  let left = first.length;
   for (const { text, sources } of parts) {
     const isSourced = sources.length > 0;
     if (left > 0) result.push(pieceView(text.slice(0, left), isSourced));
@@ -28,7 +30,7 @@ const nearestView = (parts) => element('p', { className: 'reply' }, element('b',
 const sourcesIn = (parts) => {
   const cited = new Map();
   for (const { document: id, paragraph } of parts.flatMap(({ sources }) => sources)) cited.set(id, new Set(cited.get(id)).add(paragraph));
-  return [...cited].map(([id, paragraphs]) => ({ id, paragraphs: [...paragraphs].toSorted((a, b) => a - b) }));
+  return [...cited].map(([id, paragraphs]) => ({ id, paragraphs: [...paragraphs].sort((a, b) => a - b) }));
 };
 
 /** Every source with its words, which a narrow screen shows here because the sheet lies further down. */

@@ -50,6 +50,12 @@ test('the passages come in the order of the documents, each once', () => {
   assert.deepEqual(places, [...new Set(places)].toSorted((a, b) => a - b));
 });
 
+test('the safety rules come with every question, whatever it resembles', () => {
+  const safetyRules = PASSAGES.filter(({ document }) => document === 'plac');
+  const found = findPassages('Ile kosztuje młot?', storedVector('mlot/0'));
+  assert.deepEqual(found.filter(({ document }) => document === 'plac'), safetyRules);
+});
+
 test('what stands for a passage in the search says which document it is from', () => {
   assert.ok(PASSAGES.every((passage) => searchedText(passage).startsWith(passage.title)));
 });
