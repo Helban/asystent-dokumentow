@@ -1,0 +1,35 @@
+import { bindings, defineConfig, exports } from 'cf/config';
+
+const NAME = 'asystent-dokumentow';
+
+export default defineConfig({
+  // The account that owns the helban.dev zone. Durable Objects cannot be moved between accounts.
+  accountId: 'b8043dee2fef32330d34913cbabfcee4',
+  worker: {
+    name: NAME,
+    entrypoint: './src/worker.js',
+    compatibilityDate: '2026-12-17',
+    observability: { enabled: true, logs: { enabled: true } },
+    env: {
+      WRITERS: bindings.durableObject({ worker: NAME, exportName: 'AnswerWriter' }),
+      DAILY_USE: bindings.durableObject({ worker: NAME, exportName: 'DailyUse' }),
+      QUESTION_BURSTS: bindings.rateLimit({ namespace: '4201', simple: { limit: 6, period: 60 } }),
+      // A question costs up to 0.02 USD, so the worst day costs about 1 USD.
+      LIMITS: bindings.json({ questionsPerAddress: 20, questionsPerDay: 50 }),
+      TIMEOUTS_MS: bindings.json({ turnstile: 5000, model: 25_000 }),
+      // Turnstile's public test key: every visitor passes, automated ones too.
+      TURNSTILE_SITE_KEY: bindings.text('1x00000000000000000000AA'),
+      TURNSTILE_SECRET: bindings.secret(),
+      TURNSTILE_URL: bindings.text('https://challenges.cloudflare.com/turnstile/v0/siteverify'),
+      // Lets our own check of the live address past Turnstile, see src/api/human-check.js.
+      CHECK_KEY: bindings.secret(),
+      ANTHROPIC_API_KEY: bindings.secret(),
+      ANTHROPIC_URL: bindings.text('https://api.anthropic.com'),
+    },
+    exports: {
+      DailyUse: exports.durableObject({ storage: 'sqlite' }),
+      // Stores nothing. The free plan has no other kind.
+      AnswerWriter: exports.durableObject({ storage: 'sqlite' }),
+    },
+  },
+});

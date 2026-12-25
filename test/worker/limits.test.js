@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import { after, before, test } from 'node:test';
+import { SAMPLE_QUESTIONS } from '../../src/domain/sample-questions.js';
+import { ask, startServer } from './server.js';
+import { startStandIns } from './stand-ins.js';
+
+let standIns;
+before(async () => { standIns = await startStandIns(); });
+after(() => standIns.close());
+
+const withLimits = async (limits, check) => {
+  const server = await startServer({ limits, services: standIns.services });
+  standIns.calls.anthropic.length = 0;
+  try {
+    await check(server);
+  } finally {
+    await server.close();
+  }
+};
+
+const errorFrom = async (server, address, asked) => (await ask(server, { address, ...asked })).answer.error ?? null;
+
+test('one address has a daily limit, also across one IPv6 network', async () => {
+  await withLimits({ questionsPerAddress: 1 }, async (server) => {
+    assert.equal(await errorFrom(server, '203.0.113.1'), null);
+    assert.equal(await errorFrom(server, '203.0.113.1'), 'dayUsedUp');
+    assert.equal(await errorFrom(server, '203.0.113.2'), null);
+    assert.equal(await errorFrom(server, '2001:db8:1:2::1'), null);
+    assert.equal(await errorFrom(server, '2001:db8:1:2:ffff::9'), 'dayUsedUp');
+    assert.equal(standIns.calls.anthropic.length, 3);
+  });
+});
+
+test('everybody together has a daily limit, and offered questions still work past it', async () => {
+  await withLimits({ questionsPerDay: 1 }, async (server) => {
+    assert.equal(await errorFrom(server, '203.0.113.1'), null);
+    assert.equal(await errorFrom(server, '203.0.113.2'), 'dayUsedUp');
+    assert.equal(await errorFrom(server, '203.0.113.2', { question: SAMPLE_QUESTIONS.lada[0] }), null);
+    assert.equal(standIns.calls.anthropic.length, 1);
+  });
+});
+
+test('a visitor who fails the check uses up nothing', async () => {
+  await withLimits({ questionsPerDay: 1 }, async (server) => {
+    assert.equal(await errorFrom(server, '203.0.113.1', { token: 'robot' }), 'notVerified');
+    assert.equal(await errorFrom(server, '203.0.113.1'), null);
+  });
+});
+
+test('a seventh question within a minute has to wait', async () => {
+  await withLimits({}, async (server) => {
+    const errors = [];
+    for (let time = 0; time < 7; time++) errors.push(await errorFrom(server, '203.0.113.7'));
+    assert.deepEqual(errors, [...Array(6).fill(null), 'tooFast']);
+  });
+});

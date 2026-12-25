@@ -1,0 +1,46 @@
+import { createTestServer } from '@cloudflare/test-server';
+import { bindings } from 'cf/config';
+
+export const ORIGIN = 'https://asystent.test';
+export const CHECK_KEY = 'the key of our own check';
+export const QUESTION = 'Ile dopłaca klient po trzech godzinach?';
+
+const LIMITS = { questionsPerAddress: 20, questionsPerDay: 50 };
+
+/** `services` are the addresses of the stand-ins for Turnstile and the Claude API, see stand-ins.js. */
+export const startServer = async ({ services, limits = {}, checkKey = CHECK_KEY }) => {
+  const server = createTestServer({
+    workers: [{
+      projectDir: './',
+      envOverrides: {
+        LIMITS: bindings.json({ ...LIMITS, ...limits }),
+        TIMEOUTS_MS: bindings.json({ turnstile: 500, model: 1000 }),
+        CHECK_KEY: bindings.text(checkKey),
+        TURNSTILE_SECRET: bindings.text('test'),
+        TURNSTILE_URL: bindings.text(services.turnstile),
+        ANTHROPIC_API_KEY: bindings.text('test'),
+        ANTHROPIC_URL: bindings.text(services.anthropic),
+      },
+    }],
+  });
+  await server.listen();
+  return server;
+};
+
+let lastAddress = 0;
+
+/** Every call comes from an address of its own, unless a test is about sharing one. */
+const nextAddress = () => {
+  lastAddress += 1;
+  return `198.51.${Math.floor(lastAddress / 256)}.${lastAddress % 256}`;
+};
+
+const answerOf = async (reply) => ({ status: reply.status, headers: reply.headers, answer: await reply.json() });
+
+export const ask = async (server, { address = nextAddress(), headers, raw, ...asked } = {}) => answerOf(await server.fetch(`${ORIGIN}/api/questions`, {
+  method: 'POST',
+  body: raw ?? JSON.stringify({ role: 'lada', question: QUESTION, token: 'human', ...asked }),
+  headers: { Origin: ORIGIN, 'CF-Connecting-IP': address, ...headers },
+}));
+
+export const openDesk = async (server, role) => answerOf(await server.fetch(`${ORIGIN}/api/desk?role=${role}`));
