@@ -69,4 +69,6 @@ and 0.55 USD:
   else's. The second search came from that measurement.
 - A control question can pass on a lenient pattern: "nie" is also inside "zaświadczenie". `test/unit/grade.test.js` holds wrong
   answers that must be caught, so add one there with every new question.
+- About one reply in a hundred loses a source: the API drops a citation the model wrote wrongly, without a word. `reply.js`
+  knows it by two unsourced pieces side by side, and `ask.js` asks again.
 - The model sometimes leaves out the space where a quotation begins, or adds asterisks. `reply.js` repairs both.

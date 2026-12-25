@@ -68,6 +68,20 @@ test('a missing whole answer is not asked about again', async () => {
   assert.equal(client.requests.length, 1);
 });
 
+test('a reply that lost a source is asked for again, and the better one is kept', async () => {
+  const piece = (text) => ({ type: 'text', text, citations: null });
+  const lost = (...sourced) => ({ content: [piece('Oddaj ją od razu. '), piece('Kaucję oddajemy'), ...sourced], stop_reason: 'end_turn', usage: {} });
+  const [cited] = answered(0, 0).content;
+  const run = async (...messages) => {
+    const client = clientGiving(...messages);
+    const { reply, usages } = await ask(client, 'pytanie', searchIn({ pytanie: ['regulamin/5'] }).search);
+    assert.equal(usages.length, 2);
+    return reply.parts.at(-1).text.trim();
+  };
+  assert.equal(await run(lost(), answered(0, 0)), 'Nie.');
+  assert.equal(await run(lost(cited), lost()), 'Nie.');
+});
+
 test('the last request offers no further search', async () => {
   const client = clientGiving(toolCall(SEARCH_TOOL, { czego: 'koparka' }), toolCall(HANDOVER_TOOL, { pytanie: 'Czy mamy koparkę?' }));
   const { search } = searchIn({ koparka: ['zima/0'] });

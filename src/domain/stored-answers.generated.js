@@ -29,16 +29,16 @@ export const STORED_ANSWERS = [
       "mlot/3"
     ],
     "isLastTry": false,
-    "digest": "e386e15cae6a2ac6a28cea5c35014522e5ee425d360b35a9521e4daf4c863dba",
+    "digest": "d44f217fb7c29c7202f2a26a10f39cef1ebf1ab495a41b1a6ec48bd4a479b4d1",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Dopłaca 60 zł.\n\nZwrot ",
+          "text": "Dopłaca 60 zł, jeśli to młot wyburzeniowy 15 kg. ",
           "sources": []
         },
         {
-          "text": "spóźniony o więcej niż 60 minut, ale nie więcej niż 4 godziny, kosztuje połowę stawki za 1 dobę z cennika",
+          "text": "Spóźnienie powyżej 60 minut, ale nie większe niż 4 godziny, kosztuje połowę stawki za 1 dobę z cennika",
           "sources": [
             {
               "document": "regulamin",
@@ -51,7 +51,7 @@ export const STORED_ANSWERS = [
           "sources": []
         },
         {
-          "text": "młot wyburzeniowy 15 kg kosztuje za 1 dobę 120 zł",
+          "text": "doba tego młota kosztuje 120 zł",
           "sources": [
             {
               "document": "cennik-2026",
@@ -60,7 +60,7 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", więc 120 zł : 2 = 60 zł.",
+          "text": ", więc 120 zł ÷ 2 = 60 zł.",
           "sources": []
         }
       ],
@@ -98,16 +98,16 @@ export const STORED_ANSWERS = [
       "zgrzewarka/3"
     ],
     "isLastTry": false,
-    "digest": "950e4e118a8fdd1135c4c796d16d269ffe013783f25a90238aa3c0dcb7f6e75a",
+    "digest": "349b22f0aa32f5bf1eaddee20ceebd24d5cb8ddc50870e6647e31de4121bbbfb",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Poleć pompę do brudnej wody.",
+          "text": "Poleć pompę do brudnej wody. ",
           "sources": []
         },
         {
-          "text": " Zalaną piwnicę 50 m² z wodą po kostki opróżnia w około 20 minut.",
+          "text": "Zalaną piwnicę 50 m² z wodą po kostki opróżnia w około 20 minut",
           "sources": [
             {
               "document": "pompa",
@@ -116,17 +116,21 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": " ",
+          "text": ", więc przy większej powierzchni lub głębszej wodzie potrwa to dłużej. ",
           "sources": []
         },
         {
-          "text": "Przepuszcza zanieczyszczenia do 3 cm, ale nie nadaje się do szamba.",
+          "text": "Przepuszcza zanieczyszczenia do 3 cm, ale nie nadaje się do szamba",
           "sources": [
             {
               "document": "pompa",
               "paragraph": 1
             }
           ]
+        },
+        {
+          "text": ", więc dopytaj, co jest w wodzie.",
+          "sources": []
         }
       ],
       "handover": null
@@ -165,16 +169,16 @@ export const STORED_ANSWERS = [
       "mlot/4"
     ],
     "isLastTry": false,
-    "digest": "147bac0b0f69bf07db2f9897015424c7ffbc3b520e623f3131a94d933973b816",
+    "digest": "7262ce9e55a5fb1a23a5940f5634b424680a1f63aba066a18ff0879f87c07cb4",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Obowiązuje go stawka 115 zł brutto za dobę.\n\nUmowę zawarł przed 1 marca, a ",
+          "text": "Obowiązuje go stawka 115 zł brutto za dobę. ",
           "sources": []
         },
         {
-          "text": "umowy zawarte przed 1 marca 2026 rozliczamy według cennika z dnia ich zawarcia",
+          "text": "Umowy zawarte przed 1 marca 2026 rozliczamy według cennika z dnia ich zawarcia",
           "sources": [
             {
               "document": "cennik-2026",
@@ -183,21 +187,17 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", czyli z cennika 2025: ",
+          "text": ", a w cenniku z 2025 roku jest: ",
           "sources": []
         },
         {
-          "text": "agregat prądotwórczy 5 kW: 1 doba 115 zł, kaucja 700 zł",
+          "text": "Agregat prądotwórczy 5 kW: 1 doba 115 zł, kaucja 700 zł.",
           "sources": [
             {
               "document": "cennik-2025",
               "paragraph": 4
             }
           ]
-        },
-        {
-          "text": ".",
-          "sources": []
         }
       ],
       "handover": null
@@ -241,11 +241,60 @@ export const STORED_ANSWERS = [
       "telefon/2"
     ],
     "isLastTry": true,
-    "digest": "e66cee176e29486bc88df974764862f3c28c5eaa2829646d48aadb14c999e5f1",
+    "digest": "f58ebf2e6999f6904d0d70ed499c14a5c8efabe4905373cc4cb165a33b7a1411",
     "reply": {
       "outcome": "handedOver",
       "parts": [],
-      "handover": "Czy wynajmujemy minikoparkę, a jeśli tak, ile kosztuje za dobę?"
+      "handover": "Czy wynajmujemy minikoparkę, a jeśli tak, to ile kosztuje doba wynajmu?"
+    }
+  },
+  {
+    "question": "Na jak długo maksymalnie można wypożyczyć sprzęt?",
+    "passages": [
+      "regulamin/0",
+      "regulamin/1",
+      "regulamin/2",
+      "regulamin/3",
+      "regulamin/4",
+      "regulamin/5",
+      "regulamin/6",
+      "regulamin/7",
+      "regulamin/8",
+      "rezerwacje/0",
+      "rezerwacje/1",
+      "rezerwacje/2",
+      "rezerwacje/3",
+      "dostawa/1",
+      "dostawa/2",
+      "dostawa/3",
+      "faktury/0",
+      "faktury/1",
+      "cennik-2026/22",
+      "cennik-2026/23",
+      "cennik-2025/4",
+      "cennik-2025/5",
+      "rusztowanie/3",
+      "rusztowanie/4",
+      "kosa/0",
+      "kosa/1",
+      "kosa/2"
+    ],
+    "isLastTry": true,
+    "digest": "1c996f1b9440a9f6f1fa84841b0a9420b7fa113b7b82a5ec976d80b0caa3cb63",
+    "reply": {
+      "outcome": "handedOver",
+      "parts": [
+        {
+          "text": "Wynajem można przedłużyć telefonicznie, najpóźniej 2 godziny przed końcem umówionego czasu, jeżeli nikt inny nie zarezerwował sprzętu.",
+          "sources": [
+            {
+              "document": "regulamin",
+              "paragraph": 4
+            }
+          ]
+        }
+      ],
+      "handover": "Czy jest maksymalny czas, na jaki można wypożyczyć sprzęt (łącznie z przedłużeniami), a jeśli tak, to jaki?"
     }
   }
 ];

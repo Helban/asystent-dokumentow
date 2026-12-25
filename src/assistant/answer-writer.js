@@ -2,6 +2,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { DurableObject } from 'cloudflare:workers';
 import { findPassages } from '../search/find-passages.js';
 import { EMBEDDING_MODEL } from '../search/model.js';
+import { twice } from '../search/twice.js';
 import { ask } from './ask.js';
 import { UnusableReplyError } from './reply.js';
 
@@ -40,7 +41,7 @@ export class AnswerWriter extends DurableObject {
   async #search(text) {
     let meanings;
     try {
-      meanings = await this.env.AI.run(EMBEDDING_MODEL, { text: [text] });
+      meanings = await twice(() => this.env.AI.run(EMBEDDING_MODEL, { text: [text] }));
     } catch (error) {
       // The binding has no error class of its own to tell an outage by.
       throw new SearchError('no meaning of the question', { cause: error });

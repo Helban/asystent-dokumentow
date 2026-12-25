@@ -49,6 +49,19 @@ export const readSearch = ({ content, stop_reason: stopReason }) => {
   return call ? textFor(call, 'czego') : null;
 };
 
+const isSourced = ({ citations }) => Boolean(citations?.length);
+
+/**
+ * Now and then the model writes a citation wrongly, and the API drops it in silence, sometimes with a piece of the text. What is
+ * left is two pieces without a source side by side, which otherwise come as one.
+ */
+export const hasLostSource = ({ content }) => {
+  const texts = content.filter(({ type }) => type === 'text');
+  return texts.some((block, index) => index > 0 && !isSourced(block) && !isSourced(texts[index - 1]));
+};
+
+export const countSourced = ({ content }) => content.filter(({ type, citations }) => type === 'text' && isSourced({ citations })).length;
+
 /** Returns the call that says a part is missing while the part that is known has been left out, or null. */
 export const callWithoutKnownPart = ({ content }) => {
   const call = callOf(content, HANDOVER_TOOL);

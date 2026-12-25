@@ -34,6 +34,7 @@ test('a stored answer cites only what it was asked with', () => {
   }
 });
 
-test('the last question shows what happens without an answer, the others have one', () => {
-  assert.deepEqual(STORED_ANSWERS.map(({ reply }) => reply.outcome), ['answered', 'answered', 'answered', 'handedOver']);
+test('the last two questions show what happens without an answer, one of them with what is near, the others have one', () => {
+  assert.deepEqual(STORED_ANSWERS.map(({ reply }) => reply.outcome), ['answered', 'answered', 'answered', 'handedOver', 'handedOver']);
+  assert.ok(STORED_ANSWERS.at(-1).reply.parts.some(({ sources }) => sources.length));
 });
