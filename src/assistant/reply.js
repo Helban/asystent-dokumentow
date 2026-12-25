@@ -19,7 +19,7 @@ const sourcesOf = (citations, groups) => {
   return [...sources.values()];
 };
 
-const ENDS_WITH_WORD = /(?:\p{L}|[\p{L}\p{N}][.,;:!?])$/u;
+const ENDS_WITH_WORD = /[\p{L}.,;:!?]$/u;
 const STARTS_WITH_LETTER = /^\p{L}/u;
 
 /** The model sometimes leaves out the space where a quotation begins, and two words run together. */

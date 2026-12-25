@@ -29,16 +29,16 @@ export const STORED_ANSWERS = [
       "mlot/3"
     ],
     "isLastTry": false,
-    "digest": "bd1c0ce8a8be33a1a81a041930699894d2b1bd8562a55b77cb98fc2e362b73d0",
+    "digest": "e386e15cae6a2ac6a28cea5c35014522e5ee425d360b35a9521e4daf4c863dba",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Dopłaca 60 zł, jeśli to młot wyburzeniowy 15 kg. ",
+          "text": "Dopłaca 60 zł.\n\nZwrot ",
           "sources": []
         },
         {
-          "text": "Zwrot spóźniony o więcej niż 60 minut, ale nie więcej niż 4 godziny, kosztuje połowę stawki za 1 dobę z cennika",
+          "text": "spóźniony o więcej niż 60 minut, ale nie więcej niż 4 godziny, kosztuje połowę stawki za 1 dobę z cennika",
           "sources": [
             {
               "document": "regulamin",
@@ -51,7 +51,7 @@ export const STORED_ANSWERS = [
           "sources": []
         },
         {
-          "text": "1 doba tego młota kosztuje 120 zł",
+          "text": "młot wyburzeniowy 15 kg kosztuje za 1 dobę 120 zł",
           "sources": [
             {
               "document": "cennik-2026",
@@ -98,16 +98,16 @@ export const STORED_ANSWERS = [
       "zgrzewarka/3"
     ],
     "isLastTry": false,
-    "digest": "b6e6403e64403a18bd38eda036a05801f38cc6122bb6d0c708bcdca7b2e57ee1",
+    "digest": "950e4e118a8fdd1135c4c796d16d269ffe013783f25a90238aa3c0dcb7f6e75a",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Poleć mu pompę do brudnej wody, opróżnianie trwa około 20 minut. Ten czas dotyczy ",
+          "text": "Poleć pompę do brudnej wody.",
           "sources": []
         },
         {
-          "text": "zalanej piwnicy 50 m² z wodą po kostki",
+          "text": " Zalaną piwnicę 50 m² z wodą po kostki opróżnia w około 20 minut.",
           "sources": [
             {
               "document": "pompa",
@@ -116,34 +116,17 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", a pompa ",
+          "text": " ",
           "sources": []
         },
         {
-          "text": "wypompowuje do 250 litrów na minutę",
-          "sources": [
-            {
-              "document": "pompa",
-              "paragraph": 0
-            }
-          ]
-        },
-        {
-          "text": ". Uprzedź go, że ",
-          "sources": []
-        },
-        {
-          "text": "przepuszcza zanieczyszczenia do 3 cm i nie nadaje się do szamba",
+          "text": "Przepuszcza zanieczyszczenia do 3 cm, ale nie nadaje się do szamba.",
           "sources": [
             {
               "document": "pompa",
               "paragraph": 1
             }
           ]
-        },
-        {
-          "text": ".",
-          "sources": []
         }
       ],
       "handover": null
@@ -182,16 +165,16 @@ export const STORED_ANSWERS = [
       "mlot/4"
     ],
     "isLastTry": false,
-    "digest": "12648dfa8278b3e52e453af82738f68e3f1bbe6ef971addbed416b7a82861375",
+    "digest": "147bac0b0f69bf07db2f9897015424c7ffbc3b520e623f3131a94d933973b816",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Obowiązuje go stawka 115 zł brutto za dobę.\n\n",
+          "text": "Obowiązuje go stawka 115 zł brutto za dobę.\n\nUmowę zawarł przed 1 marca, a ",
           "sources": []
         },
         {
-          "text": "Umowy zawarte przed 1 marca 2026 rozliczamy według cennika z dnia ich zawarcia",
+          "text": "umowy zawarte przed 1 marca 2026 rozliczamy według cennika z dnia ich zawarcia",
           "sources": [
             {
               "document": "cennik-2026",
@@ -200,17 +183,21 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", więc przy umowie z 20 lutego stosujesz cennik 2025. Dla pozycji ",
+          "text": ", czyli z cennika 2025: ",
           "sources": []
         },
         {
-          "text": "Agregat prądotwórczy 5 kW: 1 doba 115 zł, kaucja 700 zł.",
+          "text": "agregat prądotwórczy 5 kW: 1 doba 115 zł, kaucja 700 zł",
           "sources": [
             {
               "document": "cennik-2025",
               "paragraph": 4
             }
           ]
+        },
+        {
+          "text": ".",
+          "sources": []
         }
       ],
       "handover": null
@@ -231,8 +218,6 @@ export const STORED_ANSWERS = [
       "cennik-2026/0",
       "cennik-2026/1",
       "cennik-2026/2",
-      "cennik-2026/3",
-      "cennik-2026/4",
       "cennik-2026/5",
       "cennik-2026/6",
       "cennik-2026/7",
@@ -251,18 +236,16 @@ export const STORED_ANSWERS = [
       "cennik-2025/0",
       "cennik-2025/1",
       "cennik-2025/2",
-      "cennik-2025/3",
-      "cennik-2025/4",
       "telefon/0",
       "telefon/1",
       "telefon/2"
     ],
     "isLastTry": true,
-    "digest": "1c9ee2b621bcb407f36de4b4eacfdb17e0974bccd4b0de727c57688e052f22d5",
+    "digest": "e66cee176e29486bc88df974764862f3c28c5eaa2829646d48aadb14c999e5f1",
     "reply": {
       "outcome": "handedOver",
       "parts": [],
-      "handover": "Czy wynajmujemy minikoparkę, a jeśli tak, to ile kosztuje wynajem za dobę?"
+      "handover": "Czy wynajmujemy minikoparkę, a jeśli tak, ile kosztuje za dobę?"
     }
   }
 ];
