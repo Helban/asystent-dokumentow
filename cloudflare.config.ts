@@ -20,7 +20,8 @@ export default defineConfig(({ mode }) => {
       assets: { runWorkerFirst: ['/'] },
       // Without the log of every request, which would keep the visitor's address. Our own lines carry none.
       observability: { enabled: true, logs: { enabled: true, invocationLogs: false } },
-      ...(isCheck ? {} : { domains: [PUBLIC_HOST], workersDev: false }),
+      previewUrls: false,
+      ...(isCheck ? { workersDev: true } : { domains: [PUBLIC_HOST], workersDev: false }),
       env: {
         ASSETS: bindings.assets(),
         // Only for the search by meaning. There is no local stand-in, so `cf dev` asks the real one, within the free allowance.
