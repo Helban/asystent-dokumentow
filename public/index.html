@@ -3,8 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Asystent, który odpowiada z dokumentów firmy | Wypożyczalnia Borsuk</title>
-  <meta name="description" content="Zadaj pytanie zwykłym językiem. Asystent znajdzie odpowiedź w dokumentach wymyślonej wypożyczalni narzędzi i pokaże punkt, z którego ją wziął.">
+  <title>Asystent, który odpowiada z dokumentów firmy</title>
+  <meta name="description" content="Demo: pytasz zwykłym językiem, asystent AI znajduje odpowiedź w dokumentach firmy i pokazuje miejsce, z którego ją wziął. Gdy jej nie ma, nie zgaduje.">
+  <link rel="canonical" href="https://asystent.helban.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:url" content="https://asystent.helban.dev/">
+  <meta property="og:title" content="Asystent, który odpowiada z dokumentów firmy">
+  <meta property="og:description" content="Demo: pytasz zwykłym językiem, asystent AI znajduje odpowiedź w dokumentach firmy i pokazuje miejsce, z którego ją wziął. Gdy jej nie ma, nie zgaduje.">
+  <meta property="og:image" content="https://asystent.helban.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/hanken-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,27 +29,31 @@
 <body>
   <header class="sign">
     <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path fill="#fff" d="M24 5c-5 0-8 1-10.500 2.500C11 5 6 6.500 6 10.500c0 2.500 1.300 4 2.600 5C8.500 27 16 44 24 44s15.500-17 15.400-28.500c1.300-1 2.600-2.500 2.600-5 0-4-5-5.500-7.500-3C32 6 29 5 24 5z"/><path fill="#16352a" d="M14.500 9c3-1 5.500.5 6 4l2 20c-2.500 3-5.500 1-7.500-3-3-6-4.500-17-.5-21zM33.500 9c-3-1-5.500.5-6 4l-2 20c2.500 3 5.500 1 7.500-3 3-6 4.500-17 .5-21z"/><circle cx="17.500" cy="20" r="1.500" fill="#fff"/><circle cx="30.500" cy="20" r="1.500" fill="#fff"/><ellipse cx="24" cy="40.500" rx="3.200" ry="2.400" fill="#16352a"/></svg>
-    <p>Wypożyczalnia Borsuk</p>
+    <p class="company">Wypożyczalnia Borsuk</p>
+    <p class="about">To demo. Firma jest wymyślona, asystent AI działa naprawdę.</p>
   </header>
   <main>
     <section class="talk">
-      <h1>Zapytaj o&nbsp;cokolwiek z&nbsp;dokumentów tej wypożyczalni</h1>
-      <p class="lead">Wyobraź sobie, że stoisz tu za ladą. Zamiast szukać w&nbsp;39 dokumentach, pytasz asystenta. Odpowie i&nbsp;pokaże, skąd to wie.</p>
+      <h1>Asystent, który odpowiada pracownikom z&nbsp;dokumentów firmy</h1>
+      <p class="lead">Ta wypożyczalnia narzędzi ma 39 dokumentów. Asystent znajduje w&nbsp;nich odpowiedź i&nbsp;pokazuje miejsce, z&nbsp;którego ją wziął. Gdy czegoś w&nbsp;nich nie ma, mówi to wprost.</p>
       <form id="ask">
-        <label for="question">Twoje pytanie</label>
+        <label for="question">Zadaj pytanie albo kliknij jedno z&nbsp;gotowych</label>
         <div class="field">
           <input id="question" name="question" maxlength="400" autocomplete="off" enterkeyhint="send" placeholder="np. Czy myjką można umyć drewno?" required>
           <button type="submit">Zapytaj</button>
         </div>
         <div id="human-check"></div>
       </form>
-      <div id="answer" aria-live="polite" tabindex="-1" hidden></div>
+      <div id="answer" aria-live="polite" tabindex="-1"></div>
       <div class="samples">
-        <h2>Pytania na próbę</h2>
+        <h2>Gotowe pytania</h2>
         <ul>
           <li><button type="button" data-question>Klient oddał młot 3 godziny po czasie. Ile dopłaca?</button></li>
           <li><button type="button" data-question>Komuś zalało piwnicę. Co mu polecić i ile to potrwa?</button></li>
           <li><button type="button" data-question>Klient ma umowę na agregat z 20 lutego 2026. Jaka stawka go obowiązuje?</button></li>
+        </ul>
+        <h2>A tego w&nbsp;dokumentach nie ma</h2>
+        <ul>
           <li><button type="button" data-question>Ile kosztuje minikoparka na dobę?</button></li>
         </ul>
       </div>
@@ -48,8 +61,8 @@
     <section class="sheet" id="sheet" aria-label="Dokumenty" tabindex="-1"></section>
   </main>
   <footer>
-    <p>Firma i&nbsp;jej dokumenty są wymyślone, asystent działa naprawdę. Odpowiedzi na cztery gotowe pytania zapisaliśmy wcześniej, na Twoje własne odpowiada na żywo.</p>
-    <p>Zbudował to Adam Kramarczyk, <a href="https://helban.dev">helban.dev</a></p>
+    <p>Odpowiedzi na cztery gotowe pytania są zapisane wcześniej. Na Twoje własne asystent odpowiada na żywo.</p>
+    <p>Demo zbudował Adam Kramarczyk, <a href="https://helban.dev">helban.dev</a></p>
   </footer>
 </body>
 </html>

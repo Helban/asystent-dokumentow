@@ -4,7 +4,7 @@ import { SAMPLE_QUESTIONS } from '../../src/domain/sample-questions.js';
 import { SHELVES } from '../../src/documents/index.js';
 import { OUTAGE } from './mock-ai.js';
 import { ask, CHECK_KEY, openLibrary, ORIGIN, QUESTION, startServer } from './server.js';
-import { citedText, modelReply, startStandIns } from './stand-ins.js';
+import { citedText, modelReply, replyCiting, searchCall, startStandIns } from './stand-ins.js';
 
 let standIns;
 let server;
@@ -39,6 +39,14 @@ test('the model gets the question once, with what the search found and not with 
   assert.ok(content.at(-1).text.endsWith(QUESTION));
   const sent = content.slice(0, -1).flatMap(({ source }) => source.content);
   assert.ok(sent.length > 0 && sent.length <= 36, `${sent.length} passages`);
+});
+
+test('a second search brings in what the first one missed, for one use of the limit', async () => {
+  const citesSewage = replyCiting('Przepuszcza zanieczyszczenia');
+  standIns.replies.anthropic = (call) => (standIns.calls.anthropic.length === 1 ? searchCall('pompa zanieczyszczenia szambo') : citesSewage(call));
+  const { answer } = await ask(server, { question: 'Czym zebrać fekalia?' });
+  assert.equal(standIns.calls.anthropic.length, 2);
+  assert.deepEqual(answer.parts[0].sources, [{ document: 'pompa', paragraph: 1 }]);
 });
 
 test('without the search nobody asks the model', async () => {

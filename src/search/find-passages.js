@@ -18,7 +18,7 @@ const bestOf = (scores, limit) => scores
   .map(({ index }) => index);
 
 /** A rule and its exception often stand next to each other, and only one of them resembles the question. */
-const withNeighbours = (index) => [index - 1, index, index + 1]
+export const withNeighbours = (index) => [index - 1, index, index + 1]
   .filter((place) => PASSAGES[place]?.document === PASSAGES[index].document);
 
 /** Returns what the model may answer from, in the order of the documents. `vector` is the meaning of the question. */

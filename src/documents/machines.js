@@ -85,7 +85,7 @@ export const MACHINES = [
     version: 'wersja 1, styczeń 2026',
     paragraphs: [
       'Bęben ma 130 litrów, jednorazowo miesza około 90 litrów betonu.',
-      'Działa z gniazda 230 V. Przedłużacz może mieć najwyżej 25 m i przekrój 2,5 mm².',
+      'Działa z gniazda 230 V. Przedłużacz może mieć najwyżej 25 m, a jego żyły przekrój co najmniej 2,5 mm².',
       'Po pracy wlej wodę ze żwirem i kręć 10 minut. Zaschnięty beton w bębnie traktujemy jak uszkodzenie.',
       'Mieści się w kombi po zdjęciu kół.',
     ],
@@ -131,7 +131,7 @@ export const MACHINES = [
     paragraphs: [
       'Wysokość robocza 6 m, pomost na wysokości do 4 m. Udźwig 200 kg.',
       'Składają je dwie osoby w około 40 minut. Instrukcja z rysunkami jest w torbie z zawleczkami.',
-      'Powyżej 2,5 m pomostu trzeba rozstawić podpory boczne.',
+      'Gdy pomost stoi wyżej niż 2,5 m, trzeba rozstawić podpory boczne.',
       'Kółka blokuje się przed wejściem. Nie wolno przesuwać rusztowania z człowiekiem na górze.',
       'Mieści się na bagażniku dachowym, najdłuższy element ma 2 m.',
     ],

@@ -31,6 +31,7 @@ test('the places in a request are the ones a reply is read by', () => {
 test('words that ran together where a quotation begins are parted, asterisks go, and nothing else changes', () => {
   const textOf = (...pieces) => read(pieces.map((piece) => text(piece, citation(0, 0)))).parts.map((part) => part.text).join('');
   assert.equal(textOf('Wyślij wezwanie, bo', 'po 7 dniach'), 'Wyślij wezwanie, bo po 7 dniach');
+  assert.equal(textOf('Poleć pompę.', 'Zalaną piwnicę', ' opróżnia w 20', ' minut'), 'Poleć pompę. Zalaną piwnicę opróżnia w 20 minut');
   assert.equal(textOf('**Zapłaci 65 zł**', ', razem'), 'Zapłaci 65 zł, razem');
   assert.equal(textOf('dopłata', ' ósma', ', czyli ', '60 zł', '.'), 'dopłata ósma, czyli 60 zł.');
 });

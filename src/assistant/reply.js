@@ -19,11 +19,11 @@ const sourcesOf = (citations, groups) => {
   return [...sources.values()];
 };
 
-const ENDS_WITH_LETTER = /\p{L}$/u;
+const ENDS_WITH_WORD = /\p{L}[.,;:!?]?$/u;
 const STARTS_WITH_LETTER = /^\p{L}/u;
 
 /** The model sometimes leaves out the space where a quotation begins, and two words run together. */
-const isMissingSpace = (before, after) => ENDS_WITH_LETTER.test(before) && STARTS_WITH_LETTER.test(after);
+const isMissingSpace = (before, after) => ENDS_WITH_WORD.test(before) && STARTS_WITH_LETTER.test(after);
 
 const partsOf = (content, groups) => content
   .filter(({ type, text }) => type === 'text' && text !== '')

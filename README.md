@@ -16,7 +16,7 @@ The company, Wypożyczalnia Borsuk (a tool rental), and its 39 documents are inv
 
 ## Run
 
-Needs an official Node.js build, 24.11 or later. The `nodejs` package of Ubuntu is compiled without
+Needs an official Node.js build, 25 or later. The `nodejs` package of Ubuntu is compiled without
 TypeScript support and cannot load `cloudflare.config.ts`.
 
     npm ci
@@ -47,7 +47,8 @@ and 0.55 USD:
 ## Business rules
 
 - A source is a paragraph returned by the citations of the Claude API and checked by the server. The model does not type it.
-- On the page only the pieces with a source are marked. The rest is the model's own words, such as a calculation.
+- On the page only the pieces with a source are marked. The rest is the model's own words, such as a calculation. A reply
+  without any source is shown with a note that it does not come from the documents.
 - The offered questions are answered from stored replies, free of charge and also past the daily limit. They are the model's
   own words, untouched. A test fails when the documents or the instructions change and the replies were not renewed.
 - Paragraphs are counted from 0 in the code: `regulamin`, paragraph 3 is § 4.

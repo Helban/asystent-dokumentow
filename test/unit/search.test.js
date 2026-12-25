@@ -4,7 +4,7 @@ import { nameOf, textsDigest } from '../../scripts/digests.js';
 import { PASSAGES, searchedText } from '../../src/documents/index.js';
 import { packVectors, scoreByMeaning } from '../../src/search/by-meaning.js';
 import { scoreByWords, termsOf } from '../../src/search/by-words.js';
-import { findPassages } from '../../src/search/find-passages.js';
+import { findPassages, withNeighbours } from '../../src/search/find-passages.js';
 import { DIMENSIONS, TEXTS_DIGEST, VECTORS } from '../../src/search/vectors.generated.js';
 
 const placeOf = (name) => PASSAGES.findIndex((passage) => nameOf(passage) === name);
@@ -38,10 +38,11 @@ test('the closest vector wins, whatever its length', () => {
 });
 
 test('a found paragraph comes with the ones beside it, but never with another document', () => {
-  const names = findPassages('zzz', storedVector('myjka/1')).map(nameOf);
-  assert.ok(['myjka/0', 'myjka/1', 'myjka/2'].every((name) => names.includes(name)));
-  const first = findPassages('zzz', storedVector('nagrzewnica/0')).map(nameOf);
-  assert.ok(first.includes('nagrzewnica/0') && first.includes('nagrzewnica/1'));
+  const beside = (name) => withNeighbours(placeOf(name)).map((place) => nameOf(PASSAGES[place]));
+  assert.deepEqual(beside('myjka/1'), ['myjka/0', 'myjka/1', 'myjka/2']);
+  assert.deepEqual(beside('myjka/0'), ['myjka/0', 'myjka/1']);
+  assert.deepEqual(beside('myjka/3'), ['myjka/2', 'myjka/3']);
+  assert.ok(findPassages('zzz', storedVector('myjka/1')).map(nameOf).includes('myjka/2'));
 });
 
 test('the passages come in the order of the documents, each once', () => {

@@ -7,12 +7,17 @@ export class AskError extends Error {
   }
 }
 
+const TIMEOUT_MS = 15_000;
+// Two searches and two requests to the model, each of which the server gives up on by itself.
+const QUESTION_TIMEOUT_MS = 60_000;
+
 const send = async (path, options) => {
   let reply;
   try {
-    reply = await fetch(path, options);
+    reply = await fetch(path, { signal: AbortSignal.timeout(TIMEOUT_MS), ...options });
   } catch (error) {
-    // The only thing fetch rejects with when nothing has been aborted: no connection.
+    if (error.name === 'TimeoutError') throw new AskError('unavailable');
+    // What fetch rejects with when there is no connection.
     if (error instanceof TypeError) throw new AskError('offline');
     throw error;
   }
@@ -29,4 +34,5 @@ export const sendQuestion = (question, token) => send('/api/questions', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ question, token }),
+  signal: AbortSignal.timeout(QUESTION_TIMEOUT_MS),
 });

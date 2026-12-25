@@ -9,9 +9,10 @@ const problemsOfAnswer = ({ cites, opens, says = [] }, { outcome, text, sources 
   ...says.filter((pattern) => !pattern.test(text)).map((pattern) => `does not say ${pattern}`),
 ];
 
-const problemsOfDecline = (_, { outcome, text }) => [
+const problemsOfDecline = ({ says = [] }, { outcome, text }) => [
   ...(outcome === 'noSource' ? [] : [`the outcome is ${outcome}`]),
   ...(text.length <= MAX_DECLINE_CHARACTERS && !text.includes('\n') ? [] : ['more than one sentence of refusal']),
+  ...says.filter((pattern) => !pattern.test(text)).map((pattern) => `does not say ${pattern}`),
 ];
 
 const PROBLEMS_BY_KIND = {

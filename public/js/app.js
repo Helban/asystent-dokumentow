@@ -24,14 +24,11 @@ const loadLibrary = async () => createLibraryView(sheet, (await fetchLibrary()).
 let library = loadLibrary();
 let isAsking = false;
 
-const messageFor = (error) => {
-  if (!(error instanceof AskError)) throw error;
-  return ERRORS[error.code] ?? ERRORS.unavailable;
-};
+const messageFor = (error) => (error instanceof AskError && ERRORS[error.code]) || ERRORS.unavailable;
 
 const setAsking = (value) => {
   isAsking = value;
-  submit.setAttribute('aria-disabled', String(value));
+  for (const control of [submit, ...samples]) control.setAttribute('aria-disabled', String(value));
   submit.textContent = value ? TEXTS.asking : TEXTS.ask;
 };
 
@@ -45,27 +42,39 @@ const libraryOrRetry = async () => {
   }
 };
 
-/** On a narrow screen the sheet lies under the talk, so a picked source has to be brought into view. */
-const goToSheet = () => (sheet.querySelector('.cited') ?? sheet).scrollIntoView({ block: 'center' });
+/** The focus goes along, so that the keyboard and a screen reader go on in the opened document. */
+const goToSheet = () => {
+  sheet.focus({ preventScroll: true });
+  (sheet.querySelector('.cited') ?? sheet).scrollIntoView({ block: 'nearest' });
+};
+
+/** An answer may end below the window, or lie above it when the question was picked further down the page. */
+const bringIntoView = () => {
+  const { top, bottom } = area.getBoundingClientRect();
+  if (top < 0 || bottom > document.documentElement.clientHeight) area.scrollIntoView({ block: 'start' });
+};
 
 const answer = async (question) => {
+  // Before the question, because an answer that cannot name its sources would be paid for and thrown away.
+  const view = await libraryOrRetry();
   // The offered questions have stored answers, which the server gives without checking anybody.
   const token = offered.includes(question) ? undefined : await passHumanCheck(checkArea);
-  const [reply, view] = await Promise.all([sendQuestion(question, token), libraryOrRetry()]);
-  showAnswer(area, { question, reply, library: view, onOpen: goToSheet });
+  showAnswer(area, { question, reply: await sendQuestion(question, token), library: view, onOpen: goToSheet });
 };
 
 const ask = async (question) => {
   if (isAsking) return;
   setAsking(true);
+  input.value = question;
   showWaiting(area, question);
-  area.scrollIntoView({ block: 'nearest' });
   try {
     await answer(question);
   } catch (error) {
     showProblem(area, question, messageFor(error));
+    if (!(error instanceof AskError)) throw error;
   } finally {
     setAsking(false);
+    bringIntoView();
   }
 };
 
@@ -75,15 +84,11 @@ form.addEventListener('submit', (event) => {
   if (question) ask(question);
 });
 
-for (const sample of samples) {
-  sample.addEventListener('click', () => {
-    input.value = sample.textContent;
-    ask(sample.textContent);
-  });
-}
+for (const sample of samples) sample.addEventListener('click', () => ask(sample.textContent));
 
 try {
   (await library).showList();
 } catch (error) {
   sheet.textContent = messageFor(error);
+  if (!(error instanceof AskError)) throw error;
 }

@@ -41,13 +41,13 @@ test('an answer from the first search costs one request', async () => {
 });
 
 test('a second search adds to the first, and the sources point at the joined passages', async () => {
-  const client = clientGiving(toolCall(SEARCH_TOOL, { czego: 'agregat w garażu' }), answered(1, 0));
-  const { asked, search } = searchIn({ generator: ['zima/0', 'faktury/1'], 'agregat w garażu': ['agregat/2', 'zima/0'] });
+  const client = clientGiving(toolCall(SEARCH_TOOL, { czego: 'agregat w garażu' }), answered(2, 0));
+  const { asked, search } = searchIn({ generator: ['zima/0', 'agregat/4'], 'agregat w garażu': ['agregat/2', 'faktury/1', 'zima/0'] });
   const { reply, passages } = await ask(client, 'generator', search);
   assert.deepEqual(asked, ['generator', 'agregat w garażu']);
-  assert.deepEqual(passages.map(nameOf), ['faktury/1', 'zima/0', 'agregat/2']);
-  assert.equal(textsSent(client.requests[1]).length, 3);
-  assert.deepEqual(reply.parts[0].sources, [{ document: 'zima', paragraph: 0 }]);
+  assert.deepEqual(passages.map(nameOf), ['faktury/1', 'zima/0', 'agregat/2', 'agregat/4']);
+  assert.equal(textsSent(client.requests[1]).length, 4);
+  assert.deepEqual(reply.parts[0].sources, [{ document: 'agregat', paragraph: 2 }]);
 });
 
 test('the last request offers no further search', async () => {

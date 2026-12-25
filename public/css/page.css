@@ -20,6 +20,8 @@
   --counter: #dfe7e3;
   --line: #a9bbb2;
   --marker: #ffe25a;
+  /* In the answer, where whole sentences are marked and must not drown the result. */
+  --marker-pale: #fff0a6;
 }
 
 * { box-sizing: border-box; }
@@ -34,7 +36,8 @@ body { background: var(--counter); color: var(--ink); font: 1.0625rem/1.5 Hanken
 #answer:focus, #sheet:focus { outline: none; }
 
 .sign { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem max(2rem, calc((100vw - 78rem) / 2)); background: var(--forest); color: #fff; }
-.sign p { font-size: 1.375rem; font-weight: 720; letter-spacing: -0.01em; }
+.sign .company { font-size: 1.375rem; font-weight: 720; letter-spacing: -0.01em; }
+.sign .about { margin-left: auto; }
 
 main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; max-width: 82rem; margin: 0 auto; padding: 2.5rem 2rem; }
 
@@ -44,7 +47,7 @@ h1 { font-size: 2.25rem; line-height: 1.12; font-weight: 740; letter-spacing: -0
 form { margin-top: 1.75rem; }
 form label { display: block; margin-bottom: 0.375rem; font-weight: 650; }
 .field { display: flex; gap: 0.5rem; padding: 0.4375rem; background: #fff; border: 2px solid var(--forest); border-radius: 0.625rem; }
-.field:focus-within { outline: 3px solid var(--marker); }
+.field:focus-within { outline: 3px solid var(--forest); outline-offset: 2px; }
 .field input { flex: 1; min-width: 0; padding: 0.5rem 0.625rem; border: 0; background: none; outline: 0; }
 .field input::placeholder { color: #5d6f66; opacity: 1; }
 .field button { padding: 0.5625rem 1.375rem; border: 0; border-radius: 0.375rem; background: var(--forest); color: #fff; font-weight: 650; }
@@ -52,24 +55,30 @@ form label { display: block; margin-bottom: 0.375rem; font-weight: 650; }
 .field button[aria-disabled='true'] { background: #5d7a6d; cursor: progress; }
 #human-check:not(:empty) { margin-top: 0.75rem; }
 
-.samples { margin-top: 2rem; }
-.samples h2 { font-size: 1.0625rem; font-weight: 650; }
-.samples button { padding: 0.4375rem 0; border: 0; background: none; text-align: left; text-decoration: underline; text-decoration-color: #7f9e90; text-underline-offset: 0.25em; }
-.samples button:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+.samples { margin-top: 1.75rem; }
+.samples h2 { margin-top: 1.125rem; font-size: 1.0625rem; font-weight: 650; }
+.samples ul { display: grid; gap: 0.375rem; margin-top: 0.375rem; }
+.samples button { width: 100%; padding: 0.5625rem 0.875rem; border: 1px solid var(--line); border-radius: 0.375rem; background: #f3f7f5; text-align: left; }
+.samples button:hover { border-color: var(--forest); background: #fff; }
 
-#answer { margin-top: 2rem; }
+#answer { scroll-margin-top: 1rem; }
+#answer:not(:empty) { margin-top: 1.75rem; }
 #answer h2 { font-size: 1.25rem; line-height: 1.3; font-weight: 700; }
 .reply { margin-top: 0.5rem; font-size: 1.1875rem; line-height: 1.55; white-space: pre-line; }
-.reply mark { background: linear-gradient(transparent 6%, var(--marker) 6% 94%, transparent 94%); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.reply strong { font-size: 1.3125rem; font-weight: 720; }
+.reply mark { background: linear-gradient(transparent 6%, var(--marker-pale) 6% 94%, transparent 94%); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.note { margin-top: 0.5rem; color: var(--quiet); font-size: 1rem; }
 .sources { margin-top: 0.875rem; }
 .sources h3 { font-size: 1rem; font-weight: 650; }
 .sources button { padding: 0.3125rem 0; border: 0; background: none; color: var(--forest); font-weight: 650; text-align: left; text-decoration: underline; text-underline-offset: 0.25em; }
-.sources button[aria-current='true'] { background: var(--marker); box-shadow: -0.375rem 0 0 var(--marker), 0.375rem 0 0 var(--marker); }
+.sources button[aria-current='true'] { text-decoration: none; }
+.sources button[aria-current='true']::after { content: ' (otwarty obok)'; font-weight: 400; }
+.sources blockquote { display: none; margin: 0.25rem 0 0.75rem; padding: 0.875rem 1rem; background: #fff; }
 .for-manager { margin-top: 0.875rem; padding: 0.875rem 1.125rem; background: #fff; border-radius: 0.5rem; }
 .for-manager h3 { font-size: 1rem; font-weight: 650; }
 .waiting { color: var(--quiet); }
 
-.sheet { position: sticky; top: 1.5rem; align-self: start; min-height: min(34rem, calc(100vh - 3rem)); max-height: calc(100vh - 3rem); overflow-y: auto; padding: 0 2.5rem 2.5rem; background: #fff; box-shadow: 0 1.25rem 2.25rem -1.5rem #1f4a3a80; }
+.sheet { position: sticky; top: 1.5rem; align-self: start; min-height: min(34rem, calc(100vh - 8.25rem)); max-height: calc(100vh - 8.25rem); overflow-y: auto; padding: 0 2.5rem 2.5rem; background: #fff; box-shadow: 0 1.25rem 2.25rem -1.5rem #1f4a3a80; }
 /* Stays while the text moves under it: a marked paragraph means little without the name of its document. */
 .sheet-head { position: sticky; top: 0; padding: 1.75rem 0 0.625rem; background: #fff; }
 .sheet > h2 { padding-top: 2.25rem; }
@@ -79,9 +88,12 @@ form label { display: block; margin-bottom: 0.375rem; font-weight: 650; }
 .to-answer { display: none; }
 .sheet .back { padding: 0.25rem 0; border: 0; background: none; color: var(--forest); text-decoration: underline; text-underline-offset: 0.25em; }
 .paragraphs li { margin-top: 0.875rem; }
+.numbered { padding-left: 1.75rem; list-style: decimal; }
+.numbered li::marker { color: var(--quiet); }
 .paragraphs .cited span { background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 0 / 100% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; box-shadow: 0 0 0 0.25rem var(--marker); }
 .shelf { margin-top: 1.375rem; }
-.shelf h3 { font-size: 1.0625rem; font-weight: 700; }
+.shelf summary { cursor: pointer; color: var(--quiet); }
+.shelf h3 { display: inline; color: var(--ink); font-size: 1.0625rem; font-weight: 700; }
 .shelf ul { columns: 2; column-gap: 2rem; margin-top: 0.25rem; }
 .shelf li { break-inside: avoid; }
 .shelf button { width: 100%; padding: 0.25rem 0; border: 0; background: none; text-align: left; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.25em; }
@@ -93,15 +105,23 @@ footer p + p { margin-top: 0.375rem; }
 footer a { color: var(--forest); text-underline-offset: 0.2em; }
 
 @media (max-width: 56rem) {
-  .sign { padding: 0.625rem 1rem; }
+  .sign { flex-wrap: wrap; gap: 0.125rem 0.625rem; padding: 0.625rem 1rem 0.75rem; }
+  .sign svg { width: 2.25rem; height: 2.25rem; }
+  .sign .about { width: 100%; margin: 0; font-size: 1rem; }
   main { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 1.5rem 1rem; }
   h1 { font-size: 1.75rem; }
   .sheet { position: static; min-height: 0; max-height: none; padding: 0 1.25rem 1.625rem; }
   .sheet-head { position: static; padding-top: 1.25rem; }
   .sheet > h2 { padding-top: 1.375rem; }
   .to-answer { display: block; }
+  .field button, .samples button, .sources button, .sheet .back, .shelf summary { min-height: 2.75rem; }
+  .sources button[aria-current='true'] { text-decoration: underline; }
+  .sources button[aria-current='true']::after { content: none; }
+  .sources blockquote { display: block; }
+  .shelf { margin-top: 0; border-top: 1px solid var(--line); }
+  .shelf summary { padding: 0.5625rem 0; }
   .shelf ul { columns: 1; }
-  .shelf button { padding: 0.5rem 0; }
+  .shelf button { min-height: 2.75rem; padding: 0.5rem 0; }
   footer { padding: 0 1rem 2rem; }
 }
 

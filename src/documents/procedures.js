@@ -88,8 +88,8 @@ export const PROCEDURES = [
     title: 'Sprzęt zimą',
     version: 'wersja 1, listopad 2025',
     paragraphs: [
-      'Od listopada do marca z pomp, myjek i wiertnic z chłodzeniem spuszczamy wodę po każdym zwrocie.',
-      'Sprzętu, w którym zamarzła woda, nie uruchamiamy. Najpierw odtaja w warsztacie co najmniej 12 godzin.',
+      'Od listopada do marca z pomp, myjek i przecinarek spuszczamy wodę po każdym zwrocie.',
+      'Sprzętu, w którym zamarzła woda, nie uruchamiamy. Najpierw musi odtajać w warsztacie, co najmniej 12 godzin.',
       'Akumulatory trzymamy w biurze, nie na placu. Poniżej zera szybko tracą pojemność.',
       'Zimą podnośnika nożycowego nie wynajmujemy na oblodzony plac. Kierowca może odmówić rozładunku.',
     ],

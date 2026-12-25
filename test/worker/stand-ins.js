@@ -35,6 +35,9 @@ export const modelReply = (content, stopReason = 'end_turn') => ({
   },
 });
 
+/** What the model writes when it wants one more search. */
+export const searchCall = (words) => modelReply([{ type: 'tool_use', id: 'toolu_1', name: 'szukaj_jeszcze', input: { czego: words } }], 'tool_use');
+
 export const citedText = (text, document, passage) => ({
   type: 'text',
   text,

@@ -21,7 +21,7 @@ export const RULES = [
     title: 'Rezerwacje',
     version: 'obowiązuje od 1 marca 2026',
     paragraphs: [
-      'Sprzęt można zarezerwować telefonicznie, mailem albo na miejscu, najwyżej 30 dni naprzód. Rezerwacja jest bezpłatna.',
+      'Sprzęt można zarezerwować telefonicznie, mailem albo na miejscu, najwyżej 30 dni naprzód. Za samą rezerwację nic nie pobieramy, płatne jest tylko późne odwołanie, zgodnie z regulaminem.',
       'Zarezerwowany sprzęt czeka 2 godziny od umówionej godziny odbioru. Potem można go wydać komuś innemu.',
       'Jeden klient może mieć najwyżej pięć sztuk sprzętu w rezerwacji. Większe zamówienia uzgadnia kierownik.',
       'Gdy zarezerwowany sprzęt się zepsuje, proponujemy podobny w tej samej cenie. Jeżeli nie mamy podobnego, dzwonimy do klienta najpóźniej w dniu poprzedzającym odbiór.',
@@ -69,7 +69,7 @@ export const RULES = [
     paragraphs: [
       'Reklamację przyjmujemy na miejscu, mailem albo listem. Klient podaje numer umowy i opisuje, co było nie tak.',
       'Na reklamację odpowiada kierownik w ciągu 14 dni od jej otrzymania.',
-      'Jeżeli zepsuł się z przyczyn technicznych, a my nie wymieniliśmy go w ciągu 4 godzin roboczych, oddajemy pieniądze za niewykorzystany czas i nie pobieramy opłaty za odbiór.',
+      'Jeżeli sprzęt zepsuł się z przyczyn technicznych, a my nie wymieniliśmy go w ciągu 4 godzin roboczych, oddajemy pieniądze za niewykorzystany czas i nie pobieramy opłaty za odbiór.',
       'Nie obiecuj klientowi wyniku reklamacji. Przyjmij zgłoszenie, wpisz datę i przekaż je kierownikowi tego samego dnia.',
     ],
   },
