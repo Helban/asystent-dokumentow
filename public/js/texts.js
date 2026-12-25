@@ -9,6 +9,8 @@ export const TEXTS = {
   paragraph: 'punkt',
   paragraphs: 'punkty',
   notFound: 'Nie znalazłem tego w dokumentach, więc nie będę zgadywać.',
+  nearest: 'Najbliżej tematu:',
+  restNotFound: 'Reszty nie znalazłem w dokumentach. Możesz wysłać kierownikowi takie pytanie:',
   forManager: 'Możesz wysłać kierownikowi takie pytanie:',
   library: 'Dokumenty wypożyczalni',
   allDocuments: 'Wszystkie dokumenty',

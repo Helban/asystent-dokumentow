@@ -2,8 +2,8 @@ const MAX_DECLINE_CHARACTERS = 200;
 
 const sourcesIn = (parts) => parts.flatMap(({ sources }) => sources.map(({ document, paragraph }) => `${document}/${paragraph}`));
 
-const problemsOfAnswer = ({ cites, opens, says = [] }, { outcome, text, sources }) => [
-  ...(outcome === 'answered' ? [] : [`the outcome is ${outcome}`]),
+const problemsOfAnswer = (expectedOutcome) => ({ cites, opens, says = [] }, { outcome, text, sources }) => [
+  ...(outcome === expectedOutcome ? [] : [`the outcome is ${outcome}`]),
   ...(sources.some((source) => cites.includes(source)) ? [] : [`cites ${sources.join(', ') || 'nothing'} instead of ${cites.join(' or ')}`]),
   ...(!opens || opens.test(text) ? [] : [`does not open with ${opens}`]),
   ...says.filter((pattern) => !pattern.test(text)).map((pattern) => `does not say ${pattern}`),
@@ -16,7 +16,8 @@ const problemsOfDecline = ({ says = [] }, { outcome, text }) => [
 ];
 
 const PROBLEMS_BY_KIND = {
-  answer: problemsOfAnswer,
+  answer: problemsOfAnswer('answered'),
+  partly: problemsOfAnswer('partlyAnswered'),
   handover: (_, { outcome }) => (outcome === 'handedOver' ? [] : ['not handed over']),
   decline: problemsOfDecline,
 };

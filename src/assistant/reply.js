@@ -1,4 +1,4 @@
-import { groupByDocument, HANDOVER_TOOL, SEARCH_TOOL } from './request.js';
+import { groupByDocument, HANDOVER_TOOL, MISSING, SEARCH_TOOL } from './request.js';
 
 const FINISHED = ['end_turn', 'tool_use'];
 
@@ -19,7 +19,7 @@ const sourcesOf = (citations, groups) => {
   return [...sources.values()];
 };
 
-const ENDS_WITH_WORD = /\p{L}[.,;:!?]?$/u;
+const ENDS_WITH_WORD = /(?:\p{L}|[\p{L}\p{N}][.,;:!?])$/u;
 const STARTS_WITH_LETTER = /^\p{L}/u;
 
 /** The model sometimes leaves out the space where a quotation begins, and two words run together. */
@@ -34,22 +34,33 @@ const partsOf = (content, groups) => content
     sources: sourcesOf(citations, groups),
   }));
 
-/** Returns what the model wrote for a tool, or null when it did not use it. */
-const writtenFor = (content, tool, field) => {
-  const call = content.find(({ type, name }) => type === 'tool_use' && name === tool);
-  if (!call) return null;
-  const text = call.input[field];
-  if (typeof text !== 'string' || text.trim() === '') throw new UnusableReplyError(`${tool} without a word`);
+/** Returns the text the model gave to a tool under a name. Throws when there is none. */
+const textFor = ({ name, input }, field) => {
+  const text = input[field];
+  if (typeof text !== 'string' || text.trim() === '') throw new UnusableReplyError(`${name} without a word`);
   return text.trim();
 };
 
-/** What to look for once more, or null when the model has answered. */
-export const readSearch = ({ content, stop_reason: stopReason }) => (stopReason === 'tool_use' ? writtenFor(content, SEARCH_TOOL, 'czego') : null);
+const callOf = (content, tool) => content.find(({ type, name }) => type === 'tool_use' && name === tool);
 
-const outcomeOf = (parts, handover) => {
-  if (handover) return 'handedOver';
-  // Decided by the sources and not by the wording: whatever has none is never shown as an answer of the documents.
-  return parts.some(({ sources }) => sources.length) ? 'answered' : 'noSource';
+/** What to look for once more, or null when the model has answered. */
+export const readSearch = ({ content, stop_reason: stopReason }) => {
+  const call = stopReason === 'tool_use' ? callOf(content, SEARCH_TOOL) : null;
+  return call ? textFor(call, 'czego') : null;
+};
+
+/** Returns the call that says a part is missing while the part that is known has been left out, or null. */
+export const callWithoutKnownPart = ({ content }) => {
+  const call = callOf(content, HANDOVER_TOOL);
+  const hasSource = content.some(({ type, citations }) => type === 'text' && citations?.length);
+  return call?.input.brakuje === MISSING.part && !hasSource ? call : null;
+};
+
+/** Decided by the sources and not by the wording: whatever has none is never shown as an answer of the documents. */
+const outcomeOf = (parts, handoverCall) => {
+  const hasSource = parts.some(({ sources }) => sources.length);
+  if (!handoverCall) return hasSource ? 'answered' : 'noSource';
+  return hasSource && handoverCall.input.brakuje === MISSING.part ? 'partlyAnswered' : 'handedOver';
 };
 
 /**
@@ -59,7 +70,8 @@ const outcomeOf = (parts, handover) => {
 export const readReply = ({ content, stop_reason: stopReason }, passages) => {
   if (!FINISHED.includes(stopReason)) throw new UnusableReplyError(`stop reason ${stopReason}`);
   const parts = partsOf(content, groupByDocument(passages));
-  const handover = writtenFor(content, HANDOVER_TOOL, 'pytanie');
+  const handoverCall = callOf(content, HANDOVER_TOOL);
+  const handover = handoverCall ? textFor(handoverCall, 'pytanie') : null;
   if (!parts.length && !handover) throw new UnusableReplyError('an empty reply');
-  return { outcome: outcomeOf(parts, handover), parts, handover };
+  return { outcome: outcomeOf(parts, handoverCall), parts, handover };
 };

@@ -29,12 +29,12 @@ export const STORED_ANSWERS = [
       "mlot/3"
     ],
     "isLastTry": false,
-    "digest": "02b43efbd9373aba101a2baf30157b9fa91bb5a2abec850546b415435f5aac62",
+    "digest": "bd1c0ce8a8be33a1a81a041930699894d2b1bd8562a55b77cb98fc2e362b73d0",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Dopłaca 60 zł. ",
+          "text": "Dopłaca 60 zł, jeśli to młot wyburzeniowy 15 kg. ",
           "sources": []
         },
         {
@@ -51,7 +51,7 @@ export const STORED_ANSWERS = [
           "sources": []
         },
         {
-          "text": "młot wyburzeniowy 15 kg kosztuje za 1 dobę 120 zł",
+          "text": "1 doba tego młota kosztuje 120 zł",
           "sources": [
             {
               "document": "cennik-2026",
@@ -60,7 +60,7 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", więc 120 zł ÷ 2 = 60 zł.",
+          "text": ", więc 120 zł : 2 = 60 zł.",
           "sources": []
         }
       ],
@@ -98,16 +98,16 @@ export const STORED_ANSWERS = [
       "zgrzewarka/3"
     ],
     "isLastTry": false,
-    "digest": "47b94fb4445e9381cddf06308d185a078f32916565f023a71aa629d9b2a3ddf2",
+    "digest": "b6e6403e64403a18bd38eda036a05801f38cc6122bb6d0c708bcdca7b2e57ee1",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Poleć ",
+          "text": "Poleć mu pompę do brudnej wody, opróżnianie trwa około 20 minut. Ten czas dotyczy ",
           "sources": []
         },
         {
-          "text": "pompę do brudnej wody; piwnicę 50 m² z wodą po kostki opróżni w około 20 minut",
+          "text": "zalanej piwnicy 50 m² z wodą po kostki",
           "sources": [
             {
               "document": "pompa",
@@ -116,11 +116,11 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ". ",
+          "text": ", a pompa ",
           "sources": []
         },
         {
-          "text": "Wypompowuje do 250 litrów na minutę",
+          "text": "wypompowuje do 250 litrów na minutę",
           "sources": [
             {
               "document": "pompa",
@@ -129,7 +129,7 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", więc przy większej piwnicy lub głębszej wodzie licz się z dłuższym czasem. Zapytaj, co jest w wodzie, bo pompa ",
+          "text": ". Uprzedź go, że ",
           "sources": []
         },
         {
@@ -182,12 +182,12 @@ export const STORED_ANSWERS = [
       "mlot/4"
     ],
     "isLastTry": false,
-    "digest": "208af740dc58f02392b6261f064e490416adf45ba0e90db303870064608fd0d9",
+    "digest": "12648dfa8278b3e52e453af82738f68e3f1bbe6ef971addbed416b7a82861375",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Obowiązuje go 115 zł brutto za dobę. ",
+          "text": "Obowiązuje go stawka 115 zł brutto za dobę.\n\n",
           "sources": []
         },
         {
@@ -200,7 +200,7 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", a w cenniku z 2025 roku jest: ",
+          "text": ", więc przy umowie z 20 lutego stosujesz cennik 2025. Dla pozycji ",
           "sources": []
         },
         {
@@ -231,6 +231,8 @@ export const STORED_ANSWERS = [
       "cennik-2026/0",
       "cennik-2026/1",
       "cennik-2026/2",
+      "cennik-2026/3",
+      "cennik-2026/4",
       "cennik-2026/5",
       "cennik-2026/6",
       "cennik-2026/7",
@@ -249,16 +251,18 @@ export const STORED_ANSWERS = [
       "cennik-2025/0",
       "cennik-2025/1",
       "cennik-2025/2",
+      "cennik-2025/3",
+      "cennik-2025/4",
       "telefon/0",
       "telefon/1",
       "telefon/2"
     ],
     "isLastTry": true,
-    "digest": "1da51863c71b7a21ff99b3f4d99e4adfbe6a00f572cb18102c33f2b01dc02fb3",
+    "digest": "1c9ee2b621bcb407f36de4b4eacfdb17e0974bccd4b0de727c57688e052f22d5",
     "reply": {
       "outcome": "handedOver",
       "parts": [],
-      "handover": "Ile kosztuje wynajem minikoparki na dobę i jaka jest za nią kaucja? Czy mamy ją w ofercie? W cenniku 2026 jej nie ma."
+      "handover": "Czy wynajmujemy minikoparkę, a jeśli tak, to ile kosztuje wynajem za dobę?"
     }
   }
 ];

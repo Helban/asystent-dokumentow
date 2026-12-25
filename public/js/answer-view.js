@@ -21,6 +21,9 @@ const replyView = (parts) => {
   return element('p', { className: 'reply' }, element('strong', {}, ...result), ...reasons);
 };
 
+/** What the documents say about the same matter when they do not answer the question. */
+const nearestView = (parts) => element('p', { className: 'reply' }, element('b', {}, TEXTS.nearest), ' ', ...parts.map(({ text, sources }) => pieceView(text, sources.length > 0)));
+
 /** The cited paragraphs of every document, in the order of the first mention. */
 const sourcesIn = (parts) => {
   const cited = new Map();
@@ -45,7 +48,7 @@ const sourcesView = (sources, library, onOpen) => {
     element('ul', {}, ...links.map((link, index) => element('li', {}, link, ...excerpts(sources[index])))));
 };
 
-const handoverView = (question) => element('div', { className: 'for-manager' }, element('h3', {}, TEXTS.forManager), element('p', {}, question));
+const handoverView = (question, title) => element('div', { className: 'for-manager' }, element('h3', {}, title), element('p', {}, question));
 
 const note = (text) => element('p', { className: 'note' }, text);
 
@@ -60,10 +63,11 @@ export const showAnswer = (area, { question, reply, library, onOpen }) => {
   const blocks = [element('h2', {}, question)];
   if (outcome === 'handedOver') blocks.push(element('p', { className: 'reply' }, element('strong', {}, TEXTS.notFound)));
   // Without a source the model only says in its own words what the sentence above has said.
-  if (parts.length && (outcome !== 'handedOver' || sources.length)) blocks.push(replyView(parts));
+  if (outcome === 'handedOver' && sources.length) blocks.push(nearestView(parts));
+  if (outcome !== 'handedOver') blocks.push(replyView(parts));
   if (outcome === 'noSource') blocks.push(note(TEXTS.noSource));
   if (sources.length) blocks.push(note(TEXTS.marked), sourcesView(sources, library, onOpen));
   else library.showList();
-  if (handover) blocks.push(handoverView(handover));
+  if (handover) blocks.push(handoverView(handover, outcome === 'partlyAnswered' ? TEXTS.restNotFound : TEXTS.forManager));
   area.replaceChildren(...blocks);
 };

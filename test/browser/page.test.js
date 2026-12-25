@@ -14,6 +14,7 @@ let address;
 let browser;
 let page;
 let usualReplies;
+let visitors = 0;
 before(async () => {
   standIns = await startStandIns();
   usualReplies = { ...standIns.replies };
@@ -28,7 +29,9 @@ after(async () => {
 });
 beforeEach(async () => {
   Object.assign(standIns.replies, usualReplies);
-  page = await browser.newPage({ viewport: { width: 1366, height: 800 } });
+  // An address of its own for every test, or the limit of questions in a minute stops the later ones.
+  visitors += 1;
+  page = await browser.newPage({ viewport: { width: 1366, height: 800 }, extraHTTPHeaders: { 'CF-Connecting-IP': `198.51.100.${visitors}` } });
   await page.route('https://challenges.cloudflare.com/**', (route) => route.fulfill({ contentType: 'text/javascript', body: TURNSTILE }));
   await page.goto(address);
   await page.locator('.shelf').first().waitFor();
@@ -88,6 +91,33 @@ test('what the model writes is shown as text', async () => {
   await askOwn(OWN_QUESTION);
   await page.getByText('<img src=x').waitFor();
   assert.equal(await page.locator('#answer img').count(), 0);
+});
+
+test('without an answer the nearest rule is shown as such, with its source, before the question for the manager', async () => {
+  standIns.replies.anthropic = (call) => {
+    const { body } = replyCiting('§ 4.')(call);
+    const handover = { type: 'tool_use', id: 'toolu_1', name: 'zapytaj_kierownika', input: { pytanie: 'Jak długo można wynajmować?' } };
+    return modelReply([...body.content, handover], 'tool_use');
+  };
+  await askOwn(OWN_QUESTION);
+  await page.locator('.for-manager').waitFor();
+  const shown = await page.locator('#answer').innerText();
+  const places = ['nie będę zgadywać', 'Najbliżej tematu: Połowę stawki dobowej.', 'Regulamin wypożyczalni, § 4', 'Jak długo można wynajmować?'].map((text) => shown.indexOf(text));
+  assert.ok(places.every((place, index) => place > (places[index - 1] ?? -1)), `${places}: ${shown}`);
+  assert.match(await page.locator('#sheet .cited').innerText(), /^§ 4\./);
+});
+
+test('a half answer is shown as an answer, and only the rest is said to be missing', async () => {
+  standIns.replies.anthropic = (call) => {
+    const { body } = replyCiting('§ 4.')(call);
+    return modelReply([...body.content, { type: 'tool_use', id: 'toolu_1', name: 'zapytaj_kierownika', input: { brakuje: 'czesci_odpowiedzi', pytanie: 'Ile waży młot?' } }], 'tool_use');
+  };
+  await askOwn(OWN_QUESTION);
+  await page.locator('.for-manager').waitFor();
+  const shown = await page.locator('#answer').innerText();
+  assert.match(shown, /Reszty nie znalazłem w dokumentach/);
+  assert.doesNotMatch(shown, /nie będę zgadywać|Najbliżej tematu/);
+  assert.equal(await page.locator('.reply strong').innerText(), 'Połowę stawki dobowej.');
 });
 
 test('two places of one document are one source, and both are marked', async () => {

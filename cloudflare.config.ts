@@ -30,8 +30,9 @@ export default defineConfig(({ mode }) => {
         DAILY_USE: bindings.durableObject({ worker: name, exportName: 'DailyUse' }),
         QUESTION_BURSTS: bindings.rateLimit({ namespace: isCheck ? '4202' : '4201', simple: { limit: 6, period: 60 } }),
         PUBLIC_HOST: bindings.text(PUBLIC_HOST),
-        // A question costs about 0.01 USD, or 0.02 when the model searches twice. One written to make it talk up to its limit
-        // costs about 0.05, so the worst day is 2.5 USD, or twice that if every question also had to be repeated on another model.
+        // A question costs about 0.01 USD, or 0.02 when the model searches twice. One written to make it talk up to its limit in
+        // all three requests costs about 0.08, so the worst day is 4 USD, or twice that if each also had to be repeated on another
+        // model.
         // Our own checks all come from one address.
         LIMITS: bindings.json({ questionsPerAddress: isCheck ? 50 : 20, questionsPerDay: 50 }),
         TIMEOUTS_MS: bindings.json({ turnstile: 5000, model: 25_000 }),

@@ -12,7 +12,8 @@ The company, Wypożyczalnia Borsuk (a tool rental), and its 39 documents are inv
 2. Claude Sonnet 5.6 gets those paragraphs, not the library, and answers with citations.
 3. When something is missing, the model may search once more in its own words ("generator" becomes "agregat prądotwórczy"),
    and is then asked again with everything found.
-4. The server checks every source against the documents. A text without a source is not reported as an answer.
+4. When only half of a question has an answer, that half is answered and the rest is worded for the manager.
+5. The server checks every source against the documents. A text without a source is not reported as an answer.
 
 ## Run
 
@@ -51,6 +52,8 @@ and 0.55 USD:
   without any source is shown with a note that it does not come from the documents.
 - The offered questions are answered from stored replies, free of charge and also past the daily limit. They are the model's
   own words, untouched. A test fails when the documents or the instructions change and the replies were not renewed.
+- Without an answer the page says so first. What the documents say nearest to the matter follows under its own heading, so that
+  nobody takes it for the answer.
 - Paragraphs are counted from 0 in the code: `regulamin`, paragraph 3 is § 4.
 
 ## Limits of this demo

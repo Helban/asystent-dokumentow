@@ -3,6 +3,7 @@ import { DOCUMENTS } from '../documents/index.js';
 export const MODEL = 'claude-sonnet-5-6';
 export const SEARCH_TOOL = 'szukaj_jeszcze';
 export const HANDOVER_TOOL = 'zapytaj_kierownika';
+export const MISSING = { everything: 'calej_odpowiedzi', part: 'czesci_odpowiedzi' };
 // An answer takes about 170 tokens, the longest one measured took 605. The rest is a limit on the cost of a recital.
 const MAX_TOKENS = 1500;
 const EFFORT = 'low';
@@ -22,8 +23,11 @@ const handoverTool = {
   strict: true,
   input_schema: {
     type: 'object',
-    properties: { pytanie: { type: 'string', description: 'Samo pytanie, bez wstępu o tym, kto pyta, zrozumiałe bez dodatkowych wyjaśnień.' } },
-    required: ['pytanie'],
+    properties: {
+      brakuje: { type: 'string', enum: [MISSING.everything, MISSING.part], description: 'Czego nie ma w dokumentach: odpowiedzi na całe pytanie czy tylko na jego część.' },
+      pytanie: { type: 'string', description: 'Samo pytanie o to, czego brakuje, bez wstępu o tym, kto pyta, zrozumiałe bez dodatkowych wyjaśnień.' },
+    },
+    required: ['brakuje', 'pytanie'],
     additionalProperties: false,
   },
 };
@@ -48,8 +52,22 @@ export const FIRST_TRY = {
 
 export const LAST_TRY = {
   tools: [handoverTool],
-  system: instructions(`Gdy fragmenty nie odpowiadają na pytanie, powiedz jednym zdaniem, czego nie ma w dokumentach, i użyj narzędzia ${HANDOVER_TOOL}.`),
+  system: instructions(`Gdy fragmenty odpowiadają tylko na część pytania, odpowiedz na tę część tak jak zwykle, o reszcie nie pisz ani słowa, a potem użyj narzędzia ${HANDOVER_TOOL} z pytaniem o samą resztę.
+- Gdy fragmenty nie odpowiadają na żadną część pytania, sprawdź, czy któryś mówi o tej samej sprawie coś, co pracownik może od razu wykorzystać. Jeżeli tak, napisz to najpierw jednym zdaniem z cytatem, na przykład przy pytaniu o wagę maszyny: „Ładują ją dwie osoby.”. Jeżeli nie, nic nie pisz: samo to samo słowo albo ta sama maszyna to za mało. Potem użyj narzędzia ${HANDOVER_TOOL}.
+- W tym zdaniu nie pisz, czego nie ma w dokumentach, bo pracownik zobaczy to na ekranie. Gdy przytaczasz liczbę, termin albo zakaz, które ktoś w pośpiechu mógłby wziąć za odpowiedź, powiedz wprost, czego dotyczą i z jakiego powodu, na przykład: „30 dni to nie najdłuższy czas wynajmu, tylko najwcześniejsza rezerwacja.”.
+- W pytaniu dla kierownika nie zakładaj, że firma coś robi albo ma, jeżeli dokumenty tego nie mówią. Zapytaj najpierw, czy tak jest.`),
 };
+
+/** Asks for the part of the answer that the model knows but has not written. The question about the rest has been taken over. */
+export const requestForKnownPart = (request, { content }, call) => ({
+  ...request,
+  tool_choice: { type: 'none' },
+  messages: [
+    ...request.messages,
+    { role: 'assistant', content },
+    { role: 'user', content: [{ type: 'tool_result', tool_use_id: call.id, content: 'Zapisane. Teraz odpowiedz pracownikowi na tę część pytania, na którą odpowiadają dokumenty. O reszcie nie pisz.' }] },
+  ],
+});
 
 /** The passages of one document together, in the order in which the model gets them. Its citations count in this order. */
 export const groupByDocument = (passages) => DOCUMENTS

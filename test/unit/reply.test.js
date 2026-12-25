@@ -32,6 +32,7 @@ test('words that ran together where a quotation begins are parted, asterisks go,
   const textOf = (...pieces) => read(pieces.map((piece) => text(piece, citation(0, 0)))).parts.map((part) => part.text).join('');
   assert.equal(textOf('Wyślij wezwanie, bo', 'po 7 dniach'), 'Wyślij wezwanie, bo po 7 dniach');
   assert.equal(textOf('Poleć pompę.', 'Zalaną piwnicę', ' opróżnia w 20', ' minut'), 'Poleć pompę. Zalaną piwnicę opróżnia w 20 minut');
+  assert.equal(textOf('Zacznij o 6:45.', 'To przed otwarciem, o 7', '.', '00'), 'Zacznij o 6:45. To przed otwarciem, o 7.00');
   assert.equal(textOf('**Zapłaci 65 zł**', ', razem'), 'Zapłaci 65 zł, razem');
   assert.equal(textOf('dopłata', ' ósma', ', czyli ', '60 zł', '.'), 'dopłata ósma, czyli 60 zł.');
 });
@@ -43,6 +44,13 @@ test('a text without a source is not called an answer', () => {
 test('a handover without a word of text is a reply', () => {
   const reply = read([handover({ pytanie: ' Ile kosztuje minikoparka? ' })], 'tool_use');
   assert.deepEqual(reply, { outcome: 'handedOver', parts: [], handover: 'Ile kosztuje minikoparka?' });
+});
+
+test('a part of the answer is told from what is only near the matter, by what the model says is missing', () => {
+  const outcomeWhen = (brakuje, ...sources) => read([text('Doba kosztuje 130 zł.', ...sources), handover({ brakuje, pytanie: 'Ile waży?' })], 'tool_use').outcome;
+  assert.equal(outcomeWhen('czesci_odpowiedzi', citation(1, 0)), 'partlyAnswered');
+  assert.equal(outcomeWhen('calej_odpowiedzi', citation(1, 0)), 'handedOver');
+  assert.equal(outcomeWhen('czesci_odpowiedzi'), 'handedOver');
 });
 
 test('a mixed reply keeps apart what has a source and what has none', () => {

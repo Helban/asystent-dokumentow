@@ -50,6 +50,24 @@ test('a second search adds to the first, and the sources point at the joined pas
   assert.deepEqual(reply.parts[0].sources, [{ document: 'agregat', paragraph: 2 }]);
 });
 
+test('a known half that was left out is asked for, and the question about the rest is kept', async () => {
+  const silent = { ...toolCall(HANDOVER_TOOL, { brakuje: 'czesci_odpowiedzi', pytanie: 'Ile waży?' }), content: [{ type: 'tool_use', id: 'toolu_1', name: HANDOVER_TOOL, input: { brakuje: 'czesci_odpowiedzi', pytanie: 'Ile waży?' } }] };
+  const client = clientGiving(silent, answered(0, 0));
+  const { search } = searchIn({ pytanie: ['agregat/2'] });
+  const { reply, usages } = await ask(client, 'pytanie', search);
+  assert.deepEqual([reply.outcome, reply.handover, reply.parts[0].text], ['partlyAnswered', 'Ile waży?', 'Nie.']);
+  assert.equal(usages.length, 2);
+  const { messages, tool_choice: choice } = client.requests[1];
+  assert.deepEqual([messages.length, messages[2].content[0].tool_use_id, choice], [3, 'toolu_1', { type: 'none' }]);
+});
+
+test('a missing whole answer is not asked about again', async () => {
+  const client = clientGiving(toolCall(HANDOVER_TOOL, { brakuje: 'calej_odpowiedzi', pytanie: 'Czy mamy koparkę?' }));
+  const { search } = searchIn({ koparka: ['zima/0'] });
+  assert.equal((await ask(client, 'koparka', search)).reply.outcome, 'handedOver');
+  assert.equal(client.requests.length, 1);
+});
+
 test('the last request offers no further search', async () => {
   const client = clientGiving(toolCall(SEARCH_TOOL, { czego: 'koparka' }), toolCall(HANDOVER_TOOL, { pytanie: 'Czy mamy koparkę?' }));
   const { search } = searchIn({ koparka: ['zima/0'] });
