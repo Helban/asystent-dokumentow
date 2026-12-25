@@ -1,5 +1,4 @@
-import { documentsFor } from '../domain/documents.js';
-import { parseRole } from '../domain/roles.js';
+import { DOCUMENTS } from '../documents/index.js';
 import { SAMPLE_QUESTIONS } from '../domain/sample-questions.js';
 import { answerQuestion } from './questions.js';
 import { ApiError, json } from './responses.js';
@@ -25,13 +24,8 @@ const requireSameOrigin = (request) => {
   if (request.headers.get('Origin') !== new URL(request.url).origin) throw new ApiError(403, 'badRequest');
 };
 
-/** What a role works with: the documents it may read and questions to start from. */
-const showDesk = ({ request }) => {
-  const role = parseRole(new URL(request.url).searchParams.get('role'));
-  if (!role) throw new ApiError(422, 'badRequest');
-  const documents = documentsFor(role).map(({ id, title, version, paragraphs }) => ({ id, title, version, paragraphs }));
-  return json({ role, documents, samples: SAMPLE_QUESTIONS[role] });
-};
+/** What the page starts with: every document the assistant answers from, and questions to begin with. */
+const showLibrary = () => json({ documents: DOCUMENTS, samples: SAMPLE_QUESTIONS });
 
 const showSiteKey = ({ env }) => json({ siteKey: env.TURNSTILE_SITE_KEY });
 
@@ -41,7 +35,7 @@ const takeQuestion = async (call) => {
 };
 
 const ROUTES = {
-  'GET /api/desk': showDesk,
+  'GET /api/library': showLibrary,
   'GET /api/human-check': showSiteKey,
   'POST /api/questions': takeQuestion,
 };

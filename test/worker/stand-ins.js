@@ -35,17 +35,25 @@ export const modelReply = (content, stopReason = 'end_turn') => ({
   },
 });
 
-export const citedText = (text, document, paragraph) => ({
+export const citedText = (text, document, passage) => ({
   type: 'text',
   text,
-  citations: [{ type: 'content_block_location', document_index: document, start_block_index: paragraph, end_block_index: paragraph + 1 }],
+  citations: [{ type: 'content_block_location', document_index: document, start_block_index: passage, end_block_index: passage + 1 }],
 });
+
+/** Cites the passage that begins with these words, wherever the search has put it in the request. */
+export const replyCiting = (beginning) => ({ body }) => {
+  const documents = body.messages[0].content.filter(({ type }) => type === 'document');
+  const passageIn = ({ source }) => source.content.findIndex(({ text }) => text.startsWith(beginning));
+  const document = documents.findIndex((block) => passageIn(block) >= 0);
+  return modelReply([citedText('Połowę stawki dobowej.', document, passageIn(documents[document]))]);
+};
 
 /** The two outside services. A test changes `replies` to make them answer in another way. */
 export const startStandIns = async () => {
   const replies = {
     turnstile: ({ body }) => ({ body: body.response === 'human' ? { success: true } : { success: false, 'error-codes': ['invalid-input-response'] } }),
-    anthropic: () => modelReply([citedText('Połowę stawki dobowej.', 0, 3)]),
+    anthropic: replyCiting('§ 4.'),
   };
   const turnstile = await listen((call) => replies.turnstile(call));
   const anthropic = await listen((call) => replies.anthropic(call));

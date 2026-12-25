@@ -1,5 +1,4 @@
 import { parseQuestion } from '../domain/question.js';
-import { parseRole } from '../domain/roles.js';
 import { storedAnswerFor } from '../domain/stored-answers.js';
 import { visitorAddress } from '../limits/address.js';
 import { isOwnCheck, requireHuman } from './human-check.js';
@@ -13,18 +12,16 @@ const requireAllowance = async (env, address) => {
 };
 
 /** Checks what is free first and what costs last. A question with a stored answer costs nothing, so nobody is checked for it. */
-export const answerQuestion = async ({ request, env }, { role: roleText, question: text, token }) => {
-  const role = parseRole(roleText);
-  if (!role) throw new ApiError(422, 'badRequest');
+export const answerQuestion = async ({ request, env }, { question: text, token }) => {
   const { question, problem } = parseQuestion(text);
   if (problem) throw new ApiError(422, problem);
 
-  const stored = storedAnswerFor(role, question);
+  const stored = storedAnswerFor(question);
   if (stored) return { origin: 'stored', ...stored };
 
   if (!await isOwnCheck(request, env)) await requireHuman(env, { token, address: request.headers.get('CF-Connecting-IP') ?? undefined });
   await requireAllowance(env, visitorAddress(request));
-  const reply = await env.WRITERS.get(env.WRITERS.newUniqueId()).answer({ role, question });
+  const reply = await env.WRITERS.get(env.WRITERS.newUniqueId()).answer(question);
   if (!reply) throw new ApiError(503, 'unavailable');
   return { origin: 'live', ...reply };
 };

@@ -1,0 +1,97 @@
+export const PROCEDURES = [
+  {
+    id: 'wydanie',
+    title: 'Instrukcja dla lady: wydanie i zwrot',
+    version: 'wersja 4, maj 2026',
+    paragraphs: [
+      'Przed wydaniem uruchom sprzęt przy kliencie na co najmniej minutę i wpisz do protokołu stan licznika godzin, jeżeli sprzęt go ma.',
+      'Zrób cztery zdjęcia sprzętu, po jednym z każdej strony, i dołącz je do protokołu. Przy zwrocie zrób takie same.',
+      'Umowę na podnośnik nożycowy podpisz tylko z osobą, która okaże ważne zaświadczenie kwalifikacyjne UDT. Numer zaświadczenia wpisz do umowy. Bez zaświadczenia nie ma wynajmu, nawet dla stałego klienta. Podnośnik zawozi kierowca.',
+      'Do młota wyburzeniowego i szlifierki dodaj ochronniki słuchu i okulary. Są bezpłatne, ale trzeba je zwrócić.',
+      'Agregat wydajemy z pełnym bakiem i z pełnym bakiem przyjmujemy. Brakujące paliwo rozliczamy po 9 zł za litr.',
+      'Jeżeli przy zwrocie widzisz uszkodzenie, nie oceniaj winy przy kliencie. Zrób zdjęcia, wpisz opis do protokołu i zawołaj kierownika.',
+      'Rabat do 5% możesz dać bez pytania. O większy zapytaj kierownika.',
+    ],
+  },
+  {
+    id: 'rabaty',
+    title: 'Rabaty i należności',
+    version: 'obowiązuje od 1 kwietnia 2026',
+    paragraphs: [
+      'Pracownik lady może dać rabat do 5%, a kierownik do 15%. Powyżej 15% decyduje właściciel.',
+      'Firmie z umową ramową przysługuje stały rabat 10%. Nie łączy się go z innymi rabatami.',
+      'Po 7 dniach od terminu płatności wysyłamy przypomnienie, po 21 dniach wezwanie do zapłaty, a po 30 dniach wstrzymujemy wynajem dla tej firmy.',
+      'Z kaucji można zrezygnować tylko wobec firmy z umową ramową i tylko przy sprzęcie z kaucją do 800 zł.',
+    ],
+  },
+  {
+    id: 'kasa',
+    title: 'Kasa i zamknięcie dnia',
+    version: 'wersja 2, marzec 2026',
+    paragraphs: [
+      'Na początku dnia w kasie jest 300 zł na wydawanie reszty. Kwotę sprawdza osoba, która otwiera.',
+      'Kaucje w gotówce trzymamy w osobnej kopercie z numerem umowy, nigdy razem z utargiem.',
+      'Zwrot kaucji powyżej 1000 zł w gotówce zatwierdza kierownik.',
+      'Po zamknięciu policz kasę, wydrukuj raport dobowy i wpisz różnicę do zeszytu. O różnicy powyżej 20 zł powiadom kierownika od razu.',
+      'Utarg odkładamy do sejfu w biurze. Do banku wozi go kierownik we wtorki i piątki.',
+    ],
+  },
+  {
+    id: 'pierwszy-dzien',
+    title: 'Pierwszy dzień w pracy',
+    version: 'wersja 3, kwiecień 2026',
+    paragraphs: [
+      'Zacznij o 6:45, piętnaście minut przed otwarciem. Szatnia jest na zapleczu, szafka czeka z Twoim nazwiskiem.',
+      'Buty robocze i kamizelkę dostajesz od nas. Bez butów roboczych nie wchodzimy na plac.',
+      'Przez pierwsze dwa tygodnie nie wydajesz sprzętu samodzielnie. Umowy podpisuje z Tobą druga osoba z lady.',
+      'Przerwa trwa 30 minut, między 11:00 a 13:00. Przy ladzie zawsze ktoś zostaje.',
+      'Gdy nie możesz przyjść, zadzwoń do kierownika przed 6:30. SMS nie wystarczy.',
+    ],
+  },
+  {
+    id: 'serwis',
+    title: 'Przeglądy i drobne naprawy',
+    version: 'wersja 2, luty 2026',
+    paragraphs: [
+      'Sprzęt spalinowy przeglądamy co 50 godzin pracy albo co 3 miesiące, zależnie od tego, co wypadnie wcześniej.',
+      'Elektronarzędzia przeglądamy co 6 miesięcy. Data następnego przeglądu jest na naklejce przy tabliczce znamionowej.',
+      'Sprzętu po terminie przeglądu nie wydajemy, nawet gdy działa.',
+      'Uszkodzony sprzęt oznacz czerwoną zawieszką, wpisz usterkę do zeszytu serwisowego i odstaw na regał przy warsztacie.',
+      'Szczotki, wtyczki i linki wymieniamy sami. Silniki, hydraulikę i elektronikę wysyłamy do serwisu.',
+    ],
+  },
+  {
+    id: 'plac',
+    title: 'Bezpieczeństwo na placu',
+    version: 'wersja 1, marzec 2026',
+    paragraphs: [
+      'Klient wchodzi na plac tylko z pracownikiem. Dzieci zostają przy ladzie albo w samochodzie.',
+      'Wózkiem widłowym jeździ tylko osoba z uprawnieniami, której nazwisko jest na liście w biurze.',
+      'Paliwo stoi w zamkniętej szafie przy warsztacie. Na placu nie wolno palić.',
+      'Gaśnice wiszą przy ladzie, w warsztacie i przy szafie z paliwem. Apteczka jest pod ladą.',
+      'Po każdym wypadku, nawet drobnym, wezwij kierownika i zapisz zdarzenie w zeszycie wypadków.',
+    ],
+  },
+  {
+    id: 'telefon',
+    title: 'Rozmowa przez telefon',
+    version: 'wersja 1, styczeń 2026',
+    paragraphs: [
+      'Zapytaj, do czego sprzęt ma służyć, zanim podasz cenę. Klienci często proszą o większą maszynę, niż potrzebują.',
+      'Podawaj cenę za dobę razem z kaucją i kosztem dowozu, żeby klient nie był zaskoczony na miejscu.',
+      'Gdy nie znasz odpowiedzi, powiedz, że oddzwonisz, zapisz numer i oddzwoń tego samego dnia.',
+      'Numer alarmowy dla klientów po godzinach działa do 20:00, tylko w sprawie awarii wynajętego sprzętu.',
+    ],
+  },
+  {
+    id: 'zima',
+    title: 'Sprzęt zimą',
+    version: 'wersja 1, listopad 2025',
+    paragraphs: [
+      'Od listopada do marca z pomp, myjek i wiertnic z chłodzeniem spuszczamy wodę po każdym zwrocie.',
+      'Sprzętu, w którym zamarzła woda, nie uruchamiamy. Najpierw odtaja w warsztacie co najmniej 12 godzin.',
+      'Akumulatory trzymamy w biurze, nie na placu. Poniżej zera szybko tracą pojemność.',
+      'Zimą podnośnika nożycowego nie wynajmujemy na oblodzony plac. Kierowca może odmówić rozładunku.',
+    ],
+  },
+];

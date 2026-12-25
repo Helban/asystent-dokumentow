@@ -1,36 +1,19 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DOCUMENTS, documentsFor } from '../../src/domain/documents.js';
-import { ROLES } from '../../src/domain/roles.js';
-import { requestFor } from '../../src/assistant/request.js';
+import { DOCUMENTS } from '../../src/documents/index.js';
 
-const idsFor = (role) => documentsFor(role).map(({ id }) => id);
-
-test('each role reads its own documents and no others', () => {
-  const staffOnly = ['cennik-2025', 'wydanie'];
-  assert.deepEqual(idsFor('kierownik'), DOCUMENTS.map(({ id }) => id));
-  assert.deepEqual(DOCUMENTS.map(({ id }) => id).filter((id) => !idsFor('lada').includes(id)), ['rabaty']);
-  assert.deepEqual(DOCUMENTS.map(({ id }) => id).filter((id) => !idsFor('klient').includes(id)).toSorted(), [...staffOnly, 'rabaty'].toSorted());
-});
-
-test('a document names only roles that exist', () => {
-  for (const { id, readers } of DOCUMENTS) assert.ok(readers.every((role) => Object.hasOwn(ROLES, role)), id);
-});
-
-test('a request holds no word of a document the asker may not read', () => {
-  for (const role of Object.keys(ROLES)) {
-    const request = JSON.stringify(requestFor({ role, question: 'x' }));
-    const hidden = DOCUMENTS.filter(({ readers }) => !readers.includes(role));
-    for (const { title, paragraphs } of hidden) {
-      assert.ok(!request.includes(title), `${role}: ${title}`);
-      for (const paragraph of paragraphs) assert.ok(!request.includes(paragraph), `${role}: ${paragraph}`);
-    }
+test('every document has a name of its own, a title, a version and paragraphs', () => {
+  assert.equal(new Set(DOCUMENTS.map(({ id }) => id)).size, DOCUMENTS.length);
+  assert.equal(new Set(DOCUMENTS.map(({ title }) => title)).size, DOCUMENTS.length);
+  for (const { id, title, version, paragraphs } of DOCUMENTS) {
+    assert.match(id, /^[a-z0-9-]+$/);
+    assert.ok(title && version && paragraphs.length > 0 && paragraphs.every((text) => text.trim() === text && text !== ''), id);
   }
 });
 
-test('only the question comes after the cached part of a request', () => {
-  const [first, second] = ['pierwsze', 'drugie'].map((question) => requestFor({ role: 'lada', question }).messages[0].content);
-  assert.deepEqual(first.slice(0, -1), second.slice(0, -1));
-  assert.deepEqual(first.at(-2).cache_control, { type: 'ephemeral' });
-  assert.equal(first.at(-1).text, 'Pyta: pracownik lady\nPytanie:\npierwsze');
+test('a longer rental is never cheaper than a shorter one', () => {
+  const { paragraphs } = DOCUMENTS.find(({ id }) => id === 'cennik-2026');
+  const prices = paragraphs.map((text) => text.match(/1 doba (\d+) zł, od (\d) dób (\d+) zł/)).filter(Boolean);
+  assert.equal(prices.length, 21);
+  for (const [text, day, from, lower] of prices) assert.ok((from - 1) * day <= from * lower, text);
 });

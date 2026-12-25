@@ -1,0 +1,87 @@
+export const RULES = [
+  {
+    id: 'regulamin',
+    title: 'Regulamin wypożyczalni',
+    version: 'obowiązuje od 1 marca 2026',
+    paragraphs: [
+      '§ 1. Regulamin określa zasady wynajmu narzędzi i maszyn w Wypożyczalni Borsuk. Najemcą może być osoba pełnoletnia albo firma.',
+      '§ 2. Przy pierwszym wynajmie osoba prywatna pokazuje dowód osobisty lub paszport. Firma podaje NIP, a osoba odbierająca sprzęt okazuje pisemne upoważnienie. Nie kserujemy ani nie fotografujemy dokumentów tożsamości, spisujemy tylko dane do umowy.',
+      '§ 3. Doba wynajmu trwa 24 godziny i liczy się od godziny wydania sprzętu wpisanej w protokole.',
+      '§ 4. Zwrot do 60 minut po czasie nie powoduje dopłaty. Zwrot spóźniony o więcej niż 60 minut, ale nie więcej niż 4 godziny, kosztuje połowę stawki za 1 dobę z cennika. Powyżej 4 godzin naliczamy pełną stawkę za 1 dobę.',
+      '§ 5. Wynajem można przedłużyć telefonicznie, najpóźniej 2 godziny przed końcem umówionego czasu, jeżeli nikt inny nie zarezerwował sprzętu.',
+      '§ 6. Kaucję pobieramy przed wydaniem sprzętu i oddajemy przy zwrocie, po sprawdzeniu sprzętu. Kaucję wpłaconą kartą zwracamy na tę samą kartę.',
+      '§ 7. Rezerwację można odwołać bez kosztów do godziny 16:00 dnia poprzedzającego odbiór. Później zatrzymujemy 30% stawki za pierwszą dobę.',
+      '§ 8. Sprzętu nie wolno podnajmować ani wywozić poza granice Polski.',
+      '§ 9. Najemca zwraca sprzęt oczyszczony. Za czyszczenie sprzętu zwróconego w stanie wymagającym mycia doliczamy opłatę z cennika.',
+      '§ 10. Podnośnik nożycowy wynajmujemy tylko osobie, która okaże ważne zaświadczenie kwalifikacyjne UDT.',
+    ],
+  },
+  {
+    id: 'rezerwacje',
+    title: 'Rezerwacje',
+    version: 'obowiązuje od 1 marca 2026',
+    paragraphs: [
+      'Sprzęt można zarezerwować telefonicznie, mailem albo na miejscu, najwyżej 30 dni naprzód. Rezerwacja jest bezpłatna.',
+      'Zarezerwowany sprzęt czeka 2 godziny od umówionej godziny odbioru. Potem można go wydać komuś innemu.',
+      'Jeden klient może mieć najwyżej pięć sztuk sprzętu w rezerwacji. Większe zamówienia uzgadnia kierownik.',
+      'Gdy zarezerwowany sprzęt się zepsuje, proponujemy podobny w tej samej cenie. Jeżeli nie mamy podobnego, dzwonimy do klienta najpóźniej w dniu poprzedzającym odbiór.',
+    ],
+  },
+  {
+    id: 'dostawa',
+    title: 'Dostawa i odbiór sprzętu',
+    version: 'obowiązuje od 1 kwietnia 2026',
+    paragraphs: [
+      'Sprzęt dowozimy od poniedziałku do piątku między 7:00 a 17:00. W soboty wydajemy tylko na miejscu, od 8:00 do 13:00. W niedzielę jest nieczynne.',
+      'Dostawa do 10 km od wypożyczalni kosztuje 60 zł w jedną stronę. Każdy kolejny rozpoczęty kilometr to 4 zł. Nie jeździmy dalej niż 50 km.',
+      'Przy wynajmie za co najmniej 1000 zł brutto dostawa do 10 km jest bezpłatna w obie strony.',
+      'Podnośnik nożycowy i agregat dowozimy zawsze sami, klient nie może zabrać ich własnym autem.',
+      'Klient musi zapewnić dojazd dla auta o długości 7 m i kogoś, kto podpisze protokół. Gdy nikogo nie ma, kierowca czeka 15 minut i wraca, a kurs jest płatny.',
+    ],
+  },
+  {
+    id: 'uszkodzenia',
+    title: 'Uszkodzenia, awarie i kradzież',
+    version: 'obowiązuje od 1 marca 2026',
+    paragraphs: [
+      'Awaria z przyczyn technicznych: klient przestaje używać sprzętu i dzwoni. Wymieniamy sprzęt na sprawny w ciągu 4 godzin roboczych albo oddajemy pieniądze za niewykorzystany czas.',
+      'Uszkodzenie z winy klienta: klient płaci za naprawę według faktury serwisu, nie więcej niż wartość sprzętu wpisana w protokole. Do czasu wyceny zatrzymujemy kaucję, najdłużej 14 dni.',
+      'Normalne zużycie, na przykład starte szczotki silnika albo tępe wiertło, nie jest uszkodzeniem i nic nie kosztuje.',
+      'Kradzież: klient zgłasza ją na policję i w ciągu 24 godzin przekazuje nam potwierdzenie zgłoszenia. Bez potwierdzenia naliczamy dalszy wynajem.',
+      'Zalanie silnika wodą i praca agregatu bez oleju to zawsze uszkodzenie z winy klienta.',
+    ],
+  },
+  {
+    id: 'faktury',
+    title: 'Płatności i faktury',
+    version: 'obowiązuje od 1 marca 2026',
+    paragraphs: [
+      'Przyjmujemy gotówkę, kartę i BLIK. Wynajem opłaca się z góry za cały umówiony czas.',
+      'Fakturę wystawiamy w dniu zwrotu sprzętu. NIP trzeba podać przed wystawieniem paragonu.',
+      'Przelewem z odroczonym terminem płaci tylko firma, która ma podpisaną umowę ramową. Termin to 14 dni od wystawienia faktury.',
+      'Umowę ramową może podpisać firma, która wynajęła u nas sprzęt co najmniej trzy razy i zapłaciła w terminie.',
+    ],
+  },
+  {
+    id: 'reklamacje',
+    title: 'Reklamacje i skargi',
+    version: 'obowiązuje od 1 marca 2026',
+    paragraphs: [
+      'Reklamację przyjmujemy na miejscu, mailem albo listem. Klient podaje numer umowy i opisuje, co było nie tak.',
+      'Na reklamację odpowiada kierownik w ciągu 14 dni od jej otrzymania.',
+      'Jeżeli sprzęt nie działał z naszej winy, oddajemy pieniądze za cały czas, w którym nie dało się go używać, i nie pobieramy opłaty za jego odbiór.',
+      'Nie obiecuj klientowi wyniku reklamacji. Przyjmij zgłoszenie, wpisz datę i przekaż je kierownikowi tego samego dnia.',
+    ],
+  },
+  {
+    id: 'dane-osobowe',
+    title: 'Dane klientów',
+    version: 'obowiązuje od 1 marca 2026',
+    paragraphs: [
+      'Do umowy wpisujemy imię i nazwisko, adres, numer telefonu oraz serię i numer dokumentu. O nic więcej nie pytamy.',
+      'Umowy trzymamy w zamykanej szafie w biurze przez 6 lat, potem je niszczymy.',
+      'Nie podajemy nikomu przez telefon, kto co wynajął, także gdy dzwoni ktoś z rodziny klienta albo z jego firmy.',
+      'Gdy klient prosi o wgląd w swoje dane albo o ich usunięcie, zapisz prośbę i przekaż ją kierownikowi tego samego dnia.',
+    ],
+  },
+];

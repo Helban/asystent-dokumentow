@@ -1,4 +1,4 @@
-// Usage: ANTHROPIC_API_KEY=... node scripts/evaluate.js [repeats] [question id]
+// Usage: ANTHROPIC_API_KEY=... node scripts/evaluate.js [repeats] [question id]   (needs `npx cf auth login` once)
 // Asks the control questions, prints every reply that fails and writes all of them to evaluation/last-run.jsonl.
 import { writeFileSync } from 'node:fs';
 import Anthropic from '@anthropic-ai/sdk';
@@ -6,6 +6,9 @@ import { problemsOf } from '../evaluation/grade.js';
 import { QUESTIONS } from '../evaluation/questions.js';
 import { ask } from '../src/assistant/ask.js';
 import { UnusableReplyError } from '../src/assistant/reply.js';
+import { findPassages } from '../src/search/find-passages.js';
+import { nameOf } from './digests.js';
+import { embed } from './embed.js';
 
 const PARALLEL = 8;
 // USD per million tokens of the model in src/assistant/request.js.
@@ -25,11 +28,18 @@ const costOf = (usage) => (
   + usage.output_tokens * PRICES.output
 ) / 1e6;
 
+const vectors = await embed(questions.map((control) => control.ask));
+const passagesFor = new Map(questions.map((control, index) => [control.id, findPassages(control.ask, vectors[index])]));
+
+const notFound = ({ id, needs = [] }) => needs
+  .filter((name) => !passagesFor.get(id).some((passage) => nameOf(passage) === name))
+  .map((name) => `the search did not find ${name}`);
+
 const askOnce = async (control) => {
   const startedAt = performance.now();
   try {
-    const { reply, usage } = await ask(client, { role: control.role, question: control.ask });
-    return { id: control.id, problems: problemsOf(control, reply), reply, cost: costOf(usage), ms: Math.round(performance.now() - startedAt) };
+    const { reply, usage } = await ask(client, control.ask, passagesFor.get(control.id));
+    return { id: control.id, problems: [...notFound(control), ...problemsOf(control, reply)], reply, cost: costOf(usage), ms: Math.round(performance.now() - startedAt) };
   } catch (error) {
     if (!(error instanceof UnusableReplyError)) throw error;
     return { id: control.id, problems: [error.message], reply: null, cost: 0, ms: Math.round(performance.now() - startedAt) };

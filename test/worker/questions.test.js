@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { after, before, beforeEach, test } from 'node:test';
 import { SAMPLE_QUESTIONS } from '../../src/domain/sample-questions.js';
-import { ask, CHECK_KEY, openDesk, ORIGIN, QUESTION, startServer } from './server.js';
+import { DOCUMENTS } from '../../src/documents/index.js';
+import { OUTAGE } from './mock-ai.js';
+import { ask, CHECK_KEY, openLibrary, ORIGIN, QUESTION, startServer } from './server.js';
 import { citedText, modelReply, startStandIns } from './stand-ins.js';
 
 let standIns;
@@ -30,23 +32,29 @@ test('a question comes back with its source', async () => {
   });
 });
 
-test('the model gets the question once, with the documents of the role and nothing else', async () => {
-  await ask(server, { role: 'klient' });
+test('the model gets the question once, with what the search found and not with everything', async () => {
+  await ask(server);
   assert.equal(standIns.calls.anthropic.length, 1);
-  const [{ body }] = standIns.calls.anthropic;
-  const content = body.messages[0].content;
+  const content = standIns.calls.anthropic[0].body.messages[0].content;
   assert.ok(content.at(-1).text.endsWith(QUESTION));
-  assert.ok(!content.some(({ title }) => ['Rabaty i należności, tylko dla kierownika', 'Instrukcja dla lady: wydanie i zwrot'].includes(title)));
+  const sent = content.slice(0, -1).flatMap(({ source }) => source.content);
+  assert.ok(sent.length > 0 && sent.length <= 36, `${sent.length} passages`);
+});
+
+test('without the search nobody asks the model', async () => {
+  const { status, answer } = await ask(server, { question: `Co robić, gdy jest ${OUTAGE}?` });
+  assert.deepEqual([status, answer], [503, { error: 'unavailable' }]);
+  assert.equal(standIns.calls.anthropic.length, 0);
 });
 
 test('a question without an answer goes to a person', async () => {
-  standIns.replies.anthropic = () => modelReply([{ type: 'tool_use', id: 'toolu_1', name: 'przekaz_czlowiekowi', input: { pytanie: 'Czy jest minikoparka?' } }], 'tool_use');
+  standIns.replies.anthropic = () => modelReply([{ type: 'tool_use', id: 'toolu_1', name: 'zapytaj_kierownika', input: { pytanie: 'Czy jest minikoparka?' } }], 'tool_use');
   const { answer } = await ask(server);
   assert.deepEqual(answer, { origin: 'live', outcome: 'handedOver', parts: [], handover: 'Czy jest minikoparka?' });
 });
 
 test('an offered question is answered without the model and without a check of the visitor', async () => {
-  const { status, answer } = await ask(server, { role: 'klient', question: SAMPLE_QUESTIONS.klient[0], token: undefined });
+  const { status, answer } = await ask(server, { question: SAMPLE_QUESTIONS[0], token: undefined });
   assert.equal(status, 200);
   assert.equal(answer.origin, 'stored');
   assert.equal(standIns.calls.anthropic.length + standIns.calls.turnstile.length, 0);
@@ -82,7 +90,7 @@ test('a broken answer of the model is not shown, and is not paid for twice', asy
 
 test('what is not a question is refused before anything else', async () => {
   const refusals = [
-    [{ role: 'właściciel' }, 422, 'badRequest'],
+    [{ question: 7 }, 422, 'badRequest'],
     [{ question: '  ' }, 422, 'emptyQuestion'],
     [{ question: 'x'.repeat(401) }, 422, 'questionTooLong'],
     [{ raw: 'not json' }, 400, 'badRequest'],
@@ -97,19 +105,13 @@ test('what is not a question is refused before anything else', async () => {
   assert.equal(standIns.calls.turnstile.length, 0);
 });
 
-test('a desk shows the documents and questions of its role', async () => {
-  const titlesOf = async (role) => (await openDesk(server, role)).answer.documents.map(({ id }) => id);
-  assert.ok((await titlesOf('kierownik')).includes('rabaty'));
-  assert.ok(!(await titlesOf('lada')).includes('rabaty'));
-  assert.ok(!(await titlesOf('klient')).includes('wydanie'));
-  const { answer } = await openDesk(server, 'klient');
-  assert.deepEqual(answer.samples, SAMPLE_QUESTIONS.klient);
-  assert.ok(!Object.hasOwn(answer.documents[0], 'readers'));
-  assert.equal((await openDesk(server, 'nikt')).status, 422);
+test('the page gets every document and the offered questions', async () => {
+  const { answer } = await openLibrary(server);
+  assert.deepEqual(answer, { documents: DOCUMENTS, samples: SAMPLE_QUESTIONS });
 });
 
 test('answers carry the security headers and unknown addresses are 404', async () => {
-  const { headers } = await openDesk(server, 'lada');
+  const { headers } = await openLibrary(server);
   assert.equal(headers.get('X-Content-Type-Options'), 'nosniff');
   assert.equal(headers.get('Cache-Control'), 'no-store');
   assert.equal((await server.fetch(`${ORIGIN}/api/none`)).status, 404);

@@ -35,7 +35,7 @@ test('everybody together has a daily limit, and offered questions still work pas
   await withLimits({ questionsPerDay: 1 }, async (server) => {
     assert.equal(await errorFrom(server, '203.0.113.1'), null);
     assert.equal(await errorFrom(server, '203.0.113.2'), 'dayUsedUp');
-    assert.equal(await errorFrom(server, '203.0.113.2', { question: SAMPLE_QUESTIONS.lada[0] }), null);
+    assert.equal(await errorFrom(server, '203.0.113.2', { question: SAMPLE_QUESTIONS[0] }), null);
     assert.equal(standIns.calls.anthropic.length, 1);
   });
 });

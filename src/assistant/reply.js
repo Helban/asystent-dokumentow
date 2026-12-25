@@ -1,5 +1,4 @@
-import { documentsFor } from '../domain/documents.js';
-import { HANDOVER_TOOL } from './request.js';
+import { groupByDocument, HANDOVER_TOOL } from './request.js';
 
 const FINISHED = ['end_turn', 'tool_use'];
 
@@ -8,16 +7,14 @@ export class UnusableReplyError extends Error {
   name = 'UnusableReplyError';
 }
 
-const sourcesOf = (citations, documents) => {
+const sourcesOf = (citations, groups) => {
   const sources = new Map();
   for (const { document_index: index, start_block_index: start, end_block_index: end } of citations ?? []) {
-    const document = documents[index];
-    if (!document || !(start >= 0 && start < end && end <= document.paragraphs.length)) {
-      throw new UnusableReplyError(`no paragraph ${start} to ${end} in document ${index}`);
+    const passages = groups[index]?.passages;
+    if (!passages || !(start >= 0 && start < end && end <= passages.length)) {
+      throw new UnusableReplyError(`no passage ${start} to ${end} in document ${index}`);
     }
-    for (let paragraph = start; paragraph < end; paragraph++) {
-      sources.set(`${document.id}/${paragraph}`, { document: document.id, paragraph });
-    }
+    for (const { document, paragraph } of passages.slice(start, end)) sources.set(`${document}/${paragraph}`, { document, paragraph });
   }
   return [...sources.values()];
 };
@@ -28,11 +25,11 @@ const STARTS_WITH_LETTER = /^\p{L}/u;
 /** The model sometimes leaves out the space where a quotation begins, and two words run together. */
 const isMissingSpace = (before, after) => ENDS_WITH_LETTER.test(before) && STARTS_WITH_LETTER.test(after);
 
-const partsOf = (content, documents) => content
+const partsOf = (content, groups) => content
   .filter(({ type, text }) => type === 'text' && text !== '')
   .map(({ text, citations }, index, blocks) => ({
     text: index > 0 && isMissingSpace(blocks[index - 1].text, text) ? ` ${text}` : text,
-    sources: sourcesOf(citations, documents),
+    sources: sourcesOf(citations, groups),
   }));
 
 const handoverIn = (content) => {
@@ -50,12 +47,12 @@ const outcomeOf = (parts, handover) => {
 };
 
 /**
- * What a page shows of a message from the API. `parts` is the text in pieces, each with the paragraphs it rests on,
- * `handover` the question for a person, or null.
+ * What a page shows of a message from the API. `passages` are the ones the question was asked with. `parts` is the text in
+ * pieces, each with the paragraphs it rests on, `handover` the question for the manager, or null.
  */
-export const readReply = ({ content, stop_reason: stopReason }, role) => {
+export const readReply = ({ content, stop_reason: stopReason }, passages) => {
   if (!FINISHED.includes(stopReason)) throw new UnusableReplyError(`stop reason ${stopReason}`);
-  const parts = partsOf(content, documentsFor(role));
+  const parts = partsOf(content, groupByDocument(passages));
   const handover = handoverIn(content);
   if (!parts.length && !handover) throw new UnusableReplyError('an empty reply');
   return { outcome: outcomeOf(parts, handover), parts, handover };

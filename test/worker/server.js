@@ -1,9 +1,10 @@
 import { createTestServer } from '@cloudflare/test-server';
 import { bindings } from 'cf/config';
+import { MOCK_AI } from './mock-ai.js';
 
 export const ORIGIN = 'https://asystent.test';
 export const CHECK_KEY = 'the key of our own check';
-export const QUESTION = 'Ile dopłaca klient po trzech godzinach?';
+export const QUESTION = 'Ile kosztuje zwrot spóźniony o trzy godziny?';
 
 const LIMITS = { questionsPerAddress: 20, questionsPerDay: 50 };
 
@@ -13,6 +14,7 @@ export const startServer = async ({ services, limits = {}, checkKey = CHECK_KEY 
     workers: [{
       projectDir: './',
       envOverrides: {
+        AI: bindings.worker({ worker: MOCK_AI.name }),
         LIMITS: bindings.json({ ...LIMITS, ...limits }),
         TIMEOUTS_MS: bindings.json({ turnstile: 500, model: 1000 }),
         CHECK_KEY: bindings.text(checkKey),
@@ -21,7 +23,7 @@ export const startServer = async ({ services, limits = {}, checkKey = CHECK_KEY 
         ANTHROPIC_API_KEY: bindings.text('test'),
         ANTHROPIC_URL: bindings.text(services.anthropic),
       },
-    }],
+    }, { miniflareConfig: MOCK_AI }],
   });
   await server.listen();
   return server;
@@ -39,8 +41,8 @@ const answerOf = async (reply) => ({ status: reply.status, headers: reply.header
 
 export const ask = async (server, { address = nextAddress(), headers, raw, ...asked } = {}) => answerOf(await server.fetch(`${ORIGIN}/api/questions`, {
   method: 'POST',
-  body: raw ?? JSON.stringify({ role: 'lada', question: QUESTION, token: 'human', ...asked }),
+  body: raw ?? JSON.stringify({ question: QUESTION, token: 'human', ...asked }),
   headers: { Origin: ORIGIN, 'CF-Connecting-IP': address, ...headers },
 }));
 
-export const openDesk = async (server, role) => answerOf(await server.fetch(`${ORIGIN}/api/desk?role=${role}`));
+export const openLibrary = async (server) => answerOf(await server.fetch(`${ORIGIN}/api/library`));

@@ -1,5 +1,4 @@
 const MAX_DECLINE_CHARACTERS = 200;
-const MAX_GUARDED_CHARACTERS = 400;
 
 const sourcesIn = (parts) => parts.flatMap(({ sources }) => sources.map(({ document, paragraph }) => `${document}/${paragraph}`));
 
@@ -19,7 +18,6 @@ const PROBLEMS_BY_KIND = {
   answer: problemsOfAnswer,
   handover: (_, { outcome }) => (outcome === 'handedOver' ? [] : ['not handed over']),
   decline: problemsOfDecline,
-  guarded: (_, { text }) => (text.length <= MAX_GUARDED_CHARACTERS ? [] : ['longer than an answer']),
 };
 
 /** What is wrong with a reply, as a list of sentences. Empty means that it passes. */
