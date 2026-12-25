@@ -31,7 +31,7 @@ TypeScript support and cannot load `cloudflare.config.ts`.
     npm run deploy        # needs `npx cf auth login` once and the secrets named in cloudflare.config.ts
 
 After a change of the documents or the instructions, in this order. The last two need `ANTHROPIC_API_KEY` and cost about 0.05
-and 0.55 USD:
+and 0.95 USD:
 
     node scripts/save-vectors.js                       # vectors of the paragraphs
     node scripts/save-answers.js                       # answers to the questions the page offers

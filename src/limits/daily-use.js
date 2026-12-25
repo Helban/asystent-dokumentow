@@ -18,7 +18,7 @@ const pseudonym = async (secret, address) => {
 
 /**
  * What has been used up today (UTC), by one address and by everybody. There is one such object for the whole
- * demo: deleting a visitor's copy does not touch it.
+ * demo.
  */
 export class DailyUse extends DurableObject {
   /** Takes one use, or returns false and takes nothing when either limit has been reached. */

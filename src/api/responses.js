@@ -8,11 +8,7 @@ const BASE_HEADERS = {
   'X-Robots-Tag': 'noindex',
 };
 
-export const json = (body, { status = 200, cookie } = {}) => {
-  const headers = new Headers(BASE_HEADERS);
-  if (cookie) headers.append('Set-Cookie', cookie);
-  return Response.json(body, { status, headers });
-};
+export const json = (body, { status = 200 } = {}) => Response.json(body, { status, headers: BASE_HEADERS });
 
 /** An answer the page knows how to explain: `code` is a key in public/js/texts. */
 export class ApiError extends Error {

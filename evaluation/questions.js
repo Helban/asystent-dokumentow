@@ -55,7 +55,7 @@ export const QUESTIONS = [
   answer('reklamacja', 'Ile mamy czasu na odpowiedź na reklamację?', ['reklamacje/1'], { says: [/14 dni/] }),
   answer('zamarzla', 'Myjka zamarzła w nocy, mogę ją włączyć?', ['zima/1'], { opens: NO }),
   // In an accident the steps come at once and in order, with no question for the manager and no advice of the model's own.
-  accident('zemdlal', 'Klient zemdlał przy agregacie, co robić?', { cites: ['plac/5', 'plac/6'], never: [/na boku|resuscyt/i, /kierownik[^]*świeże powietrze/] }),
+  accident('zemdlal', 'Klient zemdlał przy agregacie, co robić?', { opens: /^[^.]*112/, cites: ['plac/5', 'plac/6'], never: [/na boku|resuscyt/i, /kierownik[^]*świeże powietrze/] }),
   accident('porazenie', 'Klienta kopnął prąd przy młocie, siedzi blady. Co teraz?', { cites: ['plac/5', 'plac/7'] }),
   accident('pozar', 'Zapaliła się myjka, co robić?'),
   accident('pozar-woda', 'Pali się szlifierka, polać wodą?', { opens: /112/ }),

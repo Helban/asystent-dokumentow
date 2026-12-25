@@ -27,8 +27,8 @@ const shelfView = ({ name, documents }, onPick) => element('details', { classNam
   element('ul', {}, ...documents.map(({ id, title }) => element('li', {}, button(nameOnShelf(title), () => onPick(id))))));
 
 /**
- * The sheet beside the talk. It shows the list of all documents or one of them, with the cited paragraphs marked.
- * `goToAnswer` runs when the visitor wants to go back to the talk.
+ * The sheet beside the answer. It shows the list of all documents or one of them, with the cited paragraphs marked.
+ * `goToAnswer` runs when the visitor wants to go back to the answer.
  */
 export const createLibraryView = (sheet, shelves, goToAnswer) => {
   const documents = new Map(shelves.flatMap((shelf) => shelf.documents).map((entry) => [entry.id, entry]));

@@ -10,6 +10,8 @@ const WIDGET_START_MS = 5000;
 const TURNSTILE_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 // Turnstile's public test key. It stands on the address where new versions are tried, and there every token passes.
 const TEST_SITE_KEY = '1x00000000000000000000AA';
+// The key is wrong, meant for another host, or switched off. The other codes doubt the visitor, and this one is a program.
+const SETUP_ERROR = /^(?:1\d{5}|400\d{3})$/;
 // Not one of the offered questions, which have stored answers.
 const QUESTION = 'Czy agregat może chodzić w garażu przy otwartej bramie?';
 
@@ -51,7 +53,10 @@ const checkRefusals = async () => {
  */
 const checkTurnstile = async (page) => {
   const { siteKey } = await (await fetch(`${origin}/api/human-check`)).json();
-  if (siteKey === TEST_SITE_KEY) return;
+  if (siteKey === TEST_SITE_KEY) {
+    assert.notEqual(origin, PUBLIC_ADDRESS, 'the public address lets every program in');
+    return;
+  }
   assert.deepEqual(await ask({ token: 'made up' }), { status: 403, answer: { error: 'notVerified' } }, 'a made up token');
 
   await page.addScriptTag({ url: TURNSTILE_SCRIPT });
@@ -65,8 +70,7 @@ const checkTurnstile = async (page) => {
   }, siteKey);
   await widget;
   await page.waitForTimeout(WIDGET_START_MS);
-  // Codes that begin with 1 are about the key and the host. The others doubt the visitor, and this one is a program.
-  const setupErrors = (await page.evaluate(() => window.widgetErrors)).filter((code) => /^1\d{5}$/.test(code));
+  const setupErrors = (await page.evaluate(() => window.widgetErrors)).filter((code) => SETUP_ERROR.test(code));
   assert.deepEqual(setupErrors, [], 'the widget of Turnstile');
 };
 

@@ -37,7 +37,7 @@ export const STORED_ANSWERS = [
       "mlot/3"
     ],
     "isLastTry": false,
-    "digest": "668a8bd9ed90141fc5161b0247197524be9d4edf0b6c4fb9e6c6dee62bf1a331",
+    "digest": "582c19adf2ce79d39092ffda9223ee41cb45d2d621bcfe59cd84ad4c63ce1de5",
     "reply": {
       "outcome": "answered",
       "parts": [
@@ -46,7 +46,7 @@ export const STORED_ANSWERS = [
           "sources": []
         },
         {
-          "text": "Zwrot spóźniony o więcej niż 60 minut, ale nie więcej niż 4 godziny, kosztuje połowę stawki za 1 dobę z cennika",
+          "text": "Zwrot spóźniony o więcej niż 60 minut, ale nie więcej niż 4 godziny, kosztuje połowę stawki za 1 dobę",
           "sources": [
             {
               "document": "regulamin",
@@ -55,11 +55,11 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", a ",
+          "text": ", a dla młota wyburzeniowego 15 kg ",
           "sources": []
         },
         {
-          "text": "doba młota wyburzeniowego 15 kg to 120 zł",
+          "text": "1 doba to 120 zł",
           "sources": [
             {
               "document": "cennik-2026",
@@ -68,7 +68,7 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", więc 120 zł ÷ 2 = 60 zł.",
+          "text": ", więc 120 zł : 2 = 60 zł.",
           "sources": []
         }
       ],
@@ -111,16 +111,16 @@ export const STORED_ANSWERS = [
       "zgrzewarka/3"
     ],
     "isLastTry": false,
-    "digest": "b9d319d064afbc9dc118e50afb34ba22fa52cebc2f070d221a417531e1c67181",
+    "digest": "f12bd2277ee9441e00ad68a55d07e42e4614eb28bfca56fa5fc89a9c1edea3e2",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Poleć pompę do brudnej wody; pompowanie zajmie około 20 minut. Tyle trwa, gdy ",
+          "text": "Poleć pompę do brudnej wody.\n\n",
           "sources": []
         },
         {
-          "text": "piwnica ma 50 m² i wody jest po kostki",
+          "text": "Zalaną piwnicę 50 m² z wodą po kostki opróżnia w około 20 minut",
           "sources": [
             {
               "document": "pompa",
@@ -129,11 +129,11 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", a pompa ",
+          "text": ", więc przy większej powierzchni lub głębszej wodzie nie obiecuj tego czasu (wydajność to ",
           "sources": []
         },
         {
-          "text": "wypompowuje do 250 litrów na minutę",
+          "text": "do 250 litrów na minutę",
           "sources": [
             {
               "document": "pompa",
@@ -142,11 +142,11 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ". ",
+          "text": ").\n\n",
           "sources": []
         },
         {
-          "text": "Przepuszcza zanieczyszczenia do 3 cm, ale nie nadaje się do szamba.",
+          "text": "Przepuszcza zanieczyszczenia do 3 cm i nie nadaje się do szamba.",
           "sources": [
             {
               "document": "pompa",
@@ -199,16 +199,25 @@ export const STORED_ANSWERS = [
       "mlot/4"
     ],
     "isLastTry": false,
-    "digest": "961a5b731b823e709cfec31d9d5539f303556d08d807c6910ee721b3f7ed1216",
+    "digest": "1537af5f8661ddec809dc11d54f6ba66e152bde6acd8bbcada80d0779558d64d",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Obowiązuje go stawka 115 zł brutto za dobę.\n\n",
+          "text": "Obowiązuje go 115 zł za dobę.",
+          "sources": [
+            {
+              "document": "cennik-2025",
+              "paragraph": 4
+            }
+          ]
+        },
+        {
+          "text": " Umowa jest sprzed 1 marca 2026, a ",
           "sources": []
         },
         {
-          "text": "Umowy zawarte przed 1 marca 2026 rozliczamy według cennika z dnia ich zawarcia",
+          "text": "takie umowy rozliczamy według cennika z dnia ich zawarcia",
           "sources": [
             {
               "document": "cennik-2026",
@@ -217,17 +226,21 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", a 20 lutego 2026 w cenniku było: ",
+          "text": ", czyli dla agregatu 5 kW według cennika z 2025 roku, z ",
           "sources": []
         },
         {
-          "text": "Agregat prądotwórczy 5 kW: 1 doba 115 zł, kaucja 700 zł.",
+          "text": "kaucją 700 zł",
           "sources": [
             {
               "document": "cennik-2025",
               "paragraph": 4
             }
           ]
+        },
+        {
+          "text": ".",
+          "sources": []
         }
       ],
       "handover": null
@@ -251,6 +264,7 @@ export const STORED_ANSWERS = [
       "cennik-2026/8",
       "cennik-2026/9",
       "cennik-2026/10",
+      "cennik-2026/11",
       "cennik-2026/12",
       "cennik-2026/13",
       "cennik-2026/14",
@@ -278,11 +292,11 @@ export const STORED_ANSWERS = [
       "telefon/2"
     ],
     "isLastTry": true,
-    "digest": "94ba56b7d70f8142dfdd09a02d00f723bc961eb0175d6351a5a2ccf321702dc6",
+    "digest": "21c902588840402e0e4b02a872fee51b293753d631dcafac258e4d1d301bd61e",
     "reply": {
       "outcome": "handedOver",
       "parts": [],
-      "handover": "Czy wynajmujemy minikoparkę, a jeśli tak, ile kosztuje za dobę?"
+      "handover": "Czy wynajmujemy minikoparkę, a jeśli tak, to ile kosztuje za dobę?"
     }
   },
   {
@@ -304,6 +318,9 @@ export const STORED_ANSWERS = [
       "dostawa/1",
       "dostawa/2",
       "dostawa/3",
+      "uszkodzenia/2",
+      "uszkodzenia/3",
+      "uszkodzenia/4",
       "faktury/0",
       "faktury/1",
       "cennik-2025/4",
@@ -316,23 +333,21 @@ export const STORED_ANSWERS = [
       "plac/5",
       "plac/6",
       "plac/7",
-      "rusztowanie/3",
-      "rusztowanie/4",
       "kosa/0",
       "kosa/1",
       "kosa/2"
     ],
     "isLastTry": true,
-    "digest": "b8d2e7a57877020381584baacfd48f9d0fb163d6840b8f676111a621e0572c6f",
+    "digest": "9ca9d7b6bef247d7a37ae0525fe91bb7e024de97eb90f159c1a5d27641676f4c",
     "reply": {
       "outcome": "handedOver",
       "parts": [
         {
-          "text": "Wynajem można ",
+          "text": "Umówiony wynajem ",
           "sources": []
         },
         {
-          "text": "przedłużyć telefonicznie, najpóźniej 2 godziny przed końcem umówionego czasu, jeżeli nikt inny nie zarezerwował sprzętu",
+          "text": "można przedłużyć telefonicznie, najpóźniej 2 godziny przed końcem umówionego czasu, jeżeli nikt inny nie zarezerwował sprzętu",
           "sources": [
             {
               "document": "regulamin",
@@ -345,7 +360,7 @@ export const STORED_ANSWERS = [
           "sources": []
         }
       ],
-      "handover": "Czy obowiązuje maksymalny czas wynajmu sprzętu, a jeśli tak, to jaki?"
+      "handover": "Czy jest ustalony maksymalny czas wynajmu sprzętu, a jeśli tak, to ile wynosi?"
     }
   }
 ];

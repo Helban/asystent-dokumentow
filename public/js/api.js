@@ -8,7 +8,7 @@ export class AskError extends Error {
 }
 
 const TIMEOUT_MS = 15_000;
-// Two searches and two requests to the model, each of which the server gives up on by itself.
+// Two searches and up to six requests to the model, each of which the server gives up on by itself. Most answers take four seconds.
 const QUESTION_TIMEOUT_MS = 60_000;
 
 const send = async (path, options) => {
