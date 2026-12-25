@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { SAMPLE_QUESTIONS } from '../../src/domain/sample-questions.js';
-import { ask, startServer } from './server.js';
+import { ask, CHECK_KEY, startServer } from './server.js';
 import { startStandIns } from './stand-ins.js';
 
 let standIns;
@@ -44,6 +44,14 @@ test('a visitor who fails the check uses up nothing', async () => {
   await withLimits({ questionsPerDay: 1 }, async (server) => {
     assert.equal(await errorFrom(server, '203.0.113.1', { token: 'robot' }), 'notVerified');
     assert.equal(await errorFrom(server, '203.0.113.1'), null);
+  });
+});
+
+test('our own check counts against the limits like everybody', async () => {
+  await withLimits({ questionsPerAddress: 1 }, async (server) => {
+    const ownCheck = { token: undefined, headers: { 'X-Check-Key': CHECK_KEY } };
+    assert.equal(await errorFrom(server, '203.0.113.1', ownCheck), null);
+    assert.equal(await errorFrom(server, '203.0.113.1', ownCheck), 'dayUsedUp');
   });
 });
 

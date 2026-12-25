@@ -9,12 +9,14 @@ export default defineConfig({
     name: NAME,
     entrypoint: './src/worker.js',
     compatibilityDate: '2026-12-17',
-    observability: { enabled: true, logs: { enabled: true } },
+    // Without the log of every request, which would keep the visitor's address. Our own lines carry none.
+    observability: { enabled: true, logs: { enabled: true, invocationLogs: false } },
     env: {
       WRITERS: bindings.durableObject({ worker: NAME, exportName: 'AnswerWriter' }),
       DAILY_USE: bindings.durableObject({ worker: NAME, exportName: 'DailyUse' }),
       QUESTION_BURSTS: bindings.rateLimit({ namespace: '4201', simple: { limit: 6, period: 60 } }),
-      // A question costs up to 0.02 USD, so the worst day costs about 1 USD.
+      // A question costs 0.0025 to 0.02 USD. One written to make the model talk up to its limit costs about 0.035, so the worst
+      // day is below 2 USD, or twice that if every question also had to be repeated on another model.
       LIMITS: bindings.json({ questionsPerAddress: 20, questionsPerDay: 50 }),
       TIMEOUTS_MS: bindings.json({ turnstile: 5000, model: 25_000 }),
       // Turnstile's public test key: every visitor passes, automated ones too.

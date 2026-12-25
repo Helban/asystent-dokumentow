@@ -9,7 +9,7 @@ export const SAMPLE_QUESTIONS = {
   lada: [
     'Klient oddał młot 3 godziny po czasie. Ile dopłaca?',
     'Klient ma umowę na agregat z 20 lutego 2026. Jaka stawka go obowiązuje?',
-    'Stały klient chce podnośnik, ale zapomniał zaświadczenia UDT. Wydać mu?',
+    'Stały klient chce podnośnik, ale zapomniał zaświadczenia UDT. Podpisać umowę?',
     'Jaki największy rabat może dać kierownik?',
   ],
   kierownik: [

@@ -16,7 +16,7 @@ TypeScript support and cannot load `cloudflare.config.ts`.
     npm run test:worker   # builds, then runs the real Worker against stand-ins for the Claude API and Turnstile
     npm run lint
 
-Two scripts ask the real model and cost money, about 0.10 and 0.05 USD a run. Both need `ANTHROPIC_API_KEY`:
+Two scripts ask the real model and cost money, about 0.15 and 0.05 USD a run. Both need `ANTHROPIC_API_KEY`:
 
     node scripts/evaluate.js [repeats] [question id]   # the control questions, exit code 1 when one fails
     node scripts/save-answers.js                       # stores new answers to the questions the page offers
@@ -34,7 +34,10 @@ Two scripts ask the real model and cost money, about 0.10 and 0.05 USD a run. Bo
 ## Business rules
 
 - A document the asker may not read is never sent to the model, so no wording of a question can bring it into an answer.
-- What counts as an answer is decided by its sources, not by its wording: a text without one is reported as `noSource`.
+- What counts as an answer is decided by its sources, not by its wording: a text without one is reported as `noSource`. This
+  holds for the whole reply. Inside an answer every piece carries its own sources, and a piece without one is the model's own
+  words, so the page has to show the difference.
+- Paragraphs are counted from 0: `regulamin`, paragraph 3 is § 4.
 - A source is a numbered paragraph returned by the citations of the Claude API. The model does not type it.
 - The offered questions are answered from stored replies, free of charge and also past the daily limit. The replies are the
   model's own words, untouched. A test fails when a document or the instructions change and the replies were not renewed.
@@ -46,4 +49,5 @@ Two scripts ask the real model and cost money, about 0.10 and 0.05 USD a run. Bo
   pages. Thousands of files need a search step before the model.
 - The model has to be told who asks. Without it a manager was given the limits of the front desk.
 - The model sometimes leaves out the space where a quotation begins, `reply.js` puts it back.
-- A control question can pass on a lenient pattern. Read `evaluation/last-run.jsonl` after a change of the instructions.
+- A control question can pass on a lenient pattern: "nie" is also inside "zaświadczenie". `test/unit/grade.test.js` holds wrong
+  answers that must be caught, so add one there with every new question. Read `evaluation/last-run.jsonl` after a change.

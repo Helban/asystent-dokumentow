@@ -40,6 +40,16 @@ test('the number of a document counts within what the role can read', () => {
   assert.equal(source('klient'), 'dostawa');
 });
 
+test('a mixed reply keeps apart what has a source and what has none', () => {
+  const { parts } = readReply(message([text('Minikoparki nie ma w cenniku', citation(1, 0)), text(', ale zwykle kosztuje 400 zł.')]), 'lada');
+  assert.deepEqual(parts.map(({ sources }) => sources.length), [1, 0]);
+});
+
+test('an answer of the model that took over is read like any other', () => {
+  const takeover = { type: 'fallback', from: { model: 'a' }, to: { model: 'b' } };
+  assert.equal(readReply(message([takeover, text('60 zł', citation(0, 3))]), 'lada').parts[0].text, '60 zł');
+});
+
 test('what cannot be shown is refused', () => {
   const unusable = [
     message([text('60 zł', citation(0, 3))], 'max_tokens'),

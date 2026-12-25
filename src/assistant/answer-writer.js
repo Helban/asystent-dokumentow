@@ -16,7 +16,7 @@ export class AnswerWriter extends DurableObject {
       apiKey: this.env.ANTHROPIC_API_KEY,
       baseURL: this.env.ANTHROPIC_URL,
       timeout: this.env.TIMEOUTS_MS.model,
-      // One paid call for one use of the daily limit: the library must not repeat it on its own.
+      // One request for one use of the daily limit: the library must not send it again on its own.
       maxRetries: 0,
     });
     try {

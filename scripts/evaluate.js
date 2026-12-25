@@ -12,6 +12,7 @@ const PARALLEL = 8;
 const PRICES = { input: 2, cacheWrite: 2.5, cacheRead: 0.1, output: 10 };
 
 const [repeats = '1', onlyQuestion] = process.argv.slice(2);
+if (!/^[1-9]\d*$/.test(repeats)) throw new Error(`the number of repeats comes first, not ${repeats}`);
 const questions = QUESTIONS.filter(({ id }) => !onlyQuestion || id === onlyQuestion);
 if (!questions.length) throw new Error(`no question called ${onlyQuestion}`);
 

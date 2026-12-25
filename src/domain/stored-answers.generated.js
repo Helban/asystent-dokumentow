@@ -3,16 +3,12 @@ export const STORED_ANSWERS = [
   {
     "role": "klient",
     "question": "Ile kosztuje zagęszczarka na weekend i jaka jest kaucja?",
-    "digest": "d2764ca607de892a9472c692fd1b478c7b37b816c80bf7f8337078444b86ecf4",
+    "digest": "df86ea35453af66ca3975d345d1c4d2d146ec390383f17dba9e3dfa446f3498f",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Zagęszczarka 90 kg na weekend (",
-          "sources": []
-        },
-        {
-          "text": "odbiór w piątek po 14:00 i zwrot w poniedziałek do 9:00 liczymy jak 2 doby",
+          "text": "Weekend, czyli odbiór w piątek po 14:00 i zwrot w poniedziałek do 9:00, liczymy jak 2 doby",
           "sources": [
             {
               "document": "cennik-2026",
@@ -21,11 +17,11 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ") kosztuje 220 zł brutto, bo 2 × 110 zł według stawki ",
+          "text": ", więc przy ",
           "sources": []
         },
         {
-          "text": "1 doba 110 zł",
+          "text": "stawce 110 zł za dobę",
           "sources": [
             {
               "document": "cennik-2026",
@@ -34,7 +30,7 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ". ",
+          "text": " zapłacisz za zagęszczarkę 2 × 110 zł = 220 zł brutto. ",
           "sources": []
         },
         {
@@ -43,6 +39,19 @@ export const STORED_ANSWERS = [
             {
               "document": "cennik-2026",
               "paragraph": 3
+            }
+          ]
+        },
+        {
+          "text": " i ",
+          "sources": []
+        },
+        {
+          "text": "oddajemy ją przy zwrocie, po sprawdzeniu sprzętu",
+          "sources": [
+            {
+              "document": "regulamin",
+              "paragraph": 5
             }
           ]
         },
@@ -57,16 +66,16 @@ export const STORED_ANSWERS = [
   {
     "role": "klient",
     "question": "Mam 18 km do was. Ile zapłacę za dowóz w jedną stronę?",
-    "digest": "16a52f071a75e777a8b6e5d9f8a61008364501abe0cd9695a2bcc612427de85c",
+    "digest": "babc546fdbc7352808998954b05c2fb103d9c497b37913e64a8c35604b068fe5",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Za dowóz 18 km w jedną stronę zapłacisz 92 zł. ",
+          "text": "Za dowóz na 18 km zapłacisz 92 zł w jedną stronę, bo ",
           "sources": []
         },
         {
-          "text": "Dostawa do 10 km kosztuje 60 zł w jedną stronę, a każdy kolejny rozpoczęty kilometr to 4 zł",
+          "text": "dostawa do 10 km od wypożyczalni kosztuje 60 zł w jedną stronę. Każdy kolejny rozpoczęty kilometr to 4 zł",
           "sources": [
             {
               "document": "dostawa",
@@ -75,7 +84,7 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", więc 60 zł + 8 × 4 zł = 92 zł.",
+          "text": ", czyli 60 zł + 8 × 4 zł = 92 zł.",
           "sources": []
         }
       ],
@@ -85,16 +94,29 @@ export const STORED_ANSWERS = [
   {
     "role": "klient",
     "question": "Czy agregat może stać w garażu przy otwartej bramie?",
-    "digest": "a0961d2430b1c1cd50f718287fc0404fce164984909732c551a02768adc9c9cd",
+    "digest": "edb367369b47b9d82137b0351f5f62fa3aeec687df533bb6e7a89483ff61f5ed",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Nie, agregat nie może stać w garażu, także przy otwartej bramie, ponieważ ",
+          "text": "Nie, agregat ",
           "sources": []
         },
         {
-          "text": "pracuje wyłącznie na zewnątrz, co najmniej 3 metry od okien i drzwi. Spaliny zawierają tlenek węgla.",
+          "text": "pracuje wyłącznie na zewnątrz, co najmniej 3 metry od okien i drzwi",
+          "sources": [
+            {
+              "document": "agregat",
+              "paragraph": 2
+            }
+          ]
+        },
+        {
+          "text": ", więc otwarta brama garażu nie wystarczy. ",
+          "sources": []
+        },
+        {
+          "text": "Spaliny zawierają tlenek węgla.",
           "sources": [
             {
               "document": "agregat",
@@ -109,26 +131,26 @@ export const STORED_ANSWERS = [
   {
     "role": "klient",
     "question": "Czy macie minikoparkę?",
-    "digest": "4aa6ea3a174bbce7b7d47c750d26fdad2f64ef9d12f5b24cd0cde3e91b9a923a",
+    "digest": "844479e5cec5d6a2ae02e7bf6d207eb8fc23a624460d338fcaab27d75ba282df",
     "reply": {
       "outcome": "handedOver",
       "parts": [],
-      "handover": "Klient pyta, czy wypożyczalnia ma do wynajęcia minikoparkę. Nie ma jej w cenniku 2026 ani w innych dostępnych dokumentach. Czy jest dostępna, a jeśli tak, to na jakich warunkach?"
+      "handover": "Klient pyta, czy wypożyczalnia ma do wynajęcia minikoparkę (w dostępnych dokumentach, w tym w cenniku 2026, nie ma o niej informacji). Jeśli tak, to na jakich warunkach?"
     }
   },
   {
     "role": "lada",
     "question": "Klient oddał młot 3 godziny po czasie. Ile dopłaca?",
-    "digest": "ce3673757f8bd30f3b80e12dc02e896406d672cc49f2a52063cdd3fa9ffe9ce4",
+    "digest": "69c30462b1c8c791cdc0148867c69479ef8fb80c8c827c96c491bf2316a3d221",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Dopłaca połowę stawki dobowej, bo ",
+          "text": "Dopłaca 60 zł. ",
           "sources": []
         },
         {
-          "text": "zwrot spóźniony o więcej niż 60 minut, ale nie więcej niż 4 godziny, kosztuje połowę stawki dobowej",
+          "text": "Zwrot spóźniony o więcej niż 60 minut, ale nie więcej niż 4 godziny, kosztuje połowę stawki za 1 dobę z cennika",
           "sources": [
             {
               "document": "regulamin",
@@ -137,11 +159,11 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ". Dla młota 15 kg przy ",
+          "text": ", a dla młota wyburzeniowego 15 kg ",
           "sources": []
         },
         {
-          "text": "stawce za 1 dobę 120 zł",
+          "text": "1 doba to 120 zł",
           "sources": [
             {
               "document": "cennik-2026",
@@ -150,20 +172,7 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": " to 120 zł ÷ 2 = 60 zł, a jeśli wynajem był rozliczany po stawce ",
-          "sources": []
-        },
-        {
-          "text": "od 3 dób 100 zł za dobę",
-          "sources": [
-            {
-              "document": "cennik-2026",
-              "paragraph": 2
-            }
-          ]
-        },
-        {
-          "text": ", to 100 zł ÷ 2 = 50 zł.",
+          "text": ", więc 120 zł ÷ 2 = 60 zł.",
           "sources": []
         }
       ],
@@ -173,16 +182,16 @@ export const STORED_ANSWERS = [
   {
     "role": "lada",
     "question": "Klient ma umowę na agregat z 20 lutego 2026. Jaka stawka go obowiązuje?",
-    "digest": "5e6e71df0621f8f38525ed2749b3262f9107b41292fa42fde6ac4a212914a5c3",
+    "digest": "5d7b1ec90b01789fc298cc7f6f6116572d6182f8e63fb688cddcd4e4fba26b0e",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Obowiązuje go stawka z cennika 2025: ",
+          "text": "Obowiązuje go ",
           "sources": []
         },
         {
-          "text": "agregat prądotwórczy 5 kW to 115 zł za dobę, kaucja 700 zł",
+          "text": "stawka 115 zł za dobę, z kaucją 700 zł",
           "sources": [
             {
               "document": "cennik-2025",
@@ -191,20 +200,20 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ". Ten cennik ",
+          "text": ". ",
           "sources": []
         },
         {
-          "text": "stosujemy wyłącznie do umów zawartych przed 1 marca 2026",
+          "text": "Umowy zawarte przed 1 marca 2026 rozliczamy według cennika z dnia ich zawarcia",
           "sources": [
             {
-              "document": "cennik-2025",
+              "document": "cennik-2026",
               "paragraph": 0
             }
           ]
         },
         {
-          "text": ", więc obejmuje umowę z 20 lutego.",
+          "text": ", więc nie stosuj obecnej stawki na agregat.",
           "sources": []
         }
       ],
@@ -213,17 +222,17 @@ export const STORED_ANSWERS = [
   },
   {
     "role": "lada",
-    "question": "Stały klient chce podnośnik, ale zapomniał zaświadczenia UDT. Wydać mu?",
-    "digest": "2ba0f90e3ae04a7fde292e6b5a1322f6356dd8dda8aaf5120848046822bc1a1f",
+    "question": "Stały klient chce podnośnik, ale zapomniał zaświadczenia UDT. Podpisać umowę?",
+    "digest": "0c9fe4293339e73bad23793ef449b9f8d6acd6073903639172cf94dd15723cc8",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Nie, ",
+          "text": "Nie, nie podpisuj, bo ",
           "sources": []
         },
         {
-          "text": "bez zaświadczenia nie ma wydania, nawet stałemu klientowi",
+          "text": "bez zaświadczenia nie ma wynajmu, nawet dla stałego klienta",
           "sources": [
             {
               "document": "wydanie",
@@ -232,11 +241,11 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ". Podnośnik nożycowy wydaj dopiero osobie, ",
+          "text": ". Umowę możesz podpisać tylko wtedy, gdy klient ",
           "sources": []
         },
         {
-          "text": "która okaże ważne zaświadczenie kwalifikacyjne UDT",
+          "text": "okaże ważne zaświadczenie kwalifikacyjne UDT",
           "sources": [
             {
               "document": "regulamin",
@@ -249,7 +258,7 @@ export const STORED_ANSWERS = [
           "sources": []
         },
         {
-          "text": "numer zaświadczenia wpisz do protokołu",
+          "text": "jego numer wpiszesz do umowy",
           "sources": [
             {
               "document": "wydanie",
@@ -268,26 +277,26 @@ export const STORED_ANSWERS = [
   {
     "role": "lada",
     "question": "Jaki największy rabat może dać kierownik?",
-    "digest": "92695284677481c4bb9131d42f81d317529dab3ba50fb7e37e1cb5aaef143a7d",
+    "digest": "aec9dfda7aaeb27912510b8776c86e04667931f5967c70c80c2daa4f9d7ae247",
     "reply": {
       "outcome": "handedOver",
       "parts": [],
-      "handover": "Pracownik lady pyta: jaki największy rabat może dać kierownik w Wypożyczalni Borsuk? W dostępnych dokumentach nie ma zasad dotyczących rabatów."
+      "handover": "Pracownik lady pyta: jaki największy rabat może dać kierownik? Instrukcja dla lady mówi tylko, że do 5% można dać bez pytania, a o większy trzeba zapytać kierownika."
     }
   },
   {
     "role": "kierownik",
     "question": "Jaki rabat mogę dać bez pytania właściciela?",
-    "digest": "ab9e9973d962fa760c37ebd6bb2c9cbacca9fa7a5ff32856a1cdb7ecfcab807a",
+    "digest": "8a6ddd762e1f6fbf802ff2679c6d30bb202e9f5fcbe4fff2f8739a339fbfd6d2",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Jako kierownik możesz bez pytania właściciela dać rabat do 15%, bo ",
+          "text": "Możesz dać rabat ",
           "sources": []
         },
         {
-          "text": "powyżej 15% decyduje właściciel",
+          "text": "do 15%, a powyżej 15% decyduje właściciel",
           "sources": [
             {
               "document": "rabaty",
@@ -296,11 +305,11 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ". Pamiętaj, że ",
+          "text": ". Firmie z umową ramową ",
           "sources": []
         },
         {
-          "text": "firmie z umową ramową przysługuje stały rabat 10%, którego nie łączy się z innymi rabatami",
+          "text": "przysługuje stały rabat 10%, którego nie łączy się z innymi rabatami",
           "sources": [
             {
               "document": "rabaty",
@@ -319,7 +328,7 @@ export const STORED_ANSWERS = [
   {
     "role": "kierownik",
     "question": "Firma z umową ramową nie chce płacić kaucji za podnośnik. Można się zgodzić?",
-    "digest": "f688193dc75c5f6c9fa85d051c55e6fd7af3b931eb4439fb459cd48372995de9",
+    "digest": "16c8dcdb1b38f56bc00927f1d67a5955fb0f75cff38e50993edd4248fa5a3567",
     "reply": {
       "outcome": "answered",
       "parts": [
@@ -337,11 +346,11 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ". Za ",
+          "text": ". ",
           "sources": []
         },
         {
-          "text": "podnośnik nożycowy 8 m kaucja wynosi 2000 zł",
+          "text": "Kaucja za podnośnik nożycowy 8 m to 2000 zł",
           "sources": [
             {
               "document": "cennik-2026",
@@ -350,20 +359,7 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", więc mimo umowy ramowej trzeba ją pobrać ",
-          "sources": []
-        },
-        {
-          "text": "przed wydaniem sprzętu",
-          "sources": [
-            {
-              "document": "regulamin",
-              "paragraph": 5
-            }
-          ]
-        },
-        {
-          "text": ".",
+          "text": ", więc sama umowa ramowa nie wystarczy.",
           "sources": []
         }
       ],
@@ -373,22 +369,35 @@ export const STORED_ANSWERS = [
   {
     "role": "kierownik",
     "question": "Firma jest 21 dni po terminie płatności. Co mam zrobić?",
-    "digest": "003371e91739de89636d87de5d637b6597598dee5ef1341f0532570f39e23100",
+    "digest": "d4735cc3519733a8451f7a44adfbda3014d23131d9c05634293e4c1eda6d133d",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Trzeba wysłać tej firmie wezwanie do zapłaty, bo ",
-          "sources": []
-        },
-        {
-          "text": "po 7 dniach od terminu płatności wysyłamy przypomnienie, po 21 dniach wezwanie do zapłaty, a po 30 dniach wstrzymujemy wynajem dla tej firmy.",
+          "text": "Wyślij teraz wezwanie do zapłaty, bo przypomnienie należało się po 7 dniach, a wezwanie po 21 dniach od terminu płatności.",
           "sources": [
             {
               "document": "rabaty",
               "paragraph": 2
             }
           ]
+        },
+        {
+          "text": " Jeśli firma nadal nie zapłaci, ",
+          "sources": []
+        },
+        {
+          "text": "po 30 dniach wstrzymaj jej wynajem",
+          "sources": [
+            {
+              "document": "rabaty",
+              "paragraph": 2
+            }
+          ]
+        },
+        {
+          "text": ".",
+          "sources": []
         }
       ],
       "handover": null

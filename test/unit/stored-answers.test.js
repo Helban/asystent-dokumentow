@@ -21,6 +21,10 @@ test('a stored answer was given to the request that would be sent today', () => 
   for (const { role, question, digest } of STORED_ANSWERS) assert.equal(digest, requestDigest({ role, question }), question);
 });
 
+test('a stored answer is either answered from a source or handed over', () => {
+  for (const { question, reply } of STORED_ANSWERS) assert.ok(['answered', 'handedOver'].includes(reply.outcome), question);
+});
+
 test('a stored answer cites only what its role can read', () => {
   for (const { role, reply } of STORED_ANSWERS) {
     for (const { document, paragraph } of reply.parts.flatMap(({ sources }) => sources)) {
