@@ -24,21 +24,21 @@ export const STORED_ANSWERS = [
       "cennik-2025/1",
       "cennik-2025/2",
       "cennik-2025/3",
-      "mlot/1",
-      "mlot/2",
-      "mlot/3"
+      "plac/5",
+      "plac/6",
+      "plac/7"
     ],
     "isLastTry": false,
-    "digest": "d44f217fb7c29c7202f2a26a10f39cef1ebf1ab495a41b1a6ec48bd4a479b4d1",
+    "digest": "9d4043f20071dd893fc6b40cfba036bd35d797d7932094e54983c61d1a7e968d",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Dopłaca 60 zł, jeśli to młot wyburzeniowy 15 kg. ",
+          "text": "Dopłaca 60 zł.\n\nZwrot spóźniony ",
           "sources": []
         },
         {
-          "text": "Spóźnienie powyżej 60 minut, ale nie większe niż 4 godziny, kosztuje połowę stawki za 1 dobę z cennika",
+          "text": "o więcej niż 60 minut, ale nie więcej niż 4 godziny, kosztuje połowę stawki za 1 dobę z cennika",
           "sources": [
             {
               "document": "regulamin",
@@ -47,11 +47,11 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", a ",
+          "text": ", a dla młota wyburzeniowego 15 kg ",
           "sources": []
         },
         {
-          "text": "doba tego młota kosztuje 120 zł",
+          "text": "1 doba to 120 zł",
           "sources": [
             {
               "document": "cennik-2026",
@@ -60,7 +60,7 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", więc 120 zł ÷ 2 = 60 zł.",
+          "text": ", więc 120 zł : 2 = 60 zł.",
           "sources": []
         }
       ],
@@ -76,6 +76,10 @@ export const STORED_ANSWERS = [
       "uszkodzenia/2",
       "uszkodzenia/3",
       "uszkodzenia/4",
+      "plac/4",
+      "plac/5",
+      "plac/6",
+      "plac/7",
       "zima/0",
       "zima/1",
       "zima/2",
@@ -89,25 +93,22 @@ export const STORED_ANSWERS = [
       "myjka/3",
       "nagrzewnica/2",
       "nagrzewnica/3",
-      "glebogryzarka/0",
-      "glebogryzarka/1",
-      "glebogryzarka/2",
       "pompa/0",
       "pompa/1",
       "zgrzewarka/2",
       "zgrzewarka/3"
     ],
     "isLastTry": false,
-    "digest": "349b22f0aa32f5bf1eaddee20ceebd24d5cb8ddc50870e6647e31de4121bbbfb",
+    "digest": "1614290fa780b29ec08f816c923a3a8f91d28e6601045aafd9030cd1cccb740b",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Poleć pompę do brudnej wody. ",
+          "text": "Poleć pompę do brudnej wody, przy 50 m² zajmie około 20 minut.\n\nTen czas dotyczy piwnicy z wodą po kostki, bo pompa ",
           "sources": []
         },
         {
-          "text": "Zalaną piwnicę 50 m² z wodą po kostki opróżnia w około 20 minut",
+          "text": "wypompowuje do 250 litrów na minutę",
           "sources": [
             {
               "document": "pompa",
@@ -116,21 +117,17 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", więc przy większej powierzchni lub głębszej wodzie potrwa to dłużej. ",
+          "text": ", więc przy innym metrażu lub poziomie wody potrwa to inaczej. ",
           "sources": []
         },
         {
-          "text": "Przepuszcza zanieczyszczenia do 3 cm, ale nie nadaje się do szamba",
+          "text": "Przepuszcza zanieczyszczenia do 3 cm, ale nie nadaje się do szamba.",
           "sources": [
             {
               "document": "pompa",
               "paragraph": 1
             }
           ]
-        },
-        {
-          "text": ", więc dopytaj, co jest w wodzie.",
-          "sources": []
         }
       ],
       "handover": null
@@ -169,12 +166,12 @@ export const STORED_ANSWERS = [
       "mlot/4"
     ],
     "isLastTry": false,
-    "digest": "7262ce9e55a5fb1a23a5940f5634b424680a1f63aba066a18ff0879f87c07cb4",
+    "digest": "5b71c22161df759b1dac5f54ebf054ffdb458e385c766a1ef0038f1e56d96ee6",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "Obowiązuje go stawka 115 zł brutto za dobę. ",
+          "text": "Obowiązuje go 115 zł brutto za dobę.\n\n",
           "sources": []
         },
         {
@@ -212,9 +209,6 @@ export const STORED_ANSWERS = [
       "regulamin/5",
       "regulamin/6",
       "regulamin/7",
-      "uszkodzenia/1",
-      "uszkodzenia/2",
-      "uszkodzenia/3",
       "cennik-2026/0",
       "cennik-2026/1",
       "cennik-2026/2",
@@ -224,6 +218,7 @@ export const STORED_ANSWERS = [
       "cennik-2026/8",
       "cennik-2026/9",
       "cennik-2026/10",
+      "cennik-2026/11",
       "cennik-2026/12",
       "cennik-2026/13",
       "cennik-2026/14",
@@ -236,16 +231,21 @@ export const STORED_ANSWERS = [
       "cennik-2025/0",
       "cennik-2025/1",
       "cennik-2025/2",
+      "cennik-2025/3",
+      "cennik-2025/4",
+      "plac/5",
+      "plac/6",
+      "plac/7",
       "telefon/0",
       "telefon/1",
       "telefon/2"
     ],
     "isLastTry": true,
-    "digest": "f58ebf2e6999f6904d0d70ed499c14a5c8efabe4905373cc4cb165a33b7a1411",
+    "digest": "0934f0f5375f62baf1356ceaea61df0627e5ef7b2b397ee6b1f98c2c0eae95b9",
     "reply": {
       "outcome": "handedOver",
       "parts": [],
-      "handover": "Czy wynajmujemy minikoparkę, a jeśli tak, to ile kosztuje doba wynajmu?"
+      "handover": "Czy wynajmujemy minikoparkę, a jeśli tak, ile kosztuje za dobę?"
     }
   },
   {
@@ -267,10 +267,11 @@ export const STORED_ANSWERS = [
       "dostawa/1",
       "dostawa/2",
       "dostawa/3",
+      "uszkodzenia/2",
+      "uszkodzenia/3",
+      "uszkodzenia/4",
       "faktury/0",
       "faktury/1",
-      "cennik-2026/22",
-      "cennik-2026/23",
       "cennik-2025/4",
       "cennik-2025/5",
       "rusztowanie/3",
@@ -280,7 +281,7 @@ export const STORED_ANSWERS = [
       "kosa/2"
     ],
     "isLastTry": true,
-    "digest": "1c996f1b9440a9f6f1fa84841b0a9420b7fa113b7b82a5ec976d80b0caa3cb63",
+    "digest": "63a40eab632809a95dbad09ca8f9d2292e71772cf9ed0549f21a997c5e6dd292",
     "reply": {
       "outcome": "handedOver",
       "parts": [
@@ -294,7 +295,7 @@ export const STORED_ANSWERS = [
           ]
         }
       ],
-      "handover": "Czy jest maksymalny czas, na jaki można wypożyczyć sprzęt (łącznie z przedłużeniami), a jeśli tak, to jaki?"
+      "handover": "Czy jest maksymalny czas, na jaki można wypożyczyć sprzęt (łącznie z przedłużeniami), a jeśli tak, to ile wynosi?"
     }
   }
 ];

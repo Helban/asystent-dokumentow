@@ -1,6 +1,6 @@
 // Checks a deployed version: node scripts/check-live.js <address> [question ...]
-// Every question given is asked live and costs about one cent. That works on the address of `--mode check` only, where the test
-// key of Turnstile lets a program through.
+// Every question given is asked live and costs about one cent. On the address of `--mode check` the test key of Turnstile lets a
+// program through. The public address wants the key of our own check, in the variable CHECK_KEY.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -35,9 +35,12 @@ const plain = await fetch(origin.replace('https:', 'http:'), { redirect: 'manual
 assert.equal(plain.status, 308);
 console.log('http goes to https');
 
-const ask = async (question, token) => {
+const { CHECK_KEY } = process.env;
+const PASS = CHECK_KEY ? { headers: { 'X-Check-Key': CHECK_KEY } } : { token: 'XXXX.DUMMY.TOKEN.XXXX' };
+
+const ask = async (question, { token, headers } = {}) => {
   const startedAt = performance.now();
-  const reply = await fetch(`${origin}/api/questions`, { method: 'POST', headers: { Origin: origin }, body: JSON.stringify({ question, token }) });
+  const reply = await fetch(`${origin}/api/questions`, { method: 'POST', headers: { Origin: origin, ...headers }, body: JSON.stringify({ question, token }) });
   return { status: reply.status, answer: await reply.json(), ms: Math.round(performance.now() - startedAt) };
 };
 
@@ -49,7 +52,7 @@ assert.deepEqual((await ask('Pytanie bez sprawdzenia?')).answer, { error: 'notVe
 console.log('nobody unchecked gets a live answer');
 
 for (const question of questions) {
-  const { status, answer, ms } = await ask(question, 'XXXX.DUMMY.TOKEN.XXXX');
+  const { status, answer, ms } = await ask(question, PASS);
   assert.equal(status, 200, JSON.stringify(answer));
   const sources = new Set(answer.parts.flatMap((part) => part.sources.map(({ document, paragraph }) => `${document}/${paragraph}`)));
   console.log(`${ms} ms | ${question} | ${answer.outcome} | ${answer.parts.map(({ text }) => text).join('')} ${answer.handover ?? ''} | ${[...sources].join(', ')}`);

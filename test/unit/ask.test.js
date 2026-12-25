@@ -82,6 +82,13 @@ test('a reply that lost a source is asked for again, and the better one is kept'
   assert.equal(await run(lost(cited), lost()), 'Nie.');
 });
 
+test('the model knows what day it is, by the clock of Poland', async (context) => {
+  context.mock.timers.enable({ apis: ['Date'], now: new Date('2027-02-28T23:30:00Z') });
+  const client = clientGiving(answered(0, 0));
+  await ask(client, 'pytanie', searchIn({ pytanie: ['regulamin/5'] }).search);
+  assert.match(client.requests[0].system, /Dziś jest 1 marca 2027\.$/);
+});
+
 test('the last request offers no further search', async () => {
   const client = clientGiving(toolCall(SEARCH_TOOL, { czego: 'koparka' }), toolCall(HANDOVER_TOOL, { pytanie: 'Czy mamy koparkę?' }));
   const { search } = searchIn({ koparka: ['zima/0'] });

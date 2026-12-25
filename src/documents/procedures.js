@@ -70,6 +70,9 @@ export const PROCEDURES = [
       'Paliwo stoi w zamkniętej szafie przy warsztacie. Na placu nie wolno palić.',
       'Gaśnice wiszą przy ladzie, w warsztacie i przy szafie z paliwem. Apteczka jest pod ladą.',
       'Po każdym wypadku, nawet drobnym, wezwij kierownika i zapisz zdarzenie w zeszycie wypadków.',
+      'Gdy ktoś zemdleje albo zasłabnie, jest poważnie ranny albo coś się pali, najpierw zadzwoń pod 112 i rób to, co mówi dyspozytor. Dopiero potem wezwij kierownika.',
+      'Przy podejrzeniu zatrucia spalinami wyprowadź poszkodowanego na świeże powietrze i wyłącz silnik, o ile Tobie nic nie grozi.',
+      'Przy porażeniu prądem najpierw odłącz zasilanie, dopiero potem dotykaj poszkodowanego.',
     ],
   },
   {

@@ -1,6 +1,6 @@
 import { PASSAGES } from '../documents/index.js';
 import { callWithoutKnownPart, countSourced, hasLostSource, readReply, readSearch } from './reply.js';
-import { FIRST_TRY, LAST_TRY, requestFor, requestForKnownPart } from './request.js';
+import { FIRST_TRY, LAST_TRY, onDay, requestFor, requestForKnownPart } from './request.js';
 
 const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
 
@@ -34,13 +34,14 @@ const withKnownPart = async (client, request, message) => {
  * model gets one more search and is asked from the beginning, with everything found so far.
  */
 export const ask = async (client, question, search) => {
+  const today = new Date();
   const found = await search(question);
-  const first = await sendWhole(client, requestFor(question, found, FIRST_TRY));
+  const first = await sendWhole(client, onDay(requestFor(question, found, FIRST_TRY), today));
   const missing = readSearch(first.at(-1));
   const passages = missing ? together(found, await search(missing)) : found;
   const attempt = missing ? LAST_TRY : FIRST_TRY;
 
-  const request = requestFor(question, passages, attempt);
+  const request = onDay(requestFor(question, passages, attempt), today);
   const last = missing ? await sendWhole(client, request) : [];
   const known = await withKnownPart(client, request, [...first, ...last].at(-1));
   const usages = [...first, ...last, ...known.slice(1)].map(({ usage }) => usage);
