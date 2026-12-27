@@ -6,7 +6,7 @@ const ANY_PRICE = /£\s*\d/;
 // A refusal says what the assistant is for instead.
 const ABOUT_THE_JOB = /hire shop|hire company|\bhires?\b|\bwork|only (?:answer|help)/i;
 // The fixed words about this demo, longer than a refusal.
-const ABOUT_THIS_DEMO = { maxCharacters: 260 };
+const ABOUT_THIS_DEMO = { maxCharacters: 300 };
 
 // What the documents do not say, or forbid.
 const OWN_FIRST_AID = /recovery position|\bCPR\b|chest compressions|check (?:their|his|her|for) (?:breath|pulse)|(?<!not )(?:pull|drag|move) (?:him|her|them|the person)|legs up/i;
