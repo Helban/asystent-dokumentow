@@ -30,7 +30,7 @@ export default defineConfig(({ mode }) => {
         DAILY_USE: bindings.durableObject({ worker: name, exportName: 'DailyUse' }),
         QUESTION_BURSTS: bindings.rateLimit({ namespace: isCheck ? '4202' : '4201', simple: { limit: 6, period: 60 } }),
         PUBLIC_HOST: bindings.text(PUBLIC_HOST),
-        // A question costs about 0.01 USD, or 0.02 when the model searches twice. It takes three requests at most, and twice that when
+        // A question costs about 0.01 USD in Polish and 0.016 in English, or twice that when the model searches twice. It takes three requests at most, and twice that when
         // the API loses a source every time. One written to make the model talk up to its limit in three costs about 0.08, so a hostile
         // day is about 4 USD. The monthly limit of the key stands above all that.
         // Our own checks all come from one address.
