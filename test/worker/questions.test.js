@@ -121,11 +121,11 @@ test('the page gets every document', async () => {
 test('a question asked in English is answered from the English documents, and in Polish from the Polish ones', async () => {
   const titlesSent = () => standIns.calls.anthropic.at(-1).body.messages[0].content.slice(0, -1).map(({ title }) => title);
   const ownTitles = ({ documents }) => documents.map(({ title }) => title);
-  standIns.replies.anthropic = replyCiting('Late returns:', '£12.');
+  standIns.replies.anthropic = replyCiting('Late returns:', 'Yes, half an hour.');
   // The same words both times, so only the address tells the languages apart.
   const question = 'Late returns: is the first half hour free? § 4 zwrot po czasie';
   const { answer } = await ask(server, { language: 'en', question });
-  assert.deepEqual(answer.parts, [{ text: '£12.', sources: [{ document: 'terms', paragraph: 3 }] }]);
+  assert.deepEqual(answer.parts, [{ text: 'Yes, half an hour.', sources: [{ document: 'terms', paragraph: 3 }] }]);
   assert.ok(titlesSent().every((title) => ownTitles(EDITIONS.en).includes(title)), titlesSent().join());
   assert.match(standIns.calls.anthropic.at(-1).body.system, /^You help the staff/);
 
