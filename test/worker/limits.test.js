@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { SAMPLE_QUESTIONS } from '../../src/domain/sample-questions.js';
+import { EDITIONS } from '../../src/editions/index.js';
 import { ask, CHECK_KEY, startServer } from './server.js';
-import { startStandIns } from './stand-ins.js';
+import { citedText, modelReply, startStandIns } from './stand-ins.js';
 
 let standIns;
-before(async () => { standIns = await startStandIns(); });
+before(async () => {
+  standIns = await startStandIns();
+  standIns.replies.anthropic = () => modelReply([citedText('Yes.', 0, 0)]);
+});
 after(() => standIns.close());
 
 const withLimits = async (limits, check) => {
@@ -36,8 +39,18 @@ test('everybody together has a daily limit, and offered questions still work pas
   await withLimits({ questionsPerDay: 1 }, async (server) => {
     assert.equal(await errorFrom(server, '203.0.113.1'), null);
     assert.equal(await errorFrom(server, '203.0.113.2'), 'dayUsedUp');
-    assert.equal(await errorFrom(server, '203.0.113.2', { question: SAMPLE_QUESTIONS[0] }), null);
+    assert.equal(await errorFrom(server, '203.0.113.2', { question: EDITIONS.pl.sampleQuestions[0] }), null);
     assert.equal(standIns.calls.anthropic.length, 1);
+  });
+});
+
+test('both languages share one count, for an address and for everybody', async () => {
+  await withLimits({ questionsPerAddress: 1, questionsPerDay: 2 }, async (server) => {
+    assert.equal(await errorFrom(server, '203.0.113.1'), null);
+    assert.equal(await errorFrom(server, '203.0.113.1', { language: 'en' }), 'dayUsedUp');
+    assert.equal(await errorFrom(server, '203.0.113.2', { language: 'en' }), null);
+    assert.equal(await errorFrom(server, '203.0.113.3'), 'dayUsedUp');
+    assert.equal(await errorFrom(server, '203.0.113.3', { language: 'en', question: EDITIONS.en.sampleQuestions[0] }), null);
   });
 });
 

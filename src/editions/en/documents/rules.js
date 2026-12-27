@@ -1,0 +1,107 @@
+import { COMPANY } from '../company.js';
+
+export const RULES = [
+  {
+    id: 'terms',
+    title: 'Terms of hire',
+    version: 'in force from 6 April 2026',
+    paragraphs: [
+      `These terms cover every hire from ${COMPANY}. We hire to businesses and to people aged 18 or over.`,
+      'On a first hire we need photo ID, either a passport or a driving licence, and a bill or bank letter from the last three months that shows the address. We take one photo of the ID for the contract.',
+      'A hire day is 24 hours, counted from the time written on the contract.',
+      'Late returns: the first half hour is free. After that we charge 10% of the day rate for each hour or part of an hour, counted from the time the machine was due back. A late day never costs more than the day rate.',
+      'A hire can be made longer by phone before it runs out, as long as nobody else has booked the machine. It is then charged as if the longer time had been booked from the start.',
+      'The deposit is taken before the machine leaves and goes back once we have checked the machine in. It goes back the way it was paid, and a card refund can take five working days to show.',
+      'Cancelling a booking is free until noon on the day before collection. After that we keep half of the day rate.',
+      'The customer may not lend the machine or hire it out to anybody else. It has to stay in Great Britain.',
+      'Machines come back clean. If one needs washing, we add the cleaning charge from the price list.',
+      'The scissor lift goes only to a customer whose operator shows a valid IPAF PAL Card with category 3a on it.',
+      'A contract signed before 6 April 2026 keeps the prices of the old list until the machine comes back.',
+    ],
+  },
+  {
+    id: 'bookings',
+    title: 'Opening hours and bookings',
+    version: 'in force from 6 April 2026',
+    paragraphs: [
+      'The counter is open Monday to Friday from 7:30am to 5pm and on Saturday from 8am to noon. We are closed on Sunday.',
+      'Machines can be booked at the counter, by phone or by email, up to eight weeks ahead. There is no booking fee.',
+      'We hold a booked machine for one hour after the agreed time. Then ring the customer, and if there is no answer, you may hire it to somebody else.',
+      'The scissor lift has to be booked at least two working days ahead, because it needs a place on the lorry.',
+      'If a booked machine breaks down before the hire starts, ring the customer the same day. Offer the next free date or the full booking money back.',
+    ],
+  },
+  {
+    id: 'delivery',
+    title: 'Delivery and collection',
+    version: 'in force from 6 April 2026',
+    paragraphs: [
+      'The lorry goes out Monday to Friday between 8am and 4pm. There are no deliveries at the weekend.',
+      'Within 5 miles of the shop it costs £18 each way. Every further mile, or part of a mile, adds £2 each way. We do not go beyond 30 miles.',
+      'When the hire itself comes to £240 or more, the first 5 miles are free both ways. Any further miles are still charged.',
+      'The scissor lift always travels on our lorry. Customers cannot collect it or bring it back themselves.',
+      'An adult has to be there to sign for the machine. The driver waits 20 minutes, then leaves, and the journey is still charged.',
+      'The driver unloads at the kerb or in the drive. The driver does not carry machines upstairs or through the house.',
+    ],
+  },
+  {
+    id: 'damage',
+    title: 'Breakdown, damage and theft',
+    version: 'in force from 6 April 2026',
+    paragraphs: [
+      'Breakdown that is nobody\'s fault: the customer stops work and rings us. If the call comes before 1pm we swap the machine the same working day, otherwise on the next one. We do not charge for the time lost.',
+      'Damage caused by the customer: they pay the repair bill, but never more than the value of the machine written on the contract. We keep the deposit until the bill is known, for 21 days at most.',
+      'Ordinary wear is not damage. Blunt chisels, worn motor brushes and frayed starter cords cost the customer nothing.',
+      'Theft: the customer reports it to the police and gives us the crime reference number within two days. The hire stops on the day we get the number.',
+      'Three things always count as damage by the customer: the wrong fuel, a pump that has run dry and concrete left to set in the mixer.',
+    ],
+  },
+  {
+    id: 'waiver',
+    title: 'Damage waiver',
+    version: 'in force from 6 April 2026',
+    paragraphs: [
+      'The damage waiver is optional and costs 10% of the hire charge. It has to be paid for before the machine leaves the shop.',
+      'With the waiver, the customer pays only the first £50 of a repair after accidental damage.',
+      'The waiver does not cover theft, loss, misuse, the wrong fuel, tyres or cutting blades.',
+      'The waiver is not insurance, so never call it that at the counter.',
+      'A trade account customer with insurance for hired-in plant does not need the waiver. Ask for a copy of the certificate and put it with the account.',
+    ],
+  },
+  {
+    id: 'payment',
+    title: 'Payment, VAT and trade accounts',
+    version: 'in force from 6 April 2026',
+    paragraphs: [
+      'We take cards and cash, but no cheques. The whole hire and the deposit are paid before the machine leaves.',
+      'All our prices include VAT at 20%. For the price without VAT divide by 1.2, so £60 becomes £50.',
+      'Every receipt shows our VAT number. If a business wants a full VAT invoice, we email it the same day.',
+      'Only customers with a trade account pay later, by bank transfer within 30 days of the invoice.',
+      'To open a trade account a business fills in a form and gives two trade references. The manager decides, usually within five working days. Until then they pay like everybody else.',
+      'An account that is more than two weeks overdue is put on stop. Nothing more goes out to it until the debt is paid.',
+    ],
+  },
+  {
+    id: 'complaints',
+    title: 'Complaints',
+    version: 'in force from 6 April 2026',
+    paragraphs: [
+      'We take complaints at the counter, by email and by letter. Write down the contract number, what went wrong and what the customer would like us to do.',
+      'The manager answers every complaint within 10 working days.',
+      'Do not promise a refund and do not argue. Tell the customer when they will hear from the manager.',
+      'If the customer is still unhappy, the owner looks at the case once more. That takes up to 10 more working days.',
+    ],
+  },
+  {
+    id: 'customer-data',
+    title: 'Customer details',
+    version: 'in force from 6 April 2026',
+    paragraphs: [
+      'The contract holds the name, address, phone number, email and the photo of the ID. We do not ask for anything else about the person.',
+      'The photo of the ID is deleted on the day the deposit goes back.',
+      'Signed contracts stay in the locked cabinet for seven years and are then shredded.',
+      'Never tell a caller what somebody has hired or when it is due back, even if the caller is family or the boss. Offer to pass on a message.',
+      'If a customer wants a copy of their details or wants them deleted, write down the date and give the request to the manager the same day.',
+    ],
+  },
+];

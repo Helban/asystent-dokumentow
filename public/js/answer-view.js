@@ -2,7 +2,7 @@ import { button, element, withUnits } from './dom.js';
 import { TEXTS } from './texts.js';
 
 // Intl.Segmenter would do this too, but Firefox has it only since version 125.
-const FIRST_SENTENCE = /^.*?[.!?…][”)]*(?=\n|\s+[\p{Lu}„(]|\s*$)/su;
+const FIRST_SENTENCE = /^.*?[.!?…][”)]*(?=\n|\s+[\p{Lu}„“£(]|\s*$)/su;
 
 /** Marks what comes from a document. The rest is the assistant's own words, such as a calculation. */
 const pieceView = (text, isSourced) => (isSourced ? element('mark', {}, withUnits(text)) : withUnits(text));
@@ -43,6 +43,8 @@ const sourcesView = (sources, library, onOpen) => {
     open(source);
     onOpen();
   }));
+  // The style sheet shows it beside the open one.
+  for (const link of links) link.dataset.openBeside = TEXTS.openBeside;
   open(sources[0]);
   const excerpts = ({ id, paragraphs }) => paragraphs.map((paragraph) => element('blockquote', {}, library.textOf(id, paragraph)));
   return element('div', { className: 'sources' },

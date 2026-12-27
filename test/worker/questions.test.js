@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { after, before, beforeEach, test } from 'node:test';
-import { SAMPLE_QUESTIONS } from '../../src/domain/sample-questions.js';
-import { SHELVES } from '../../src/documents/index.js';
+import { EDITIONS } from '../../src/editions/index.js';
 import { OUTAGE } from './mock-ai.js';
 import { ask, CHECK_KEY, openLibrary, ORIGIN, QUESTION, startServer } from './server.js';
 import { citedText, modelReply, replyCiting, searchCall, startStandIns } from './stand-ins.js';
+
+const { sampleQuestions: SAMPLE_QUESTIONS } = EDITIONS.pl;
 
 let standIns;
 let server;
@@ -114,7 +115,32 @@ test('what is not a question is refused before anything else', async () => {
 });
 
 test('the page gets every document', async () => {
-  assert.deepEqual((await openLibrary(server)).answer, { shelves: SHELVES });
+  for (const [language, { shelves }] of Object.entries(EDITIONS)) assert.deepEqual((await openLibrary(server, language)).answer, { shelves });
+});
+
+test('a question asked in English is answered from the English documents, and in Polish from the Polish ones', async () => {
+  const titlesSent = () => standIns.calls.anthropic.at(-1).body.messages[0].content.slice(0, -1).map(({ title }) => title);
+  const ownTitles = ({ documents }) => documents.map(({ title }) => title);
+  standIns.replies.anthropic = replyCiting('Late returns:', '£12.');
+  // The same words both times, so only the address tells the languages apart.
+  const question = 'Late returns: is the first half hour free? § 4 zwrot po czasie';
+  const { answer } = await ask(server, { language: 'en', question });
+  assert.deepEqual(answer.parts, [{ text: '£12.', sources: [{ document: 'terms', paragraph: 3 }] }]);
+  assert.ok(titlesSent().every((title) => ownTitles(EDITIONS.en).includes(title)), titlesSent().join());
+  assert.match(standIns.calls.anthropic.at(-1).body.system, /^You help the staff/);
+
+  standIns.replies.anthropic = usualReplies.anthropic;
+  assert.equal((await ask(server, { question })).answer.parts[0].sources[0].document, 'regulamin');
+  assert.ok(titlesSent().every((title) => ownTitles(EDITIONS.pl).includes(title)), titlesSent().join());
+  assert.match(standIns.calls.anthropic.at(-1).body.system, /^Pomagasz pracownikom/);
+});
+
+test('an offered question of one language has no stored answer in the other', async () => {
+  const [polish] = EDITIONS.pl.sampleQuestions;
+  const [english] = EDITIONS.en.sampleQuestions;
+  assert.equal((await ask(server, { language: 'en', question: english, token: undefined })).answer.origin, 'stored');
+  assert.deepEqual((await ask(server, { language: 'en', question: polish, token: undefined })).answer, { error: 'notVerified' });
+  assert.deepEqual((await ask(server, { question: english, token: undefined })).answer, { error: 'notVerified' });
 });
 
 test('answers carry the security headers and unknown addresses are 404', async () => {
@@ -127,6 +153,8 @@ test('answers carry the security headers and unknown addresses are 404', async (
 test('plain http goes to https, and only the public address may be found', async () => {
   const plain = await server.fetch(`${ORIGIN.replace('https', 'http')}/`, { redirect: 'manual' });
   assert.deepEqual([plain.status, plain.headers.get('Location')], [308, `${ORIGIN}/`]);
-  const robotsOf = async (origin) => (await server.fetch(`${origin}/`)).headers.get('X-Robots-Tag');
-  assert.deepEqual([await robotsOf(ORIGIN), await robotsOf('https://try.asystent.test')], [null, 'noindex']);
+  const robotsOf = async (address) => (await server.fetch(address)).headers.get('X-Robots-Tag');
+  for (const path of ['/', '/en/']) {
+    assert.deepEqual([await robotsOf(`${ORIGIN}${path}`), await robotsOf(`https://try.asystent.test${path}`)], [null, 'noindex'], path);
+  }
 });

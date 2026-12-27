@@ -16,8 +16,8 @@ export default defineConfig(({ mode }) => {
       name,
       entrypoint: './src/worker.js',
       compatibilityDate: '2026-12-17',
-      // The page goes through the Worker, which sends plain http to https. Other files are served directly.
-      assets: { runWorkerFirst: ['/'] },
+      // The pages go through the Worker, which sends plain http to https. Other files are served directly.
+      assets: { runWorkerFirst: ['/', '/en/'] },
       // Without the log of every request, which would keep the visitor's address. Our own lines carry none.
       observability: { enabled: true, logs: { enabled: true, invocationLogs: false } },
       previewUrls: false,

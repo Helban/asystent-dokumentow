@@ -45,11 +45,11 @@ export const citedText = (text, document, passage) => ({
 });
 
 /** Cites the passage that begins with these words, wherever the search has put it in the request. */
-export const replyCiting = (beginning) => ({ body }) => {
+export const replyCiting = (beginning, text = 'Połowę stawki dobowej.') => ({ body }) => {
   const documents = body.messages[0].content.filter(({ type }) => type === 'document');
-  const passageIn = ({ source }) => source.content.findIndex(({ text }) => text.startsWith(beginning));
+  const passageIn = ({ source }) => source.content.findIndex((passage) => passage.text.startsWith(beginning));
   const document = documents.findIndex((block) => passageIn(block) >= 0);
-  return modelReply([citedText('Połowę stawki dobowej.', document, passageIn(documents[document]))]);
+  return modelReply([citedText(text, document, passageIn(documents[document]))]);
 };
 
 /** The two outside services. A test changes `replies` to make them answer in another way. */

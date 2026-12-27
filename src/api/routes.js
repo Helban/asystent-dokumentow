@@ -1,4 +1,4 @@
-import { SHELVES } from '../documents/index.js';
+import { EDITIONS } from '../editions/index.js';
 import { answerQuestion } from './questions.js';
 import { ApiError, json } from './responses.js';
 
@@ -23,8 +23,8 @@ const requireSameOrigin = (request) => {
   if (request.headers.get('Origin') !== new URL(request.url).origin) throw new ApiError(403, 'badRequest');
 };
 
-/** Every document the assistant answers from. */
-const showLibrary = () => json({ shelves: SHELVES });
+/** Every document the assistant answers from in this language. */
+const showLibrary = ({ edition }) => json({ shelves: edition.shelves });
 
 const showSiteKey = ({ env }) => json({ siteKey: env.TURNSTILE_SITE_KEY });
 
@@ -39,12 +39,18 @@ const ROUTES = {
   'POST /api/questions': takeQuestion,
 };
 
+/** The page of a language asks under its own address: `/api/…` in Polish, `/en/api/…` in English. */
+const editionAt = (pathname) => (pathname.startsWith('/en/')
+  ? { edition: EDITIONS.en, path: pathname.slice('/en'.length) }
+  : { edition: EDITIONS.pl, path: pathname });
+
 export const handleApi = async (request, env) => {
   const { pathname } = new URL(request.url);
+  const { edition, path } = editionAt(pathname);
   try {
-    const handle = ROUTES[`${request.method} ${pathname}`];
+    const handle = ROUTES[`${request.method} ${path}`];
     if (!handle) throw new ApiError(404, 'notFound');
-    return await handle({ request, env });
+    return await handle({ request, env, edition });
   } catch (error) {
     if (error instanceof ApiError) return json({ error: error.code }, { status: error.status });
     console.error(JSON.stringify({ message: 'request failed', path: pathname, error: String(error) }));

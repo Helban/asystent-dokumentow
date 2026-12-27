@@ -2,7 +2,7 @@ import { showAnswer, showProblem, showWaiting } from './answer-view.js';
 import { AskError, fetchLibrary, sendQuestion } from './api.js';
 import { passHumanCheck } from './human-check.js';
 import { createLibraryView } from './library-view.js';
-import { ERRORS, TEXTS } from './texts.js';
+import { TEXTS } from './texts.js';
 
 const form = document.querySelector('#ask');
 const input = document.querySelector('#question');
@@ -24,7 +24,7 @@ const loadLibrary = async () => createLibraryView(sheet, (await fetchLibrary()).
 let library = loadLibrary();
 let isAsking = false;
 
-const messageFor = (error) => (error instanceof AskError && ERRORS[error.code]) || ERRORS.unavailable;
+const messageFor = (error) => (error instanceof AskError && TEXTS.errors[error.code]) || TEXTS.errors.unavailable;
 
 const setAsking = (value) => {
   isAsking = value;

@@ -1,4 +1,4 @@
-/** Questions the page offers. Their answers are stored, see stored-answers.js. The last two have no answer in the documents. */
+/** Questions the page offers. Their answers are stored. The last two have no answer in the documents. */
 export const SAMPLE_QUESTIONS = [
   'Klient oddał młot 3 godziny po czasie. Ile dopłaca?',
   'Komuś zalało piwnicę. Co mu polecić i ile to potrwa?',

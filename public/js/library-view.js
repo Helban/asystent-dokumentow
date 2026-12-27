@@ -1,16 +1,16 @@
 import { button, element, withUnits } from './dom.js';
+import { language } from './language.js';
 import { TEXTS } from './texts.js';
 
 const OWN_NUMBER = /^§ \d+/;
-const listed = new Intl.ListFormat('pl', { type: 'conjunction' });
+const listed = new Intl.ListFormat(language, { type: 'conjunction' });
 
-/** On the shelf called "Sprzęt" every title would begin with the same two words. */
 const nameOnShelf = (title) => {
-  const name = title.replace(/^Karta sprzętu: /, '');
+  const name = title.startsWith(TEXTS.cardPrefix) ? title.slice(TEXTS.cardPrefix.length) : title;
   return withUnits(name[0].toUpperCase() + name.slice(1));
 };
 
-/** The rules number their paragraphs themselves, the other documents get numbers from the page. */
+/** The Polish rules number their paragraphs themselves, the other documents get numbers from the page. */
 const paragraphsView = (paragraphs, cited) => element('ol', { className: OWN_NUMBER.test(paragraphs[0]) ? 'paragraphs' : 'paragraphs numbered' },
   ...paragraphs.map((text, index) => element('li', { className: cited.includes(index) ? 'cited' : '' }, element('span', {}, withUnits(text)))));
 

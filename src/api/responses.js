@@ -10,7 +10,7 @@ const BASE_HEADERS = {
 
 export const json = (body, { status = 200 } = {}) => Response.json(body, { status, headers: BASE_HEADERS });
 
-/** An answer the page knows how to explain: `code` is a key in public/js/texts. */
+/** An answer the page knows how to explain: `code` is a key in `errors` of public/js/texts. */
 export class ApiError extends Error {
   constructor(status, code) {
     super(code);

@@ -230,6 +230,13 @@ test('a failure says what to do, and the next question works', async () => {
   await page.locator('.sources').waitFor();
 });
 
+test('a page leads to the same page in the other language, and back', async () => {
+  await page.getByRole('link', { name: 'English' }).click();
+  await page.waitForURL('**/en/');
+  await page.getByRole('link', { name: 'Polski' }).click();
+  await page.waitForURL((url) => url.pathname === '/');
+});
+
 test('a document opens from the list and leads back to it', async () => {
   await page.getByRole('button', { name: 'Pompa do brudnej wody' }).click();
   assert.equal(await page.locator('.numbered li').count(), 4);

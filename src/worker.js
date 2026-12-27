@@ -3,6 +3,8 @@ import { handleApi } from './api/routes.js';
 export { AnswerWriter } from './assistant/answer-writer.js';
 export { DailyUse } from './limits/daily-use.js';
 
+// Listed in runWorkerFirst too, see cloudflare.config.ts.
+const PAGES = ['/', '/en/'];
 const LOCAL_HOSTS = ['localhost', '127.0.0.1'];
 
 const isPlainHttp = ({ protocol, hostname }) => protocol === 'http:' && !LOCAL_HOSTS.includes(hostname);
@@ -23,6 +25,6 @@ export default {
       url.protocol = 'https:';
       return Response.redirect(url, 308);
     }
-    return url.pathname === '/' ? servePage(request, env, url) : handleApi(request, env);
+    return PAGES.includes(url.pathname) ? servePage(request, env, url) : handleApi(request, env);
   },
 };

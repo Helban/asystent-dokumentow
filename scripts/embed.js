@@ -1,6 +1,5 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { findPassages } from '../src/search/find-passages.js';
 import { EMBEDDING_MODEL } from '../src/search/model.js';
 import { twice } from '../src/search/twice.js';
 
@@ -20,5 +19,5 @@ export const embed = async (texts) => {
   return replies.flat();
 };
 
-/** The search of the Worker, for scripts. */
-export const search = async (text) => findPassages(text, (await embed([text]))[0]);
+/** The search of the Worker in one edition, for scripts. */
+export const searchIn = (edition) => async (text) => edition.findPassages(text, (await embed([text]))[0]);

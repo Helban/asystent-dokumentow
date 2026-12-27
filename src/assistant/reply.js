@@ -1,4 +1,4 @@
-import { groupByDocument, HANDOVER_TOOL, MISSING, SEARCH_TOOL } from './request.js';
+import { groupByDocument } from './request.js';
 
 const FINISHED = ['end_turn', 'tool_use'];
 
@@ -44,9 +44,9 @@ const textFor = ({ name, input }, field) => {
 const callOf = (content, tool) => content.find(({ type, name }) => type === 'tool_use' && name === tool);
 
 /** What to look for once more, or null when the model has answered. */
-export const readSearch = ({ content, stop_reason: stopReason }) => {
-  const call = stopReason === 'tool_use' ? callOf(content, SEARCH_TOOL) : null;
-  return call ? textFor(call, 'czego') : null;
+export const readSearch = ({ wording: { searchTool } }, { content, stop_reason: stopReason }) => {
+  const call = stopReason === 'tool_use' ? callOf(content, searchTool.name) : null;
+  return call ? textFor(call, searchTool.words.field) : null;
 };
 
 const isSourced = ({ citations }) => Boolean(citations?.length);
@@ -62,29 +62,33 @@ export const hasLostSource = ({ content }) => {
 
 export const countSourced = ({ content }) => content.filter(({ type, citations }) => type === 'text' && isSourced({ citations })).length;
 
+/** Whether the model says that only a part of the answer is missing. */
+const isAboutPart = ({ missing }, { input }) => input[missing.field] === missing.part;
+
 /** Returns the call that says a part is missing while the part that is known has been left out, or null. */
-export const callWithoutKnownPart = ({ content }) => {
-  const call = callOf(content, HANDOVER_TOOL);
+export const callWithoutKnownPart = ({ wording: { handoverTool } }, { content }) => {
+  const call = callOf(content, handoverTool.name);
   const hasSource = content.some(({ type, citations }) => type === 'text' && citations?.length);
-  return call?.input.brakuje === MISSING.part && !hasSource ? call : null;
+  return call && isAboutPart(handoverTool, call) && !hasSource ? call : null;
 };
 
 /** Decided by the sources and not by the wording: whatever has none is never shown as an answer of the documents. */
-const outcomeOf = (parts, handoverCall) => {
+const outcomeOf = (handoverTool, parts, handoverCall) => {
   const hasSource = parts.some(({ sources }) => sources.length);
   if (!handoverCall) return hasSource ? 'answered' : 'noSource';
-  return hasSource && handoverCall.input.brakuje === MISSING.part ? 'partlyAnswered' : 'handedOver';
+  return hasSource && isAboutPart(handoverTool, handoverCall) ? 'partlyAnswered' : 'handedOver';
 };
 
 /**
  * What a page shows of a message from the API. `passages` are the ones the question was asked with. `parts` is the text in
  * pieces, each with the paragraphs it rests on, `handover` the question for the manager, or null.
  */
-export const readReply = ({ content, stop_reason: stopReason }, passages) => {
+export const readReply = (edition, { content, stop_reason: stopReason }, passages) => {
   if (!FINISHED.includes(stopReason)) throw new UnusableReplyError(`stop reason ${stopReason}`);
-  const parts = partsOf(content, groupByDocument(passages));
-  const handoverCall = callOf(content, HANDOVER_TOOL);
-  const handover = handoverCall ? textFor(handoverCall, 'pytanie') : null;
+  const { handoverTool } = edition.wording;
+  const parts = partsOf(content, groupByDocument(edition, passages));
+  const handoverCall = callOf(content, handoverTool.name);
+  const handover = handoverCall ? textFor(handoverCall, handoverTool.question.field) : null;
   if (!parts.length && !handover) throw new UnusableReplyError('an empty reply');
-  return { outcome: outcomeOf(parts, handoverCall), parts, handover };
+  return { outcome: outcomeOf(handoverTool, parts, handoverCall), parts, handover };
 };

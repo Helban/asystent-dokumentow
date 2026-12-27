@@ -2,16 +2,19 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { passageCalled } from '../../scripts/digests.js';
 import { readReply, UnusableReplyError } from '../../src/assistant/reply.js';
-import { FIRST_TRY, HANDOVER_TOOL, requestFor } from '../../src/assistant/request.js';
+import { FIRST_TRY, requestFor } from '../../src/assistant/request.js';
+import { EDITIONS } from '../../src/editions/index.js';
+
+const { pl: POLISH } = EDITIONS;
 
 // Two documents, and of the second one only paragraphs from its middle.
-const PASSAGES = ['regulamin/3', 'cennik-2026/2', 'cennik-2026/7'].map(passageCalled);
+const PASSAGES = ['regulamin/3', 'cennik-2026/2', 'cennik-2026/7'].map((name) => passageCalled(POLISH, name));
 
 const citation = (document, start, end = start + 1) => ({ document_index: document, start_block_index: start, end_block_index: end });
 const text = (words, ...citations) => ({ type: 'text', text: words, citations: citations.length ? citations : null });
-const handover = (input) => ({ type: 'tool_use', name: HANDOVER_TOOL, input });
+const handover = (input) => ({ type: 'tool_use', name: POLISH.wording.handoverTool.name, input });
 const message = (content, stopReason = 'end_turn') => ({ content: [{ type: 'thinking', thinking: '' }, ...content], stop_reason: stopReason });
-const read = (...given) => readReply(message(...given), PASSAGES);
+const read = (...given) => readReply(POLISH, message(...given), PASSAGES);
 
 test('a source is the paragraph of the whole document, not its place among the found ones', () => {
   const { outcome, parts } = read([text('Nie, '), text('60 zł', citation(0, 0), citation(1, 0, 2), citation(0, 0))]);
@@ -23,7 +26,7 @@ test('a source is the paragraph of the whole document, not its place among the f
 });
 
 test('the places in a request are the ones a reply is read by', () => {
-  const { content } = requestFor('x', PASSAGES, FIRST_TRY).messages[0];
+  const { content } = requestFor(POLISH, 'x', PASSAGES, FIRST_TRY).messages[0];
   assert.deepEqual(content.slice(0, -1).map(({ title, source }) => [title, source.content.length]), [['Regulamin wypożyczalni', 1], ['Cennik wynajmu 2026', 2]]);
   assert.equal(content.at(-1).text, 'Pytanie:\nx');
 });

@@ -40,12 +40,14 @@ const nextAddress = () => {
   return `198.51.${Math.floor(lastAddress / 256)}.${lastAddress % 256}`;
 };
 
+const API = { pl: '/api', en: '/en/api' };
+
 const answerOf = async (reply) => ({ status: reply.status, headers: reply.headers, answer: await reply.json() });
 
-export const ask = async (server, { address = nextAddress(), headers, raw, ...asked } = {}) => answerOf(await server.fetch(`${ORIGIN}/api/questions`, {
+export const ask = async (server, { language = 'pl', address = nextAddress(), headers, raw, ...asked } = {}) => answerOf(await server.fetch(`${ORIGIN}${API[language]}/questions`, {
   method: 'POST',
   body: raw ?? JSON.stringify({ question: QUESTION, token: 'human', ...asked }),
   headers: { Origin: ORIGIN, 'CF-Connecting-IP': address, ...headers },
 }));
 
-export const openLibrary = async (server) => answerOf(await server.fetch(`${ORIGIN}/api/library`));
+export const openLibrary = async (server, language = 'pl') => answerOf(await server.fetch(`${ORIGIN}${API[language]}/library`));

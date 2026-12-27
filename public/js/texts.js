@@ -1,31 +1,6 @@
-export const TEXTS = {
-  ask: 'Zapytaj',
-  asking: 'Szukam…',
-  searching: 'Szukam odpowiedzi w dokumentach.',
-  marked: 'Na żółto to, co pochodzi z dokumentów.',
-  noSource: 'Ta odpowiedź nie pochodzi z dokumentów.',
-  source: 'Źródło',
-  sources: 'Źródła',
-  paragraph: 'punkt',
-  paragraphs: 'punkty',
-  notFound: 'Nie znalazłem tego w dokumentach, więc nie będę zgadywać.',
-  nearest: 'Najbliżej tematu:',
-  restNotFound: 'Reszty nie znalazłem w dokumentach. Możesz wysłać kierownikowi takie pytanie:',
-  forManager: 'Możesz wysłać kierownikowi takie pytanie:',
-  library: 'Dokumenty wypożyczalni',
-  allDocuments: 'Wszystkie dokumenty',
-  backToAnswer: 'Wróć do odpowiedzi',
-};
+import { language } from './language.js';
+import en from './texts/en.js';
+import pl from './texts/pl.js';
 
-const TRY_SAMPLES = 'Gotowe pytania poniżej działają dalej.';
-
-/** What to tell the visitor about each code the server may answer with. */
-export const ERRORS = {
-  emptyQuestion: 'Wpisz najpierw pytanie.',
-  questionTooLong: 'To pytanie jest za długie. Zmieść je w 400 znakach.',
-  tooFast: 'Za dużo pytań w jednej minucie. Odczekaj chwilę i zapytaj ponownie.',
-  dayUsedUp: `Na dziś wyczerpał się limit własnych pytań w tym demie. ${TRY_SAMPLES}`,
-  notVerified: `Nie udało się sprawdzić, czy pytanie zadaje człowiek. Odśwież stronę i spróbuj ponownie. ${TRY_SAMPLES}`,
-  offline: 'Brak połączenia. Sprawdź internet i zapytaj ponownie.',
-  unavailable: `Asystent teraz nie odpowiada. Spróbuj za kilka minut. ${TRY_SAMPLES}`,
-};
+/** Every word the scripts of the page say, in the language of the page. */
+export const TEXTS = { pl, en }[language];

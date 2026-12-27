@@ -1,4 +1,5 @@
 import { AskError, fetchSiteKey } from './api.js';
+import { language } from './language.js';
 
 const SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 // Long enough to click a box, short enough not to leave a person with a dead button.
@@ -37,7 +38,7 @@ const showWidget = (turnstile, area, sitekey) => {
   const widget = turnstile.render(area, {
     sitekey,
     appearance: 'interaction-only',
-    language: 'pl',
+    language,
     retry: 'never',
     callback: resolve,
     'error-callback': () => {

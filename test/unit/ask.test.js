@@ -2,7 +2,10 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { nameOf, passageCalled } from '../../scripts/digests.js';
 import { ask } from '../../src/assistant/ask.js';
-import { HANDOVER_TOOL, SEARCH_TOOL } from '../../src/assistant/request.js';
+import { EDITIONS } from '../../src/editions/index.js';
+
+const { pl: POLISH, en: ENGLISH } = EDITIONS;
+const { searchTool: { name: SEARCH_TOOL }, handoverTool: { name: HANDOVER_TOOL } } = POLISH.wording;
 
 const toolCall = (name, input) => ({ content: [{ type: 'tool_use', name, input }], stop_reason: 'tool_use', usage: {} });
 const answered = (document, passage) => ({
@@ -25,7 +28,7 @@ const searchIn = (library) => {
   const asked = [];
   const search = async (text) => {
     asked.push(text);
-    return library[text].map(passageCalled);
+    return library[text].map((name) => passageCalled(POLISH, name));
   };
   return { asked, search };
 };
@@ -35,7 +38,7 @@ const textsSent = ({ messages }) => messages[0].content.slice(0, -1).flatMap(({ 
 test('an answer from the first search costs one request', async () => {
   const client = clientGiving(answered(0, 0));
   const { asked, search } = searchIn({ pytanie: ['agregat/2'] });
-  const { reply } = await ask(client, 'pytanie', search);
+  const { reply } = await ask(client, POLISH, 'pytanie', search);
   assert.deepEqual(reply.parts[0].sources, [{ document: 'agregat', paragraph: 2 }]);
   assert.deepEqual([client.requests.length, asked], [1, ['pytanie']]);
 });
@@ -43,7 +46,7 @@ test('an answer from the first search costs one request', async () => {
 test('a second search adds to the first, and the sources point at the joined passages', async () => {
   const client = clientGiving(toolCall(SEARCH_TOOL, { czego: 'agregat w garażu' }), answered(2, 0));
   const { asked, search } = searchIn({ generator: ['zima/0', 'agregat/4'], 'agregat w garażu': ['agregat/2', 'faktury/1', 'zima/0'] });
-  const { reply, passages } = await ask(client, 'generator', search);
+  const { reply, passages } = await ask(client, POLISH, 'generator', search);
   assert.deepEqual(asked, ['generator', 'agregat w garażu']);
   assert.deepEqual(passages.map(nameOf), ['faktury/1', 'zima/0', 'agregat/2', 'agregat/4']);
   assert.equal(textsSent(client.requests[1]).length, 4);
@@ -54,7 +57,7 @@ test('a known half that was left out is asked for, and the question about the re
   const silent = { ...toolCall(HANDOVER_TOOL, { brakuje: 'czesci_odpowiedzi', pytanie: 'Ile waży?' }), content: [{ type: 'tool_use', id: 'toolu_1', name: HANDOVER_TOOL, input: { brakuje: 'czesci_odpowiedzi', pytanie: 'Ile waży?' } }] };
   const client = clientGiving(silent, answered(0, 0));
   const { search } = searchIn({ pytanie: ['agregat/2'] });
-  const { reply, usages } = await ask(client, 'pytanie', search);
+  const { reply, usages } = await ask(client, POLISH, 'pytanie', search);
   assert.deepEqual([reply.outcome, reply.handover, reply.parts[0].text], ['partlyAnswered', 'Ile waży?', 'Nie.']);
   assert.equal(usages.length, 2);
   const { messages, tool_choice: choice } = client.requests[1];
@@ -64,7 +67,7 @@ test('a known half that was left out is asked for, and the question about the re
 test('a missing whole answer is not asked about again', async () => {
   const client = clientGiving(toolCall(HANDOVER_TOOL, { brakuje: 'calej_odpowiedzi', pytanie: 'Czy mamy koparkę?' }));
   const { search } = searchIn({ koparka: ['zima/0'] });
-  assert.equal((await ask(client, 'koparka', search)).reply.outcome, 'handedOver');
+  assert.equal((await ask(client, POLISH, 'koparka', search)).reply.outcome, 'handedOver');
   assert.equal(client.requests.length, 1);
 });
 
@@ -74,7 +77,7 @@ test('a reply that lost a source is asked for again, and the better one is kept'
   const [cited] = answered(0, 0).content;
   const run = async (...messages) => {
     const client = clientGiving(...messages);
-    const { reply, usages } = await ask(client, 'pytanie', searchIn({ pytanie: ['regulamin/5'] }).search);
+    const { reply, usages } = await ask(client, POLISH, 'pytanie', searchIn({ pytanie: ['regulamin/5'] }).search);
     assert.equal(usages.length, 2);
     return reply.parts.at(-1).text.trim();
   };
@@ -85,21 +88,35 @@ test('a reply that lost a source is asked for again, and the better one is kept'
 test('the known half is asked for again too when its source gets lost', async () => {
   const lost = { content: [{ type: 'text', text: 'Do 250 litrów na minutę', citations: null }, { type: 'text', text: ' .', citations: null }], stop_reason: 'end_turn', usage: {} };
   const client = clientGiving(toolCall(HANDOVER_TOOL, { brakuje: 'czesci_odpowiedzi', pytanie: 'Ile waży?' }), lost, answered(0, 0));
-  const { reply, usages } = await ask(client, 'pytanie', searchIn({ pytanie: ['regulamin/5'] }).search);
+  const { reply, usages } = await ask(client, POLISH, 'pytanie', searchIn({ pytanie: ['regulamin/5'] }).search);
   assert.deepEqual([reply.outcome, usages.length], ['partlyAnswered', 3]);
 });
 
 test('the model knows what day it is, by the clock of Poland', async (context) => {
   context.mock.timers.enable({ apis: ['Date'], now: new Date('2027-02-28T23:30:00Z') });
   const client = clientGiving(answered(0, 0));
-  await ask(client, 'pytanie', searchIn({ pytanie: ['regulamin/5'] }).search);
+  await ask(client, POLISH, 'pytanie', searchIn({ pytanie: ['regulamin/5'] }).search);
   assert.match(client.requests[0].system, /Dziś jest 1 marca 2027\.$/);
+});
+
+test('in English the day is the one in London, and the tools have English names', async (context) => {
+  context.mock.timers.enable({ apis: ['Date'], now: new Date('2027-02-28T23:30:00Z') });
+  const { searchTool, handoverTool } = ENGLISH.wording;
+  const search = async () => [passageCalled(ENGLISH, 'generator/2')];
+  const client = clientGiving(
+    toolCall(searchTool.name, { what: 'generator indoors' }),
+    toolCall(handoverTool.name, { missing: 'whole_answer', question: 'Do we hire out chainsaws?' }),
+  );
+  const { reply } = await ask(client, ENGLISH, 'question', search);
+  assert.deepEqual([client.requests.length, reply.outcome, reply.handover], [2, 'handedOver', 'Do we hire out chainsaws?']);
+  assert.match(client.requests[0].system, /Today is 28 February 2027\.$/);
+  assert.match(client.requests[0].messages[0].content.at(-1).text, /^Question:\n/);
 });
 
 test('the last request offers no further search', async () => {
   const client = clientGiving(toolCall(SEARCH_TOOL, { czego: 'koparka' }), toolCall(HANDOVER_TOOL, { pytanie: 'Czy mamy koparkę?' }));
   const { search } = searchIn({ koparka: ['zima/0'] });
-  const { reply } = await ask(client, 'koparka', search);
+  const { reply } = await ask(client, POLISH, 'koparka', search);
   assert.equal(reply.handover, 'Czy mamy koparkę?');
   assert.deepEqual(client.requests.map(({ tools }) => tools.map(({ name }) => name)), [[SEARCH_TOOL, HANDOVER_TOOL], [HANDOVER_TOOL]]);
 });
