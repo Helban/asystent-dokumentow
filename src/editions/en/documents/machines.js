@@ -51,7 +51,7 @@ export const MACHINES = [
     title: 'Machine guide: cement mixer 150 litre',
     version: 'version 1, January 2026',
     paragraphs: [
-      'Mixes about 90 litres at a time, which is roughly one and a half wheelbarrows.',
+      'Mixes about 100 litres at a time, enough for two fence posts set in concrete.',
       'Runs from an ordinary 13 amp socket. The RCD safety plug is packed in the drum, and it has to be used.',
       'Rinse the drum before every break. Concrete that has set in it counts as damage.',
       'It comes off its stand and then fits into an estate car.',
@@ -111,8 +111,8 @@ export const MACHINES = [
     paragraphs: [
       'The platform goes up to 5.8 m, which gives a working height of 7.8 m. It carries two people with tools, 230 kg in all.',
       'For indoor use only, on a hard and level floor. The customer\'s operator drives it in from the lorry, so the way in has to be hard and level too.',
-      'It is 0.8 m wide and goes through a double door, but not through a single one.',
-      'Charge it overnight from an ordinary 13 amp socket. A full charge takes 8 hours and lasts a working day.',
+      'Folded down it is 1.9 m high and 0.8 m wide, which is too wide for an ordinary single door.',
+      'It arrives fully charged, and that lasts about a working day. On a longer hire the customer plugs it into an ordinary 13 amp socket for the night.',
     ],
   },
   {
@@ -159,7 +159,7 @@ export const MACHINES = [
       'Takes branches up to 75 mm thick.',
       'It stands on its own trailer and weighs 600 kg. An ordinary car licence is enough, but the car needs a tow bar and a working socket for the trailer lights, and its handbook has to allow a trailer of 600 kg. The trailer has to show the car\'s number plate.',
       'Push the last pieces in with another branch, never with a hand or a foot. No loose gloves, scarves or cords.',
-      'No stumps, no roots with soil on them and no wood with nails. Blades broken by stones or nails are damage by the customer.',
+      'Fresh branches only. Old fence posts, pallets and stumps ruin the blades, and then the customer pays for new ones.',
       'Runs on unleaded petrol, so use it outdoors only. The chippings stay with the customer.',
     ],
   },
@@ -182,7 +182,7 @@ export const MACHINES = [
     paragraphs: [
       'Two people have to hold it the whole time. When it catches a root, it can throw one person round.',
       'Drills holes up to 80 cm deep. It comes with two augers, 150 mm and 200 mm wide.',
-      'The customer has to find out where cables and pipes run before drilling. We do not check that for them.',
+      'Ask the customer whether they have checked where cables and pipes run. If they have not, the borer stays here until they do.',
       'Runs on two-stroke fuel, mixed 50:1, so use it outdoors only.',
     ],
   },
@@ -226,7 +226,7 @@ export const MACHINES = [
     version: 'version 1, February 2026',
     paragraphs: [
       'Picks up dust, rubble and water. The drum holds 35 litres.',
-      'Take the paper bag out before picking up water, and put the foam filter in.',
+      'For water it needs the foam filter instead of the paper bag. Change them over before you switch it on.',
       'Never use it for ash, embers or anything else that is still hot.',
       'It has to be emptied before it comes back.',
     ],

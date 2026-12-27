@@ -6,7 +6,8 @@ An assistant that answers an employee's question from the company's own document
 from. When the documents do not hold the answer, it says so and words the question for the manager.
 
 Two invented companies stand behind it, each with documents of its own: Pennybarrow Tool Hire, a British hire shop with 40
-documents, and Wypożyczalnia Borsuk, a Polish one with 39. The English documents are not a translation of the Polish ones.
+documents, and Wypożyczalnia Borsuk, a Polish one with 39. The English shop has rules and prices of its
+own.
 
 ## How an answer is made
 

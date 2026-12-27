@@ -86,9 +86,9 @@ export const RULES = [
     title: 'Complaints',
     version: 'in force from 6 April 2026',
     paragraphs: [
-      'We take complaints at the counter, by email and by letter. Write down the contract number, what went wrong and what the customer would like us to do.',
+      'Anybody who used the machine can complain, not only the person on the contract. Fill in the complaint form with them, or send them the link to it.',
       'The manager answers every complaint within 10 working days.',
-      'Do not promise a refund and do not argue. Tell the customer when they will hear from the manager.',
+      'Give them the date by which the manager will answer. Whether they get any money back is for the manager to say.',
       'If the customer is still unhappy, the owner looks at the case once more. That takes up to 10 more working days.',
     ],
   },
@@ -99,9 +99,9 @@ export const RULES = [
     paragraphs: [
       'The contract holds the name, address, phone number and email. The photo of the ID and the card details are kept apart from it. For the scissor lift it also has the number of the PAL Card. We look at the proof of address but do not keep it.',
       'The photo of the ID, the card details and the video of the machine are deleted on the day the deposit goes back. If the machine is stolen, we keep them until the case is closed.',
-      'Signed contracts stay in the locked cabinet for seven years and are then shredded.',
+      'A signed contract is scanned when the hire ends, and the paper is shredded. We delete the scan after seven years.',
       'Never tell a caller what somebody has hired or when it is due back, even if the caller is family or the boss. Offer to pass on a message.',
-      'If a customer wants a copy of their details or wants them deleted, write down the date and give the request to the manager the same day.',
+      'The manager prints out what we hold about somebody who asks, free of charge, once they have shown photo ID. The manager also decides about deleting it.',
     ],
   },
 ];

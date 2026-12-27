@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { after, afterEach, before, beforeEach, test } from 'node:test';
 import { chromium } from 'playwright';
 import { startServer } from '../worker/server.js';
-import { modelReply, replyCiting, startStandIns } from '../worker/stand-ins.js';
+import { citedText, modelReply, replyCiting, startStandIns } from '../worker/stand-ins.js';
 
 // See page.test.js, where the behaviour that both languages share is tested.
 const TURNSTILE = "window.turnstile = { render: (area, { callback, language }) => { window.askedLanguage = language; setTimeout(callback, 0, 'human'); return 'w'; }, remove() {} };";
@@ -85,9 +85,13 @@ test('a question without an answer shows the nearest rule and what to ask the ma
 });
 
 test('three places are listed the British way, and an amount stays on one line with its unit', async () => {
-  await sample(1).click();
+  standIns.replies.anthropic = ({ body }) => {
+    const rules = body.messages[0].content.findIndex(({ title }) => title === 'Accidents and emergencies');
+    return modelReply([citedText('One. ', rules, 0), citedText('Two. ', rules, 1), citedText('Three.', rules, 2)]);
+  };
+  await askOwn();
   await page.locator('.sources').waitFor();
-  assert.doesNotMatch(await page.locator('.sources').innerText(), /, and \d/);
+  assert.equal(await page.locator('.sources button').textContent(), 'Accidents and emergencies, paragraphs 1, 2 and 3');
   await page.getByRole('button', { name: 'All documents' }).click();
   await page.getByRole('button', { name: 'Petrol generator 3 kVA', exact: true }).click();
   assert.match(await page.locator('#sheet').innerText(), /5\u00a0metres/);
