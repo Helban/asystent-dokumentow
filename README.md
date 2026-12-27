@@ -1,18 +1,19 @@
 # asystent-dokumentow
 
-https://asystent.helban.dev, in Polish.
+In English: https://asystent.helban.dev/en/. In Polish: https://asystent.helban.dev.
 
-An assistant that answers an employee's question from the company's own documents, in Polish, and opens the paragraph the
-answer comes from. When the documents do not hold the answer, it says so and words the question for the manager.
+An assistant that answers an employee's question from the company's own documents and opens the paragraph the answer comes
+from. When the documents do not hold the answer, it says so and words the question for the manager.
 
-The company, Wypożyczalnia Borsuk (a tool rental), and its 39 documents are invented.
+Two invented companies stand behind it, each with documents of its own: Pennybarrow Tool Hire, a British hire shop with 40
+documents, and Wypożyczalnia Borsuk, a Polish one with 39. The English documents are not a translation of the Polish ones.
 
 ## How an answer is made
 
 1. The question becomes a vector (`bge-m3` on Workers AI). The search takes the 8 paragraphs closest in meaning and the 4 that
-   share the most words with it, together with the paragraphs beside them. The safety rules (`plac`) always go along.
+   share the most words with it, together with the paragraphs beside them. The safety rules always go along.
 2. Claude Sonnet 5.6 gets those paragraphs, not the library, and answers with citations.
-3. When something is missing, the model may search once more in its own words ("generator" becomes "agregat prądotwórczy"),
+3. When something is missing, the model may search once more in its own words ("cherry picker" becomes "electric scissor lift"),
    and is then asked again with everything found.
 4. When only half of a question has an answer, that half is answered and the rest is worded for the manager.
 5. The server checks every source against the documents. A text without a source is not reported as an answer.
@@ -33,26 +34,30 @@ TypeScript support and cannot load `cloudflare.config.ts`.
 After a change of the documents or the instructions, in this order. The last two need `ANTHROPIC_API_KEY` and cost about 0.05
 and 0.95 USD:
 
-    node scripts/save-vectors.js                       # vectors of the paragraphs
-    node scripts/save-answers.js                       # answers to the questions the page offers
-    node scripts/evaluate.js [repeats] [question id]   # the control questions, exit code 1 when one fails
+    node scripts/save-vectors.js <pl|en>                       # vectors of the paragraphs
+    node scripts/save-answers.js <pl|en>                       # answers to the questions the page offers
+    node scripts/evaluate.js <pl|en> [repeats] [question id]   # the control questions, exit code 1 when one fails
 
 `npx cf deploy --mode check` puts a version on an address of its own, where Turnstile lets programs through. Then
-`node scripts/check-live.js <address> [question ...]`.
+`node scripts/check-live.js <address> [question ...]`. With `/en/` at the end of the address the questions are asked in English.
 
 ## Map
 
-- `public/` the page: `js/app.js` starts it, `answer-view.js` and `library-view.js` draw the two halves.
-- `src/documents/` the library, one file per shelf.
+- `public/` the page: `index.html` in Polish, `en/index.html` in English, one set of scripts. `js/app.js` starts it, `answer-view.js`
+  and `library-view.js` draw the two halves, `js/texts/` holds every word the scripts say.
+- `src/editions/` everything that depends on the language, one folder each: `documents/`, the offered questions with their stored
+  answers, the vectors, the instructions for the model (`wording.js`) and how words are compared (`terms.js`).
 - `src/search/` search by meaning, by words, and what is taken from both.
 - `src/assistant/` what the model is asked (`request.js`), the one or two tries (`ask.js`), what is accepted (`reply.js`).
 - `src/api/`, `src/limits/` requests, the check that a visitor is a person, daily limits.
-- `src/domain/` the offered questions and their stored answers.
+- `src/domain/` what counts as a question.
 - `evaluation/` control questions with the expected paragraphs and facts, and the rules that grade a reply.
 - `scripts/` developer tooling, and `weekly-check.js`, which tells whether the public page still works for a visitor. `test/unit/`, `test/worker/`, `test/browser/` node:test files.
 
 ## Business rules
 
+- One engine, one Worker and one daily count for both languages. The engine gets an edition as an argument and has no documents of its
+  own, so a question asked at `/en/` cannot be answered from the Polish documents, nor the other way round.
 - A source is a paragraph returned by the citations of the Claude API and checked by the server. The model does not type it.
 - On the page only the pieces with a source are marked. The rest is the model's own words, such as a calculation. A reply
   without any source is shown with a note that it does not come from the documents.
@@ -60,7 +65,7 @@ and 0.95 USD:
   own words, untouched. A test fails when the documents or the instructions change and the replies were not renewed.
 - Without an answer the page says so first. What the documents say nearest to the matter follows under its own heading, so that
   nobody takes it for the answer.
-- Paragraphs are counted from 0 in the code: `regulamin`, paragraph 3 is § 4.
+- Paragraphs are counted from 0 in the code: `terms`, paragraph 3 is "paragraph 4" on the page, `regulamin`, paragraph 3 is § 4.
 
 ## Limits of this demo
 

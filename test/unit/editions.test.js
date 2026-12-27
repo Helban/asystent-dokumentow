@@ -39,3 +39,19 @@ test('a stored answer is given in its own language only', () => {
     for (const question of sampleQuestions) assert.equal(EDITIONS[OTHER[language]].storedAnswerFor(question), null);
   }
 });
+
+test('the meaning of a paragraph leads to that paragraph, so every edition searches by its own vectors', () => {
+  for (const [language, { passages, findPassages }] of Object.entries(EDITIONS)) {
+    vectorsOf(language).forEach((vector, place) => assert.ok(findPassages('', vector).includes(passages[place]), `${language}: ${passages[place].text}`));
+  }
+});
+
+test('every edition compares words in the way of its own language', () => {
+  const documentsFound = (language, question) => {
+    const anyVector = Array(VECTORS_OF[language].DIMENSIONS).fill(1);
+    const byMeaningAlone = new Set(EDITIONS[language].findPassages('', anyVector));
+    return EDITIONS[language].findPassages(question, anyVector).filter((passage) => !byMeaningAlone.has(passage)).map(({ document }) => document);
+  };
+  assert.ok(documentsFound('en', 'mixing').includes('mixer'));
+  assert.ok(documentsFound('pl', 'zageszczarke').includes('zageszczarka'));
+});
