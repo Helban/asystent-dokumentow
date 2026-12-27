@@ -6,7 +6,7 @@ export const PRICES = [
     paragraphs: [
       'All prices include VAT. Contracts signed before 6 April 2026 stay on the old list.',
       'Price for several days: the first day costs the day rate, and the second and third day cost half of it each. For 4, 5, 6 or 7 days the customer pays the week rate.',
-      'The weekend rate is for a machine that goes out after noon on Friday, or on Saturday, and comes back by 9am on Monday. A longer hire that ends while we are closed is due back when we next open, at no extra charge.',
+      'The weekend rate is for a machine that goes out after noon on Friday, or on Saturday, and comes back by 9am on Monday. One that is back before we close on Saturday is charged by the day. A longer hire that ends while we are closed is due back when we next open, at no extra charge.',
       'A hire longer than a week is charged as full weeks, and the days left over are counted from the start again, as a first day, a second day and so on.',
       'Petrol generator 3 kVA: £48 a day, £72 a weekend, £120 a week, deposit £150.',
       'Site transformer 110 V: £12 a day, £18 a weekend, £30 a week, deposit £50.',

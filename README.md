@@ -11,9 +11,10 @@ documents, and Wypożyczalnia Borsuk, a Polish one with 39. The English document
 ## How an answer is made
 
 1. The question becomes a vector (`bge-m3` on Workers AI). The search takes the 8 paragraphs closest in meaning and the 4 that
-   share the most words with it, together with the paragraphs beside them. The safety rules always go along.
+   share the most words with it, together with the paragraphs beside them. The safety rules always go along, and in English
+   the rule that counts the price of several days.
 2. Claude Sonnet 5.6 gets those paragraphs, not the library, and answers with citations.
-3. When something is missing, the model may search once more in its own words ("cherry picker" becomes "electric scissor lift"),
+3. When something is missing, the model may search once more in its own words (for a "jet washer" say, "petrol pressure washer"),
    and is then asked again with everything found.
 4. When only half of a question has an answer, that half is answered and the rest is worded for the manager.
 5. The server checks every source against the documents. A text without a source is not reported as an answer.
@@ -32,7 +33,7 @@ TypeScript support and cannot load `cloudflare.config.ts`.
     npm run deploy        # needs `npx cf auth login` once and the secrets named in cloudflare.config.ts
 
 After a change of the documents or the instructions, in this order. The last two need `ANTHROPIC_API_KEY` and cost about 0.05
-and 0.95 USD:
+and 1 USD in Polish, 1.4 USD in English:
 
     node scripts/save-vectors.js <pl|en>                       # vectors of the paragraphs
     node scripts/save-answers.js <pl|en>                       # answers to the questions the page offers
@@ -76,7 +77,7 @@ and 0.95 USD:
 
 ## Traps
 
-- Questions written by the author of the documents flatter the search: it found 38 of 38 of ours and 29 of 34 of somebody
+- Questions written by the author of the documents flatter the search: in Polish it found 38 of 38 of ours and 29 of 34 of somebody
   else's. The second search came from that measurement.
 - A control question can pass on a lenient pattern: "nie" is also inside "zaświadczenie". `test/unit/grade.test.js` holds wrong
   answers that must be caught, so add one there with every new question.
@@ -84,4 +85,6 @@ and 0.95 USD:
   knows it by two unsourced pieces side by side, and `ask.js` asks again.
 - Accidents need the company's own rules in the documents. Without them the model gave first aid advice from general knowledge,
   next to a real source, which made it look like a rule of the company.
+- One marked piece in about 450 held an amount that was not in the cited paragraph (measured in English). `reply.js` compares the
+  amounts: such a reply is asked for again, and a piece that still does not agree is not marked. The Polish edition has no such pattern.
 - The model sometimes leaves out the space where a quotation begins, or adds asterisks. `reply.js` repairs both.

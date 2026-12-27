@@ -148,7 +148,7 @@ export const MACHINES = [
       'Heats a workshop or a double garage. A 13 kg propane cylinder lasts about 11 hours at full heat.',
       'The fumes stay in the room, so keep a door or window open. Never use it where people live or sleep.',
       'Keep 2 metres clear in front of it. The cylinder stands upright behind the heater.',
-      'It does not dry out plaster or a damp room, because burning propane gives off water. Offer the building dryer for that.',
+      'It does not dry out plaster or a damp room, because burning propane gives off water, and it must not run in a room where people live or sleep. Offer the building dryer instead.',
     ],
   },
   {
@@ -157,7 +157,7 @@ export const MACHINES = [
     version: 'version 2, February 2026',
     paragraphs: [
       'Takes branches up to 75 mm thick.',
-      'It stands on its own trailer and weighs 600 kg. An ordinary car licence is enough, but the car needs a tow bar and a working socket for the trailer lights. The trailer has to show the car\'s number plate.',
+      'It stands on its own trailer and weighs 600 kg. An ordinary car licence is enough, but the car needs a tow bar and a working socket for the trailer lights, and its handbook has to allow a trailer of 600 kg. The trailer has to show the car\'s number plate.',
       'Push the last pieces in with another branch, never with a hand or a foot. No loose gloves, scarves or cords.',
       'No stumps, no roots with soil on them and no wood with nails. Blades broken by stones or nails are damage by the customer.',
       'Runs on unleaded petrol, so use it outdoors only. The chippings stay with the customer.',
@@ -192,7 +192,7 @@ export const MACHINES = [
     version: 'version 1, January 2026',
     paragraphs: [
       'For flooded cellars, trenches and ponds. It moves about 200 litres of water a minute and comes with a 15 m hose.',
-      'It stops working when the water is about 5 cm deep. The rest comes up with the wet and dry vacuum.',
+      'It stops working when the water is about 5 cm deep. The rest comes up with the wet and dry vacuum, once its paper bag is out and the foam filter is in.',
       'It passes grit up to 10 mm. It is not for sewage, so after a blocked drain the customer needs a drainage company.',
       'Nobody goes into a flooded cellar until the electricity there is switched off. Plug the pump into a dry socket somewhere else, through the RCD safety plug, and stay out of the water while it runs.',
     ],

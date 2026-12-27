@@ -43,21 +43,22 @@ export const STORED_ANSWERS = [
       "emergencies/14",
       "emergencies/15",
       "emergencies/16",
+      "emergencies/17",
       "sander/0",
       "sander/1",
       "sander/2"
     ],
     "isLastTry": false,
-    "digest": "53f925e7f5c31501bf994dd77505abea9e066f5e20d85a0a09a2f7434c3fb38d",
+    "digest": "dcf8e5a8c61afd5a9bd58640e5f051988f4fbde69153eef736f88748ff14e3f5",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "They owe a £12 late charge.\n\n",
+          "text": "They owe £12 for returning it late. After the free first half hour, ",
           "sources": []
         },
         {
-          "text": "After the free first half hour, the charge is 10% of the day rate for each hour or part of an hour, counted from the time the machine was due back",
+          "text": "we charge 10% of the day rate for each hour or part of an hour, counted from the time the machine was due back",
           "sources": [
             {
               "document": "terms",
@@ -118,6 +119,7 @@ export const STORED_ANSWERS = [
       "emergencies/14",
       "emergencies/15",
       "emergencies/16",
+      "emergencies/17",
       "breaker/0",
       "breaker/1",
       "breaker/2",
@@ -136,16 +138,16 @@ export const STORED_ANSWERS = [
       "disc-cutter/1"
     ],
     "isLastTry": false,
-    "digest": "1590835efb48a8a53268214148ced749adefa83602d9b290e857c55d9dfe4a93",
+    "digest": "7d8613c7382cbffc7aac6ca74a8ebadf4b49a333f73a62860b7ec6931937c459",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "They need to hire the site transformer as well.\n\nThe breaker ",
+          "text": "They also need the site transformer. The breaker ",
           "sources": []
         },
         {
-          "text": "works on 110 V only, and in a house it also needs the transformer, which is hired separately",
+          "text": "works on 110 V only, and in a house the transformer is needed and is hired separately",
           "sources": [
             {
               "document": "breaker",
@@ -154,7 +156,7 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ". It ",
+          "text": ". It already ",
           "sources": []
         },
         {
@@ -167,7 +169,7 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", so they don't need to hire those separately.",
+          "text": ".",
           "sources": []
         }
       ],
@@ -175,7 +177,7 @@ export const STORED_ANSWERS = [
     }
   },
   {
-    "question": "Prices went up on 6 April 2026. The generator went out on a contract signed on 28 March. What is the day rate?",
+    "question": "Prices went up on 6 April 2026. The generator went out on a contract signed on 28 March 2026. What is the day rate?",
     "passages": [
       "terms/9",
       "terms/10",
@@ -210,19 +212,20 @@ export const STORED_ANSWERS = [
       "emergencies/13",
       "emergencies/14",
       "emergencies/15",
-      "emergencies/16"
+      "emergencies/16",
+      "emergencies/17"
     ],
     "isLastTry": false,
-    "digest": "0ce5ca42c5e26eeb45dff3e65f4b978c833a1e913d85aab2f8d165bb81f32dfc",
+    "digest": "fd3537b62994a8a6aeecdc627c01d365f3e06e6b8173d20a5b461bf98b50aef9",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "The day rate is £42. The contract was signed on 28 March 2026, and ",
+          "text": "The day rate is £42. ",
           "sources": []
         },
         {
-          "text": "a contract signed before 6 April 2026 keeps the prices of the old list until the machine comes back",
+          "text": "A contract signed before 6 April 2026 keeps the prices of the old list until the machine comes back",
           "sources": [
             {
               "document": "terms",
@@ -231,11 +234,11 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", which gives ",
+          "text": ", and that list gives the ",
           "sources": []
         },
         {
-          "text": "Petrol generator 3 kVA: £42 a day",
+          "text": "petrol generator 3 kVA: £42 a day",
           "sources": [
             {
               "document": "prices-2025",
@@ -260,6 +263,7 @@ export const STORED_ANSWERS = [
       "delivery/3",
       "delivery/4",
       "delivery/5",
+      "prices-2026/0",
       "prices-2026/1",
       "prices-2026/2",
       "prices-2026/3",
@@ -273,19 +277,21 @@ export const STORED_ANSWERS = [
       "prices-2026/12",
       "prices-2026/13",
       "prices-2026/14",
-      "prices-2026/15",
       "prices-2026/16",
       "prices-2026/17",
       "prices-2026/18",
       "prices-2026/19",
-      "prices-2026/20",
       "prices-2026/21",
       "prices-2026/22",
       "prices-2026/23",
       "prices-2026/24",
+      "prices-2026/25",
       "prices-2025/0",
       "prices-2025/1",
       "prices-2025/2",
+      "prices-2025/10",
+      "prices-2025/11",
+      "prices-2025/12",
       "prices-2025/14",
       "prices-2025/15",
       "prices-2025/16",
@@ -306,11 +312,12 @@ export const STORED_ANSWERS = [
       "emergencies/14",
       "emergencies/15",
       "emergencies/16",
+      "emergencies/17",
       "scissor-lift/2",
       "scissor-lift/3"
     ],
     "isLastTry": true,
-    "digest": "df2635d309eb388c8a8b6f9d7b380cf6a463a7c1a9c3834fedcff861c57aec60",
+    "digest": "4b60100947b1d76a71a49b153c74ef60376edfa7936190faaa4383dcbcd962b0",
     "reply": {
       "outcome": "handedOver",
       "parts": [],
@@ -318,11 +325,8 @@ export const STORED_ANSWERS = [
     }
   },
   {
-    "question": "What time do we open on New Year's Day?",
+    "question": "What are our opening hours on public holidays?",
     "passages": [
-      "terms/1",
-      "terms/2",
-      "terms/3",
       "bookings/0",
       "bookings/1",
       "bookings/2",
@@ -332,15 +336,9 @@ export const STORED_ANSWERS = [
       "delivery/1",
       "damage/0",
       "damage/1",
-      "customer-data/1",
-      "customer-data/2",
-      "customer-data/3",
       "prices-2026/1",
       "prices-2026/2",
       "prices-2026/3",
-      "prices-2025/0",
-      "prices-2025/1",
-      "prices-2025/2",
       "till/0",
       "till/1",
       "till/2",
@@ -348,9 +346,8 @@ export const STORED_ANSWERS = [
       "till/4",
       "first-week/0",
       "first-week/1",
-      "first-week/2",
-      "first-week/3",
-      "first-week/4",
+      "phone/2",
+      "phone/3",
       "emergencies/0",
       "emergencies/1",
       "emergencies/2",
@@ -367,28 +364,25 @@ export const STORED_ANSWERS = [
       "emergencies/13",
       "emergencies/14",
       "emergencies/15",
-      "emergencies/16"
+      "emergencies/16",
+      "emergencies/17"
     ],
     "isLastTry": true,
-    "digest": "8fb1c063b1699a1c845cf3116580b338c31abb8c3ec8330c5e43f7296349279a",
+    "digest": "dfdf016b44c11e59f3c4055b1a94ced54f98038618823a51eb90e81d2c9e40a8",
     "reply": {
       "outcome": "handedOver",
       "parts": [
         {
-          "text": "The counter is open Monday to Friday from 7:30am to 5pm",
+          "text": "The counter is open Monday to Friday from 7:30am to 5pm and on Saturday from 8am to noon. We are closed on Sunday.",
           "sources": [
             {
               "document": "bookings",
               "paragraph": 0
             }
           ]
-        },
-        {
-          "text": ", which are the usual hours, not ones given specifically for New Year's Day.",
-          "sources": []
         }
       ],
-      "handover": "Are we open on New Year's Day, Friday 1 January 2027, and if so, what are the opening hours?"
+      "handover": "Is the shop open on public holidays, and if so, what are the opening hours?"
     }
   }
 ];

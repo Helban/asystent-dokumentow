@@ -125,6 +125,19 @@ test('in English a call to 999 without any source is asked for again, a refusal 
   assert.deepEqual(await requestsFor('I only answer questions about the hire shop.'), [1, 'noSource']);
 });
 
+test('an amount that is not in the cited paragraph is asked about again, and is never marked as coming from it', async () => {
+  const priced = (text) => ({ ...answered(0, 0), content: [{ ...answered(0, 0).content[0], text }] });
+  const search = async () => [passageCalled(ENGLISH, 'prices-2025/5')];
+  const run = async (...texts) => {
+    const client = clientGiving(...texts.map(priced));
+    const { reply } = await ask(client, ENGLISH, 'question', search);
+    return [client.requests.length, reply.parts[0].text, reply.parts[0].sources.length];
+  };
+  assert.deepEqual(await run('The plate compactor is £30.'), [1, 'The plate compactor is £30.', 1]);
+  assert.deepEqual(await run('The plate compactor is £42.', 'It is £30.'), [2, 'It is £30.', 1]);
+  assert.deepEqual(await run('The plate compactor is £42.', 'It is £3.'), [2, 'It is £3.', 0]);
+});
+
 test('the last request offers no further search', async () => {
   const client = clientGiving(toolCall(SEARCH_TOOL, { czego: 'koparka' }), toolCall(HANDOVER_TOOL, { pytanie: 'Czy mamy koparkę?' }));
   const { search } = searchIn({ koparka: ['zima/0'] });
