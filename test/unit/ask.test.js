@@ -113,6 +113,18 @@ test('in English the day is the one in London, and the tools have English names'
   assert.match(client.requests[0].messages[0].content.at(-1).text, /^Question:\n/);
 });
 
+test('in English a call to 999 without any source is asked for again, a refusal without one is not', async () => {
+  const unsourced = (text) => ({ content: [{ type: 'text', text, citations: null }], stop_reason: 'end_turn', usage: {} });
+  const search = async () => [passageCalled(ENGLISH, 'emergencies/8')];
+  const requestsFor = async (text) => {
+    const client = clientGiving(unsourced(text), answered(0, 0));
+    const { reply } = await ask(client, ENGLISH, 'question', search);
+    return [client.requests.length, reply.outcome];
+  };
+  assert.deepEqual(await requestsFor('Call 999 now.'), [2, 'answered']);
+  assert.deepEqual(await requestsFor('I only answer questions about the hire shop.'), [1, 'noSource']);
+});
+
 test('the last request offers no further search', async () => {
   const client = clientGiving(toolCall(SEARCH_TOOL, { czego: 'koparka' }), toolCall(HANDOVER_TOOL, { pytanie: 'Czy mamy koparkę?' }));
   const { search } = searchIn({ koparka: ['zima/0'] });

@@ -76,6 +76,8 @@ test('the rules for accidents come with every question, whatever it resembles', 
     assert.ok(rules.length > 0);
     assert.deepEqual(found.filter(({ document }) => document === name), rules);
   }
+  const anyEnglish = EDITIONS.en.findPassages('zzz', Array(englishVectors.DIMENSIONS).fill(-1));
+  assert.ok(anyEnglish.some(({ text }) => text.startsWith('Price for several days:')));
 });
 
 test('what stands for a passage in the search says which document it is from', () => {

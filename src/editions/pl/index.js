@@ -9,7 +9,8 @@ import { WORDING } from './wording.js';
 export const POLISH = createEdition({
   language: 'pl',
   shelves: SHELVES,
-  alwaysSent: 'plac',
+  // In an accident people write what they see ("a splinter hit him in the face"), which resembles no rule.
+  isAlwaysSent: ({ document }) => document === 'plac',
   termsOf,
   vectors: { packed: VECTORS, dimensions: DIMENSIONS },
   wording: WORDING,

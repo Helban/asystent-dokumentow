@@ -100,7 +100,7 @@ export const PROCEDURES = [
       'Pressure washer jet that has gone through the skin: call 999, even if the mark is tiny and does not hurt. Say that it was a high-pressure jet.',
       'Something in the eye: if it is petrol or a chemical, rinse with plenty of clean water and call 999. If something hit the eye at speed or is stuck in it, do not touch the eye and call 999. Petrol on clothes: keep away from flames, take the clothes off and wash the skin.',
       'Somebody caught in a machine: switch it off, do not pull the person free, and call 999.',
-      'Small cuts and bruises: use the first aid box under the counter. The names of the first aiders are on the board next to it.',
+      'Small cuts, bruises, stings and strains: use the first aid box under the counter and ask a first aider. Their names are on the board next to the box.',
       'Petrol spilled and nobody hurt: no flames, engines off, and cover it with sand from the red bucket by the fuel store.',
       'Fall from a tower, a ladder or the lift: call 999. Do not move the person unless they are in danger where they lie.',
       'Sudden illness: call 999 for chest pain, for a fit, and for a swollen face or trouble breathing after a sting.',

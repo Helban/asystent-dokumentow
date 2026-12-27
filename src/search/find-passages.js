@@ -20,18 +20,17 @@ export const withNeighbours = (passages, index) => [index - 1, index, index + 1]
   .filter((place) => passages[place]?.document === passages[index].document);
 
 /**
- * Returns a function that finds passages for a question and its vector. `alwaysSent` is the document with the safety rules: in an
- * accident people write what they see ("a splinter hit him in the face"), which resembles no rule. A miss would cost more than these
- * few lines in every request.
+ * Returns a function that finds passages for a question and its vector. `isAlwaysSent` picks the ones that go along with every
+ * question, because a miss would cost more than these few lines in every request.
  */
-export const createSearch = ({ passages, alwaysSent, termsOf, vectors: { packed, dimensions } }) => {
-  const safetyRules = passages.flatMap(({ document }, index) => (document === alwaysSent ? [index] : []));
+export const createSearch = ({ passages, isAlwaysSent, termsOf, vectors: { packed, dimensions } }) => {
+  const alwaysSent = passages.flatMap((passage, index) => (isAlwaysSent(passage) ? [index] : []));
   const byWords = scoreByWords(passages.map(searchedText), termsOf);
   const byMeaning = scoreByMeaning(Uint8Array.fromBase64(packed), dimensions);
 
   return (question, vector) => {
     const found = [...bestOf(byMeaning(vector), BEST_BY_MEANING), ...bestOf(byWords(question), BEST_BY_WORDS)];
-    const places = new Set([...safetyRules, ...found.flatMap((index) => withNeighbours(passages, index))]);
+    const places = new Set([...alwaysSent, ...found.flatMap((index) => withNeighbours(passages, index))]);
     return [...places].toSorted((a, b) => a - b).map((index) => passages[index]);
   };
 };

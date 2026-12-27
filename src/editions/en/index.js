@@ -9,7 +9,9 @@ import { WORDING } from './wording.js';
 export const ENGLISH = createEdition({
   language: 'en',
   shelves: SHELVES,
-  alwaysSent: 'emergencies',
+  // In an accident people write what they see ("a splinter hit him in the face"), which resembles no rule. And a price for several days
+  // cannot be worked out from the line of a machine alone.
+  isAlwaysSent: ({ document, paragraph }) => document === 'emergencies' || (document === 'prices-2026' && paragraph === 1),
   termsOf,
   vectors: { packed: VECTORS, dimensions: DIMENSIONS },
   wording: WORDING,

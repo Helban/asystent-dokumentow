@@ -37,6 +37,7 @@ test('words that ran together where a quotation begins are parted, asterisks go,
   assert.equal(textOf('Poleć pompę.', 'Zalaną piwnicę', ' opróżnia w 20', ' minut'), 'Poleć pompę. Zalaną piwnicę opróżnia w 20 minut');
   assert.equal(textOf('Zacznij o 6:45.', 'To przed otwarciem, o 7', '.', '00'), 'Zacznij o 6:45. To przed otwarciem, o 7.00');
   assert.equal(textOf('Powyżej 15%.', 'Lada do 5%.'), 'Powyżej 15%. Lada do 5%.');
+  assert.equal(textOf('The guide says:', '"Do not email.', '"'), 'The guide says: "Do not email."');
   assert.equal(textOf('**Zapłaci 65 zł**', ', razem'), 'Zapłaci 65 zł, razem');
   assert.equal(textOf('dopłata', ' ósma', ', czyli ', '60 zł', '.'), 'dopłata ósma, czyli 60 zł.');
 });

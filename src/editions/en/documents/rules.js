@@ -52,7 +52,7 @@ export const RULES = [
       'Breakdown that is nobody\'s fault: the customer stops work and rings us. If the call comes before 1pm from Monday to Friday we swap the machine the same day, otherwise on the next working day. We charge as if the hire had been shorter by the days it was out of action.',
       'Damage caused by the customer: they pay the repair bill, but never more than the value of the machine written on the contract. We keep the deposit until the bill is known, for 21 days at most.',
       'Ordinary wear is not damage. Blunt chisels, worn motor brushes and frayed starter cords cost the customer nothing. The one exception is the diamond blade of the disc cutter, which is charged from the list of materials.',
-      'Theft: the customer reports it to the police and gives us the crime reference number within two days. The hire stops on the day we get the number. The customer pays the value of the machine written on the contract, and we keep the deposit towards it.',
+      'Theft: the customer reports it to the police and gives us the crime reference number within two days. The hire stops on the day we get the number. The customer pays the value of the machine written on the contract, and we keep the deposit towards it. The damage waiver does not cover theft.',
       'Three things always count as damage by the customer: the wrong fuel, a pressure washer run without water and concrete left to set in the mixer. The damage waiver does not cover them.',
     ],
   },

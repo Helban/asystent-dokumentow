@@ -20,10 +20,10 @@ const sourcesOf = (citations, groups) => {
 };
 
 const ENDS_WITH_WORD = /[\p{L}.,;:!?]$/u;
-const STARTS_WITH_LETTER = /^\p{L}/u;
+const STARTS_WITH_WORD = /^["“„]?\p{L}/u;
 
 /** The model sometimes leaves out the space where a quotation begins, and two words run together. */
-const isMissingSpace = (before, after) => ENDS_WITH_WORD.test(before) && STARTS_WITH_LETTER.test(after);
+const isMissingSpace = (before, after) => ENDS_WITH_WORD.test(before) && STARTS_WITH_WORD.test(after);
 
 const partsOf = (content, groups) => content
   .filter(({ type, text }) => type === 'text' && text !== '')
@@ -53,10 +53,12 @@ const isSourced = ({ citations }) => Boolean(citations?.length);
 
 /**
  * Now and then the model writes a citation wrongly, and the API drops it in silence, sometimes with a piece of the text. What is
- * left is two pieces without a source side by side, which otherwise come as one.
+ * left is two pieces without a source side by side, which otherwise come as one. Less often it cites nothing at all, which only shows
+ * when the text says something that nobody may say without a source: `onlyWithSource`, a pattern some editions have.
  */
-export const hasLostSource = ({ content }) => {
+export const hasLostSource = ({ onlyWithSource }, { content }) => {
   const texts = content.filter(({ type }) => type === 'text');
+  if (onlyWithSource && !texts.some(isSourced) && texts.some(({ text }) => onlyWithSource.test(text))) return true;
   return texts.some((block, index) => index > 0 && !isSourced(block) && !isSourced(texts[index - 1]));
 };
 
