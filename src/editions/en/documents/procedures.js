@@ -5,11 +5,11 @@ export const PROCEDURES = [
     version: 'version 5, May 2026',
     paragraphs: [
       'Start the machine in front of the customer before it leaves, and show them how to stop it. Engines are started in the yard, and the pressure washer only with the water connected.',
-      'Film a slow walk round the machine, about 20 seconds, when it goes out and again when it comes back. We keep the film until the deposit goes back.',
+      'Film a slow walk round the machine, about 20 seconds, when it goes out and again when it comes back. We keep the video until the deposit goes back.',
       'Scissor lift: look at the PAL Card, check that it says 3a and has not expired, and write its number on the contract. Without the card there is no hire, however well we know the customer.',
       'Scaffold tower: ask who will help to put it up. Do not hand it to somebody who will be working alone. The printed assembly guide goes out with it.',
       'Lend goggles and ear defenders with the breaker, the disc cutter, the wood chipper and the hedge trimmer. They are free, but a lost pair costs £12.',
-      'Machines with an engine go out with a full tank and come back with a full tank. Charge for missing fuel from the list of materials. Never put plain petrol in a two-stroke machine.',
+      'Machines with an engine go out with a full tank and come back with a full tank. Charge for missing fuel from the list of materials and extras. Never put plain petrol in a two-stroke machine.',
       'If a machine comes back damaged, do not discuss whose fault it is. Film the damage, write down what you see and tell the customer that the manager will ring by the end of the next working day.',
     ],
   },
@@ -18,7 +18,7 @@ export const PROCEDURES = [
     title: 'Discounts',
     version: 'in force from 1 May 2026',
     paragraphs: [
-      'Counter staff may give up to 10% off a hire of three days or longer. A weekend counts as two days. There is no discount on a shorter hire.',
+      'Counter staff may give up to 10% off a hire of three days or longer. There is no discount on a shorter hire, and a hire at the weekend rate counts as two days, so it gets none.',
       'The manager may give up to 20% off any hire. Only the owner can go further.',
       'Trade accounts get 15% off every hire. This cannot be added to any other discount.',
       'Discounts apply to the hire only, never to delivery, materials or the deposit.',

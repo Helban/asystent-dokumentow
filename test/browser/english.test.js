@@ -49,7 +49,7 @@ test('an offered question gives the amount and opens the English rule it comes f
   assert.equal(await page.locator('#sheet h2').innerText(), 'Terms of hire');
   assert.match(await page.locator('#sheet .cited').innerText(), /^Late returns:/);
   assert.match(await page.locator('.sources button').first().textContent(), /^Terms of hire, paragraph 4$/);
-  assert.match(await page.locator('.sources button').first().evaluate((link) => getComputedStyle(link, '::after').content), /open alongside/);
+  assert.match(await page.locator('.sources button').first().evaluate((link) => getComputedStyle(link, '::after').content), /shown on the right/);
 });
 
 test('an own question goes to the English documents, and Turnstile speaks English', async () => {
@@ -71,7 +71,7 @@ test('no Polish word is left on the page in any state', async () => {
   await page.getByText('This answer does not come from the documents.').waitFor();
   standIns.replies.anthropic = () => ({ status: 529, body: { type: 'error', error: { type: 'overloaded_error', message: 'x' } } });
   await askOwn();
-  await page.getByText('The assistant is not answering right now').waitFor();
+  await page.getByText('The assistant isn\'t answering right now').waitFor();
   assert.doesNotMatch(await wordsOnPage(), POLISH_LETTERS);
 });
 
@@ -79,7 +79,7 @@ test('a question without an answer shows the nearest rule and what to ask the ma
   await sample(4).click();
   await page.locator('.for-manager').waitFor();
   const shown = await page.locator('#answer').innerText();
-  const places = ['I will not guess', 'The closest thing they say:', 'You could send the manager this question:'].map((text) => shown.indexOf(text));
+  const places = ["I won't guess", 'What the documents do say:', 'You could ask the manager:'].map((text) => shown.indexOf(text));
   assert.ok(places.every((place, index) => place > (places[index - 1] ?? -1)), `${places}: ${shown}`);
   assert.equal(await page.locator('#sheet h2').innerText(), 'Opening hours and bookings');
 });
@@ -104,5 +104,5 @@ test('the first sentence alone stands out before a pound sign and before a quota
 
 test('the shelf of machines names them without the words they all begin with', async () => {
   await page.getByRole('button', { name: 'Submersible pump', exact: true }).click();
-  assert.equal(await page.locator('#sheet h2').innerText(), 'Machine card: submersible pump');
+  assert.equal(await page.locator('#sheet h2').innerText(), 'Machine guide: submersible pump');
 });

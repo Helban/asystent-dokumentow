@@ -1,7 +1,7 @@
 export const MACHINES = [
   {
     id: 'generator',
-    title: 'Machine card: petrol generator 3 kVA',
+    title: 'Machine guide: petrol generator 3 kVA',
     version: 'version 3, March 2026',
     paragraphs: [
       'Gives 2.4 kW all day and 2.8 kW for a few seconds when a tool starts up. It has two 230 V sockets and one yellow 110 V socket.',
@@ -13,7 +13,7 @@ export const MACHINES = [
   },
   {
     id: 'transformer',
-    title: 'Machine card: site transformer 110 V',
+    title: 'Machine guide: site transformer 110 V',
     version: 'version 1, January 2026',
     paragraphs: [
       'Plugs into an ordinary 13 amp socket and gives 110 V for site tools with a yellow plug.',
@@ -24,7 +24,7 @@ export const MACHINES = [
   },
   {
     id: 'breaker',
-    title: 'Machine card: electric breaker 16 kg',
+    title: 'Machine guide: electric breaker 16 kg',
     version: 'version 4, April 2026',
     paragraphs: [
       'Works on 110 V only. In a house it also needs the site transformer, which is hired separately.',
@@ -36,7 +36,7 @@ export const MACHINES = [
   },
   {
     id: 'compactor',
-    title: 'Machine card: plate compactor 80 kg',
+    title: 'Machine guide: plate compactor 80 kg',
     version: 'version 2, March 2026',
     paragraphs: [
       'Many customers call it a wacker plate. It packs down gravel, sand and hardcore in layers of up to 100 mm.',
@@ -48,7 +48,7 @@ export const MACHINES = [
   },
   {
     id: 'mixer',
-    title: 'Machine card: cement mixer 150 litre',
+    title: 'Machine guide: cement mixer 150 litre',
     version: 'version 1, January 2026',
     paragraphs: [
       'Mixes about 90 litres at a time, which is roughly one and a half wheelbarrows.',
@@ -59,7 +59,7 @@ export const MACHINES = [
   },
   {
     id: 'sander',
-    title: 'Machine card: floor sander and edger',
+    title: 'Machine guide: floor sander and edger',
     version: 'version 3, February 2026',
     paragraphs: [
       'The sander does the middle of the room and the edger does the last few centimetres by the walls. They go out together at one price, and discs for the edger are free.',
@@ -72,7 +72,7 @@ export const MACHINES = [
   },
   {
     id: 'carpet-cleaner',
-    title: 'Machine card: carpet cleaner',
+    title: 'Machine guide: carpet cleaner',
     version: 'version 2, May 2026',
     paragraphs: [
       'One full tank cleans about 25 m² of carpet. One bottle of cleaning fluid is enough for two tanks.',
@@ -83,7 +83,7 @@ export const MACHINES = [
   },
   {
     id: 'steamer',
-    title: 'Machine card: wallpaper steamer',
+    title: 'Machine guide: wallpaper steamer',
     version: 'version 1, January 2026',
     paragraphs: [
       'Heats up in about 12 minutes and then gives steam for about an hour.',
@@ -94,7 +94,7 @@ export const MACHINES = [
   },
   {
     id: 'pressure-washer',
-    title: 'Machine card: petrol pressure washer 170 bar',
+    title: 'Machine guide: petrol pressure washer 170 bar',
     version: 'version 3, April 2026',
     paragraphs: [
       'Needs a garden tap that gives at least 12 litres a minute. It cannot draw water from a water butt or a pond.',
@@ -106,7 +106,7 @@ export const MACHINES = [
   },
   {
     id: 'scissor-lift',
-    title: 'Machine card: electric scissor lift 7.8 m',
+    title: 'Machine guide: electric scissor lift 7.8 m',
     version: 'version 5, May 2026',
     paragraphs: [
       'The platform goes up to 5.8 m, which gives a working height of 7.8 m. It carries two people with tools, 230 kg in all.',
@@ -117,7 +117,7 @@ export const MACHINES = [
   },
   {
     id: 'tower',
-    title: 'Machine card: alloy scaffold tower 5.2 m',
+    title: 'Machine guide: alloy scaffold tower 5.2 m',
     version: 'version 2, March 2026',
     paragraphs: [
       'The platform is at 3.2 m, which gives a working height of 5.2 m. It carries 200 kg.',
@@ -130,7 +130,7 @@ export const MACHINES = [
   },
   {
     id: 'dryer',
-    title: 'Machine card: building dryer',
+    title: 'Machine guide: building dryer',
     version: 'version 2, February 2026',
     paragraphs: [
       'Also called a dehumidifier. It takes up to 30 litres of water a day out of the air, and one is enough for about 60 m².',
@@ -142,7 +142,7 @@ export const MACHINES = [
   },
   {
     id: 'heater',
-    title: 'Machine card: propane space heater 15 kW',
+    title: 'Machine guide: propane space heater 15 kW',
     version: 'version 1, October 2025',
     paragraphs: [
       'Heats a workshop or a double garage. A 13 kg propane cylinder lasts about 11 hours at full heat.',
@@ -153,7 +153,7 @@ export const MACHINES = [
   },
   {
     id: 'chipper',
-    title: 'Machine card: towed wood chipper',
+    title: 'Machine guide: towed wood chipper',
     version: 'version 2, February 2026',
     paragraphs: [
       'Takes branches up to 75 mm thick.',
@@ -165,7 +165,7 @@ export const MACHINES = [
   },
   {
     id: 'rotavator',
-    title: 'Machine card: garden rotavator',
+    title: 'Machine guide: garden rotavator',
     version: 'version 1, March 2026',
     paragraphs: [
       'Digs a strip 50 cm wide and up to 20 cm deep.',
@@ -177,7 +177,7 @@ export const MACHINES = [
   },
   {
     id: 'borer',
-    title: 'Machine card: two-person post hole borer',
+    title: 'Machine guide: two-person post hole borer',
     version: 'version 2, March 2026',
     paragraphs: [
       'Two people have to hold it the whole time. When it catches a root, it can throw one person round.',
@@ -188,7 +188,7 @@ export const MACHINES = [
   },
   {
     id: 'pump',
-    title: 'Machine card: submersible pump',
+    title: 'Machine guide: submersible pump',
     version: 'version 1, January 2026',
     paragraphs: [
       'For flooded cellars, trenches and ponds. It moves about 200 litres of water a minute and comes with a 15 m hose.',
@@ -199,7 +199,7 @@ export const MACHINES = [
   },
   {
     id: 'disc-cutter',
-    title: 'Machine card: petrol disc cutter 300 mm',
+    title: 'Machine guide: petrol disc cutter 300 mm',
     version: 'version 4, May 2026',
     paragraphs: [
       'Cuts concrete, brick and paving slabs up to 100 mm deep.',
@@ -211,7 +211,7 @@ export const MACHINES = [
   },
   {
     id: 'hedge-trimmer',
-    title: 'Machine card: long-reach hedge trimmer',
+    title: 'Machine guide: long-reach hedge trimmer',
     version: 'version 1, April 2026',
     paragraphs: [
       'Reaches about 3 m from the ground and cuts branches up to 20 mm thick.',
@@ -222,7 +222,7 @@ export const MACHINES = [
   },
   {
     id: 'vacuum',
-    title: 'Machine card: wet and dry vacuum',
+    title: 'Machine guide: wet and dry vacuum',
     version: 'version 1, February 2026',
     paragraphs: [
       'Picks up dust, rubble and water. The drum holds 35 litres.',
@@ -233,7 +233,7 @@ export const MACHINES = [
   },
   {
     id: 'pipe-freezer',
-    title: 'Machine card: pipe freezing kit',
+    title: 'Machine guide: pipe freezing kit',
     version: 'version 1, November 2025',
     paragraphs: [
       'Freezes a plug of ice inside a copper pipe, so that a radiator or valve can be changed without draining the system.',
