@@ -29,9 +29,9 @@ export const MACHINES = [
     paragraphs: [
       'Works on 110 V only. In a house it also needs the site transformer, which is hired separately.',
       'Breaks up concrete floors to a thickness of about 150 mm.',
-      'Comes with one pointed and one wide chisel. Both have to come back.',
+      'Comes with one pointed and one wide chisel, goggles and ear defenders. All of it has to come back.',
       'It is made for breaking downwards. Do not use it on walls or ceilings.',
-      'Nobody should hold it for more than 20 minutes without a break, because the vibration harms the hands.',
+      'Nobody should use it for more than 20 minutes without a break or for more than an hour a day, because the vibration harms the hands.',
     ],
   },
   {
@@ -39,11 +39,11 @@ export const MACHINES = [
     title: 'Machine card: plate compactor 80 kg',
     version: 'version 2, March 2026',
     paragraphs: [
-      'Many customers call it a whacker plate. It packs down gravel, sand and hardcore in layers of up to 100 mm.',
+      'Many customers call it a wacker plate. It packs down gravel, sand and hardcore in layers of up to 100 mm.',
       'Fit the rubber pad before going over block paving, otherwise the blocks chip. The pad comes with the machine.',
       'It does not work on wet clay, where it only sinks and sticks.',
-      'It takes two people to lift it into a van, even with the handle folded.',
-      'Petrol engine. The 3 litre tank lasts about two hours.',
+      'Do not lift it into a van by hand. Roll it up the ramp that comes with it.',
+      'Runs on unleaded petrol, so use it outdoors only. The 3 litre tank lasts about two hours.',
     ],
   },
   {
@@ -52,7 +52,7 @@ export const MACHINES = [
     version: 'version 1, January 2026',
     paragraphs: [
       'Mixes about 90 litres at a time, which is roughly one and a half wheelbarrows.',
-      'Runs from an ordinary 13 amp socket. The safety plug that cuts the power is packed in the drum, and it has to be used.',
+      'Runs from an ordinary 13 amp socket. The RCD safety plug is packed in the drum, and it has to be used.',
       'Rinse the drum before every break. Concrete that has set in it counts as damage.',
       'It comes off its stand and then fits into an estate car.',
     ],
@@ -62,7 +62,7 @@ export const MACHINES = [
     title: 'Machine card: floor sander and edger',
     version: 'version 3, February 2026',
     paragraphs: [
-      'The sander does the middle of the room and the edger does the last few centimetres by the walls. They go out together at one price.',
+      'The sander does the middle of the room and the edger does the last few centimetres by the walls. They go out together at one price, and discs for the edger are free.',
       'Sand the floor three times: coarse, medium and fine. Allow one sheet of each kind for every 10 m² of floor.',
       'A room of 20 m² takes most of a day.',
       'Knock the nail heads below the surface first. A raised nail tears the sheet, and we do not refund torn sheets.',
@@ -97,8 +97,8 @@ export const MACHINES = [
     title: 'Machine card: petrol pressure washer 170 bar',
     version: 'version 3, April 2026',
     paragraphs: [
-      'Needs a garden tap that gives at least 12 litres a minute. It cannot draw water from a butt or a pond.',
-      'Turn the water on before you start the engine. Without water the pump is ruined within a minute.',
+      'Needs a garden tap that gives at least 12 litres a minute. It cannot draw water from a water butt or a pond.',
+      'Runs on unleaded petrol, so use it outdoors only. Turn the water on before you start the engine: without water the pump is ruined within a minute.',
       'On decking use the wide jet and stay at least 40 cm away, or the wood goes furry.',
       'Do not use it on render, roof tiles or old brickwork with soft mortar.',
       'Never point the jet at people or animals. It can go through skin.',
@@ -110,7 +110,7 @@ export const MACHINES = [
     version: 'version 5, May 2026',
     paragraphs: [
       'The platform goes up to 5.8 m, which gives a working height of 7.8 m. It carries two people with tools, 230 kg in all.',
-      'For indoor use only, on a hard and level floor.',
+      'For indoor use only, on a hard and level floor. The customer\'s operator drives it in from the lorry, so the way in has to be hard and level too.',
       'It is 0.8 m wide and goes through a double door, but not through a single one.',
       'Charge it overnight from an ordinary 13 amp socket. A full charge takes 8 hours and lasts a working day.',
     ],
@@ -124,7 +124,7 @@ export const MACHINES = [
       'Two people put it up in about 45 minutes. One person must not do it alone.',
       'The stabilisers go on every time, whatever the height.',
       'Lock the wheels before climbing. Never move the tower while somebody is on it.',
-      'Climb the ladder on the inside of the frame, never the outside.',
+      'Climb the ladder on the inside of the frame, never the outside. Outdoors, stay off the tower in strong wind.',
       'The longest part is 1.8 m, so the tower fits in a small van.',
     ],
   },
@@ -157,10 +157,10 @@ export const MACHINES = [
     version: 'version 2, February 2026',
     paragraphs: [
       'Takes branches up to 75 mm thick.',
-      'It stands on its own trailer and weighs 600 kg. An ordinary car licence is enough, but the car needs a tow bar and a working socket for the trailer lights.',
+      'It stands on its own trailer and weighs 600 kg. An ordinary car licence is enough, but the car needs a tow bar and a working socket for the trailer lights. The trailer has to show the car\'s number plate.',
       'Push the last pieces in with another branch, never with a hand or a foot. No loose gloves, scarves or cords.',
       'No stumps, no roots with soil on them and no wood with nails. Blades broken by stones or nails are damage by the customer.',
-      'The chippings stay with the customer. We do not take them away.',
+      'Runs on unleaded petrol, so use it outdoors only. The chippings stay with the customer.',
     ],
   },
   {
@@ -172,7 +172,7 @@ export const MACHINES = [
       'On ground that has never been dug, go over it twice, the first time at half depth.',
       'The blades stop when you let go of the lever. Never tie the lever down.',
       'It cannot cope with wet clay, or with ground full of rubble.',
-      'Runs on unleaded petrol. The oil is already in it.',
+      'Runs on unleaded petrol, so use it outdoors only. The oil is already in it.',
     ],
   },
   {
@@ -181,9 +181,9 @@ export const MACHINES = [
     version: 'version 2, March 2026',
     paragraphs: [
       'Two people have to hold it the whole time. When it catches a root, it can throw one person round.',
-      'Drills holes up to 80 cm deep. It comes with two drills, 150 mm and 200 mm wide.',
+      'Drills holes up to 80 cm deep. It comes with two augers, 150 mm and 200 mm wide.',
       'The customer has to find out where cables and pipes run before drilling. We do not check that for them.',
-      'Runs on two-stroke fuel, mixed 50:1.',
+      'Runs on two-stroke fuel, mixed 50:1, so use it outdoors only.',
     ],
   },
   {
@@ -194,7 +194,7 @@ export const MACHINES = [
       'For flooded cellars, trenches and ponds. It moves about 200 litres of water a minute and comes with a 15 m hose.',
       'It stops working when the water is about 5 cm deep. The rest comes up with the wet and dry vacuum.',
       'It passes grit up to 10 mm. It is not for sewage, so after a blocked drain the customer needs a drainage company.',
-      'Nobody stands in the water while the pump is plugged in. The plug stays in the dry.',
+      'Nobody goes into a flooded cellar until the electricity there is switched off. Plug the pump into a dry socket somewhere else, through the RCD safety plug, and stay out of the water while it runs.',
     ],
   },
   {
@@ -203,9 +203,9 @@ export const MACHINES = [
     version: 'version 4, May 2026',
     paragraphs: [
       'Cuts concrete, brick and paving slabs up to 100 mm deep.',
-      'Always cut with water. The water bottle comes with it. Dry cutting throws up silica dust, which damages the lungs.',
+      'Always cut outdoors and with water. The water bottle comes with it. Dry cutting throws up silica dust, which damages the lungs.',
       'The person cutting wears goggles, ear defenders and an FFP3 mask. We lend the first two and sell the masks.',
-      'Runs on two-stroke fuel, mixed 50:1.',
+      'Runs on two-stroke fuel, mixed 50:1, so use it outdoors only.',
       'A diamond blade is fitted. It is not included in the price, because the customer pays for the wear.',
     ],
   },
@@ -217,7 +217,7 @@ export const MACHINES = [
       'Reaches about 3 m from the ground and cuts branches up to 20 mm thick.',
       'Do not use it within 10 metres of overhead power lines.',
       'Do not use it from a ladder. That is what the long pole is for.',
-      'Runs on two-stroke fuel, mixed 50:1.',
+      'Runs on two-stroke fuel, mixed 50:1, so use it outdoors only.',
     ],
   },
   {

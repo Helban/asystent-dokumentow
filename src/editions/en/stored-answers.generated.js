@@ -9,6 +9,9 @@ export const STORED_ANSWERS = [
       "terms/7",
       "terms/8",
       "terms/9",
+      "delivery/2",
+      "delivery/3",
+      "delivery/4",
       "damage/0",
       "damage/1",
       "damage/2",
@@ -36,12 +39,15 @@ export const STORED_ANSWERS = [
       "emergencies/11",
       "emergencies/12",
       "emergencies/13",
+      "emergencies/14",
+      "emergencies/15",
+      "emergencies/16",
       "sander/0",
       "sander/1",
       "sander/2"
     ],
     "isLastTry": false,
-    "digest": "76b331c6cb660b5512918c826550912789e00cae1d22aa431dbe2f47469e9479",
+    "digest": "1663679f89d3a75e1474dc7dbaa69e1cecd6e5f52587254a0b62a119a23169e4",
     "reply": {
       "outcome": "answered",
       "parts": [
@@ -50,7 +56,7 @@ export const STORED_ANSWERS = [
           "sources": []
         },
         {
-          "text": "The first half hour is free, but after that the charge is 10% of the day rate for each hour or part of an hour, counted from when the machine was due back",
+          "text": "After the free first half hour, the charge is 10% of the day rate for each hour or part of an hour, counted from when the machine was due back",
           "sources": [
             {
               "document": "terms",
@@ -59,7 +65,7 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", and the floor sander and edger is ",
+          "text": ", and the sander is ",
           "sources": []
         },
         {
@@ -72,7 +78,7 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", so the sum is 2 hours × £6 = £12.",
+          "text": ", so 2 hours × £6 = £12.",
           "sources": []
         }
       ],
@@ -80,8 +86,10 @@ export const STORED_ANSWERS = [
     }
   },
   {
-    "question": "Someone wants the breaker to dig up a kitchen floor at home. What else do they need?",
+    "question": "Someone is hiring the breaker for a kitchen floor at home. What has to go out with it?",
     "passages": [
+      "damage/0",
+      "damage/1",
       "till/2",
       "till/3",
       "till/4",
@@ -99,6 +107,9 @@ export const STORED_ANSWERS = [
       "emergencies/11",
       "emergencies/12",
       "emergencies/13",
+      "emergencies/14",
+      "emergencies/15",
+      "emergencies/16",
       "breaker/0",
       "breaker/1",
       "breaker/2",
@@ -107,24 +118,23 @@ export const STORED_ANSWERS = [
       "sander/0",
       "sander/1",
       "sander/2",
+      "sander/3",
+      "sander/4",
       "scissor-lift/0",
       "scissor-lift/1",
-      "scissor-lift/2",
-      "rotavator/0",
-      "rotavator/1",
-      "rotavator/2"
+      "scissor-lift/2"
     ],
     "isLastTry": false,
-    "digest": "3c9f214d209b8e5825e8404edc3e3c611891e4e9aca4a935a440af0c30ff1d7e",
+    "digest": "3cccc8da90af472f9fa31be34d8b41e080158894f7c46509d0747e29316b0469",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "They also need the site transformer, which is hired separately.\n\nThe breaker ",
+          "text": "A site transformer has to go out as well. ",
           "sources": []
         },
         {
-          "text": "works on 110 V only",
+          "text": "The breaker works on 110 V only, so in a house it needs the transformer, which is hired separately.",
           "sources": [
             {
               "document": "breaker",
@@ -133,34 +143,17 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", while the ",
+          "text": " It ",
           "sources": []
         },
         {
-          "text": "pointed and wide chisels come with it and both have to come back",
+          "text": "comes with one pointed and one wide chisel, goggles and ear defenders, and all of it has to come back.",
           "sources": [
             {
               "document": "breaker",
               "paragraph": 2
             }
           ]
-        },
-        {
-          "text": ". Check that their floor suits it, as it ",
-          "sources": []
-        },
-        {
-          "text": "breaks up concrete floors to a thickness of about 150 mm",
-          "sources": [
-            {
-              "document": "breaker",
-              "paragraph": 1
-            }
-          ]
-        },
-        {
-          "text": ".",
-          "sources": []
         }
       ],
       "handover": null
@@ -178,7 +171,6 @@ export const STORED_ANSWERS = [
       "prices-2026/4",
       "prices-2026/5",
       "prices-2026/6",
-      "prices-2026/7",
       "prices-2026/17",
       "prices-2026/18",
       "prices-2026/19",
@@ -202,29 +194,19 @@ export const STORED_ANSWERS = [
       "emergencies/11",
       "emergencies/12",
       "emergencies/13",
+      "emergencies/14",
+      "emergencies/15",
+      "emergencies/16",
       "generator/0",
       "generator/1"
     ],
     "isLastTry": false,
-    "digest": "7c4af0ad4d14c2a08871a8c88223d6328e269611aeb9fd03946457e7f9dcba17",
+    "digest": "981133a7a38650f1ee27fc679dea722b6582cf8a29b54a7e535b54d52c7f512f",
     "reply": {
       "outcome": "answered",
       "parts": [
         {
-          "text": "The day rate is £42.",
-          "sources": []
-        },
-        {
-          "text": " A contract signed before 6 April 2026 keeps the prices of the old list until the machine comes back",
-          "sources": [
-            {
-              "document": "terms",
-              "paragraph": 10
-            }
-          ]
-        },
-        {
-          "text": ", and that list gives the ",
+          "text": "The day rate is £42.\n\nThe contract was signed before 6 April 2026, so the old list applies, which gives the ",
           "sources": []
         },
         {
@@ -237,8 +219,17 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ".",
+          "text": ". ",
           "sources": []
+        },
+        {
+          "text": "The contract keeps the old list prices until the machine comes back.",
+          "sources": [
+            {
+              "document": "terms",
+              "paragraph": 10
+            }
+          ]
         }
       ],
       "handover": null
@@ -253,6 +244,7 @@ export const STORED_ANSWERS = [
       "delivery/3",
       "delivery/4",
       "delivery/5",
+      "prices-2026/0",
       "prices-2026/1",
       "prices-2026/2",
       "prices-2026/3",
@@ -275,12 +267,15 @@ export const STORED_ANSWERS = [
       "prices-2026/22",
       "prices-2026/23",
       "prices-2026/24",
+      "prices-2026/25",
       "prices-2025/0",
       "prices-2025/1",
       "prices-2025/2",
       "prices-2025/5",
       "prices-2025/6",
       "prices-2025/7",
+      "discounts/0",
+      "discounts/1",
       "emergencies/0",
       "emergencies/1",
       "emergencies/2",
@@ -295,15 +290,18 @@ export const STORED_ANSWERS = [
       "emergencies/11",
       "emergencies/12",
       "emergencies/13",
+      "emergencies/14",
+      "emergencies/15",
+      "emergencies/16",
       "scissor-lift/2",
       "scissor-lift/3"
     ],
     "isLastTry": true,
-    "digest": "7aab7f6386d511b5e8ca29dc0c173fdf00a2897d5239c4f7172ae5ce9b883d50",
+    "digest": "223cbec2cb76832e4246469af2c81cc05c60809764b6bd1b469f787e8c4bb9a5",
     "reply": {
       "outcome": "handedOver",
       "parts": [],
-      "handover": "Do we hire out chainsaws, and if so, what is the weekend charge for one?"
+      "handover": "Do we hire out chainsaws, and if so, what is the weekend rate for one?"
     }
   },
   {
@@ -324,16 +322,15 @@ export const STORED_ANSWERS = [
       "payment/2",
       "payment/3",
       "payment/4",
-      "customer-data/1",
-      "customer-data/2",
-      "customer-data/3",
       "prices-2026/1",
       "prices-2026/2",
       "prices-2026/3",
-      "till/0",
-      "till/1",
+      "discounts/0",
+      "discounts/1",
       "till/3",
       "till/4",
+      "first-week/0",
+      "first-week/1",
       "phone/2",
       "phone/3",
       "emergencies/0",
@@ -349,15 +346,21 @@ export const STORED_ANSWERS = [
       "emergencies/10",
       "emergencies/11",
       "emergencies/12",
-      "emergencies/13"
+      "emergencies/13",
+      "emergencies/14",
+      "emergencies/15",
+      "emergencies/16",
+      "dryer/0",
+      "dryer/1",
+      "dryer/2"
     ],
     "isLastTry": true,
-    "digest": "9541d2437041bd3e336e1daf68a0125634394aba551e409c734cf89042b4c2f7",
+    "digest": "fdef31e098501b92ff89d5a176f3e8b6df902a7201adec9d2e06eb937b5dca5d",
     "reply": {
       "outcome": "handedOver",
       "parts": [
         {
-          "text": "The counter is open Monday to Friday from 7:30am to 5pm and on Saturday from 8am to noon, and closed on Sunday",
+          "text": "The counter is open Monday to Friday from 7:30am to 5pm and on Saturday from 8am to noon",
           "sources": [
             {
               "document": "bookings",
@@ -366,7 +369,7 @@ export const STORED_ANSWERS = [
           ]
         },
         {
-          "text": ", but these are the normal weekly hours, not a bank holiday rule.",
+          "text": ", but these are the regular weekly hours, not special bank holiday times.",
           "sources": []
         }
       ],

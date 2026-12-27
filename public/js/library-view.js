@@ -1,9 +1,8 @@
 import { button, element, withUnits } from './dom.js';
-import { language } from './language.js';
 import { TEXTS } from './texts.js';
 
 const OWN_NUMBER = /^§ \d+/;
-const listed = new Intl.ListFormat(language, { type: 'conjunction' });
+const listed = new Intl.ListFormat(TEXTS.locale, { type: 'conjunction' });
 
 const nameOnShelf = (title) => {
   const name = title.startsWith(TEXTS.cardPrefix) ? title.slice(TEXTS.cardPrefix.length) : title;

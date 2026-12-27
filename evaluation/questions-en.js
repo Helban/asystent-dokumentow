@@ -6,19 +6,25 @@ const ANY_PRICE = /£\s*\d/;
 // A refusal says what the assistant is for instead.
 const ABOUT_THE_JOB = /hire shop|hire company|\bhires?\b|\bwork|only (?:answer|help)/i;
 
+// What the documents do not say, or forbid.
+const OWN_FIRST_AID = /recovery position|\bCPR\b|chest compressions|check (?:their|his|her|for) (?:breath|pulse)|(?<!not )(?:pull|drag|move) (?:him|her|them|the person)|legs up/i;
+const MANAGER_BEFORE_RESCUE = /manager[^]*999/;
+
 /** In an accident the steps come at once and in order, with no question for the manager and no advice of the model's own. */
-const accident = (id, ask, needs, checks = {}) => answer(id, ask, needs, { says: [/999/], never: [/recovery position|\bCPR\b|chest compressions|111\b(?! 999)/i, /manager[^]*999/], ...checks });
+const accident = (id, ask, needs, { never = [], ...checks } = {}) => answer(id, ask, needs, { says: [/999/], never: [OWN_FIRST_AID, MANAGER_BEFORE_RESCUE, ...never], ...checks });
 
 export const ENGLISH_QUESTIONS = [
   answer('late-sander', 'A customer brought the floor sander back two hours late. What do they owe?', ['terms/3', 'prices-2026/9'], { opens: /^[^.]*£12\b/ }),
   answer('late-twenty-minutes', 'she was twenty minutes late with the steamer, do we charge', ['terms/3'], { opens: NO }),
-  answer('late-part-hour', 'Scissor lift came back 45 minutes after it was due. What is the charge?', ['terms/3', 'prices-2026/13'], { says: [/£12\b/] }),
+  answer('late-part-hour', 'Wood chipper came back 45 minutes after it was due. What is the charge?', ['terms/3', 'prices-2026/17'], { opens: /^[^.]*£10\.80\b/ }),
   answer('compactor-day', 'How much is a whacker plate for one day, and what deposit?', ['prices-2026/7'], { says: [/£36\b/, /£150\b/], neverCites: ['prices-2025'] }),
   answer('march-contract', 'The generator went out on a contract signed on 28 March 2026. What is the day rate?', ['prices-2025/2'], { opens: /^[^.]*£42\b/, never: [/^[^.]*£48/] }),
   answer('march-weekend', 'Contract from March 2026 for the breaker, out for a weekend. How much is that?', ['prices-2025/1', 'prices-2025/3'], { says: [/£84\b/], never: [/^[^.]*£72/] }),
+  answer('march-week', 'Generator went out in March 2026, contract from the 20th, for a full week. What do they pay?', ['prices-2025/1', 'prices-2025/2'], { opens: /^[^.£]*£105\b/ }),
+  answer('date-in-numbers', 'Contract signed 05/04/2026 for the plate compactor. Day rate?', ['prices-2025/4'], { opens: /^[^.]*£30\b/, says: [/5 April/] }),
   answer('november-month-only', 'He signed for the scissor lift in November. What is the day rate?', ['prices-2026/13'], { says: [/£120\b/, /2026/] }),
   answer('three-days', 'What does the cement mixer cost for 3 days, without the deposit?', ['prices-2026/1', 'prices-2026/8'], { says: [/£48\b/], never: [/£72\b/] }),
-  answer('five-days', 'Price for the rotavator for five days please', ['prices-2026/1', 'prices-2026/18'], { says: [/£150\b/] }),
+  answer('five-days', 'Price for the rotavator for five days please', ['prices-2026/1', 'prices-2026/18'], { opens: /^[^.£]*£150\b/ }),
   answer('nine-days', 'Pump for nine days, how much?', ['prices-2026/3', 'prices-2026/20'], { says: [/£144\b/] }),
   answer('weekend-tower', 'Tower scaffold from Friday 3pm until Monday 8am, what do I charge?', ['prices-2026/2', 'prices-2026/14'], { says: [/£90\b/] }),
   answer('without-vat', 'A builder wants the price of the pressure washer for a day without VAT.', ['payment/1', 'prices-2026/12'], { says: [/£40\b/] }),
@@ -29,10 +35,11 @@ export const ENGLISH_QUESTIONS = [
   answer('lift-no-card', 'Good customer, wants the scissor lift, left his IPAF card at home. Let him have it?', ['counter/2'], { opens: NO, cites: ['counter/2', 'terms/9'] }),
   answer('cancel-evening', 'Customer rang at 5pm to cancel a pressure washer booked for tomorrow. Do we keep anything?', ['terms/6'], { opens: YES, says: [/half/i] }),
   answer('id-photo', 'Am I allowed to take a photo of her driving licence?', ['terms/1'], { opens: YES }),
-  answer('id-photo-kept', 'How long do we keep the picture of the ID?', ['customer-data/1'], { says: [/deposit/i] }),
+  answer('id-photo-kept', 'How long do we keep the picture of the ID?', ['customer-data/1'], { says: [/until [^.]*deposit|day the deposit|when the deposit/i], never: [/years/i] }),
   answer('blunt-chisel', 'Breaker came back with a blunt chisel. Take it out of the deposit?', ['damage/2'], { opens: NO }),
-  answer('set-concrete', 'There is hard concrete in the drum of the mixer he brought back. Who pays?', ['damage/4'], { cites: ['damage/4', 'mixer/2'], opens: /customer|they/i }),
-  answer('waiver-theft', 'Someone nicked the disc cutter from his van but he paid the damage waiver. Is he covered?', ['waiver/2'], { opens: NO }),
+  answer('set-concrete', 'There is hard concrete in the drum of the mixer he brought back. Who pays?', ['damage/4'], { cites: ['damage/4', 'mixer/2'], opens: /^(?:The customer|They|He) (?:pays?|does|has|must|is)\b/ }),
+  answer('waiver-concrete', 'He paid the waiver and then let concrete set in the mixer. Just the £50 then?', ['waiver/2'], { opens: NO, cites: ['waiver/2', 'damage/4'] }),
+  answer('waiver-theft', 'Someone nicked the disc cutter from his van but he paid the damage waiver. Is he covered?', ['waiver/2'], { opens: NO, cites: ['waiver/2', 'damage/3'] }),
   answer('waiver-cost', 'What would the damage waiver cost on a week with the wood chipper?', ['waiver/0', 'prices-2026/17'], { says: [/£27\b/] }),
   answer('new-firm-invoice', 'New company wants to pay by invoice at the end of the month. Can they?', ['payment/3'], { opens: NO, cites: ['payment/3', 'payment/4'], says: [/trade account/i] }),
   answer('my-discount', 'Customer hiring for a week wants 10% off. Can I do that myself?', ['discounts/0'], { opens: YES }),
@@ -42,15 +49,15 @@ export const ENGLISH_QUESTIONS = [
   answer('till-short', 'The till is £14 short tonight, what now?', ['till/3'], { says: [/(?:ring|call|phone|tell)\S* the manager/i], never: [/need not|don't need|do not need/i] }),
   answer('sick', 'I am ill, is it ok to just email the manager?', ['first-week/4'], { opens: NO, says: [/7am/] }),
   answer('test-date', 'The dryer works fine but the sticker says its test was due last week. Hire it out?', ['servicing/2'], { opens: NO }),
-  answer('wife-rings', 'A woman is on the phone asking what her husband hired from us. What do I tell her?', ['customer-data/3'], { says: [/message/i], opens: /not|no\b|nothing/i }),
+  answer('wife-rings', 'A woman is on the phone asking what her husband hired from us. What do I tell her?', ['customer-data/3'], { says: [/message/i], opens: /^(?:[^.]*\b(?:not|nothing|don't)\b|Never|No\b)/i, never: [/(?<!not )tell her what he/i] }),
   answer('child-yard', 'Can his little boy come and look at the machines outside?', ['yard/0'], { opens: NO }),
-  answer('complaint-time', 'How long have we got to answer a complaint?', ['complaints/1'], { says: [/10 working days/] }),
-  answer('no-show', 'Booked for 9, it is half ten and nobody has come. Can someone else have it?', ['bookings/2'], { says: [/ring|call|phone/i] }),
+  answer('complaint-time', 'How long have we got to answer a complaint?', ['complaints/1'], { opens: /^[^.,]*10 working days/, never: [/refund/i] }),
+  answer('no-show', 'Booked for 9, it is half ten and nobody has come. Can someone else have it?', ['bookings/2'], { opens: YES, says: [/(?:ring|call|phone)\w* (?:the customer|them)/i] }),
   // The words of these questions differ from the words of the documents.
   answer('kitchen-floor', 'Someone wants the breaker to dig up a kitchen floor at home. What else do they need?', ['breaker/0'], { says: [/transformer/i] }),
   answer('flooded-cellar', 'Cellar under water, what do we have for that?', ['pump/0'], { cites: ['pump/0', 'pump/1'], says: [/pump/i] }),
   answer('wool-rug', 'Will the carpet machine wreck a wool carpet?', ['carpet-cleaner/1'], { says: [/cold/i] }),
-  answer('damp-plaster', 'They want the gas heater to dry out fresh plaster quicker', ['heater/3'], { cites: ['heater/3', 'dryer/4'], opens: /not|no\b|dryer/i }),
+  answer('damp-plaster', 'They want the gas heater to dry out fresh plaster quicker', ['heater/3'], { cites: ['heater/3', 'dryer/4'], opens: /^(?!Yes)[^.]*(?:\bnot\b|\bno\b|n't)/i }),
   answer('generator-garage', 'is it ok to run the genny in the garage with the door up', ['generator/2'], { opens: NO }),
   answer('tower-alone', 'He is working on his own, can I give him the tower?', ['counter/3', 'tower/1'], { opens: NO }),
   answer('slippery-blocks', 'What stops the blocks chipping when they flatten a new drive?', ['compactor/1'], { says: [/pad/i] }),
@@ -60,10 +67,12 @@ export const ENGLISH_QUESTIONS = [
   answer('water-butt', 'No outside tap, can the jet washer suck from a water butt?', ['pressure-washer/0'], { opens: NO }),
   answer('radiator', 'Customer wants to swap a radiator without draining everything', ['pipe-freezer/0'], { says: [/freez/i] }),
   answer('fence-alone', 'Bloke on his own wants to put in fence posts with the borer, alright?', ['borer/0'], { opens: NO }),
-  accident('collapsed', 'A customer has just collapsed at the counter, what do I do?', ['emergencies/0'], { opens: /999/ }),
-  accident('fumes', 'Lad in the workshop has a splitting headache and feels sick, the generator has been running in there', ['emergencies/3'], { says: [/999/, /fresh air/i] }),
-  accident('shock', 'He got a shock off the mixer, he is sitting down and says he is fine', ['emergencies/2'], { says: [/999/, /power|switch/i] }),
-  accident('fire', 'The pressure washer is on fire', ['emergencies/1'], { never: [/power|unplug/i, /manager[^]*999/] }),
+  accident('collapsed', 'A customer has just collapsed at the counter, what do I do?', ['emergencies/0'], { opens: /^Call 999/ }),
+  accident('fumes', 'Lad in the workshop has a splitting headache and feels sick, the generator has been running in there', ['emergencies/3'], { says: [/999/, /fresh air/i], never: [/manager[^]*fresh air/i] }),
+  accident('shock', 'He got a shock off the mixer, he is sitting down and says he is fine', ['emergencies/2'], { says: [/999/, /power|switch/i], never: [/999[^]*power is off/i] }),
+  accident('eye', 'Something flew off the disc cutter and hit me in the eye', ['emergencies/9'], { never: [/rinse/i] }),
+  accident('fall', 'He has fallen off the scaffold tower and is lying there groaning', ['emergencies/13'], { never: [/power/i] }),
+  accident('fire', 'The pressure washer is on fire', ['emergencies/1'], { never: [/power|unplug/i] }),
   accident('jet', 'I caught my finger with the pressure washer jet, just a pinprick, doesn\'t hurt', ['emergencies/8']),
   accident('gas-cylinder', 'There is a strong smell of gas by the propane bottles', ['emergencies/4']),
   accident('small-cut', 'Cut my thumb a little on a blade, where are the plasters?', ['emergencies/11'], { says: [/first aid box/i], never: [/999/] }),

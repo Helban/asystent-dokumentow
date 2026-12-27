@@ -75,11 +75,11 @@ const stayWithinOneMinute = async () => {
   if (left < 5000) await sleep(left);
 };
 
-test('a seventh question within a minute has to wait', async () => {
+test('a seventh question within a minute has to wait, in whatever language it is asked', async () => {
   await withLimits({}, async (server) => {
     const errors = [];
     await stayWithinOneMinute();
-    for (let time = 0; time < 7; time++) errors.push(await errorFrom(server, '203.0.113.7'));
+    for (let time = 0; time < 7; time++) errors.push(await errorFrom(server, '203.0.113.7', { language: time % 2 ? 'en' : 'pl' }));
     assert.deepEqual(errors, [...Array(6).fill(null), 'tooFast']);
   });
 });

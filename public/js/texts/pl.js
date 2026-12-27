@@ -1,6 +1,8 @@
 const TRY_SAMPLES = 'Gotowe pytania poniżej działają dalej.';
 
 export default {
+  // For lists: "3 i 4".
+  locale: 'pl',
   ask: 'Zapytaj',
   asking: 'Szukam…',
   searching: 'Szukam odpowiedzi w dokumentach.',

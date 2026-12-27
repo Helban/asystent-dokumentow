@@ -1,6 +1,8 @@
 const TRY_SAMPLES = 'The questions below still work.';
 
 export default {
+  // For lists: "3, 4 and 10", where American English would put one more comma.
+  locale: 'en-GB',
   ask: 'Ask',
   asking: 'Searching…',
   searching: 'Searching the documents.',
@@ -21,7 +23,7 @@ export default {
   // On its shelf every card would begin with the same words.
   cardPrefix: 'Machine card: ',
   // What a number is kept on one line with.
-  units: ['m²', 'km', 'cm', 'mm', 'kg', 'kW', 'kVA', 'm', 'V', 'amp', 'bar', 'litre', 'litres', 'miles'],
+  units: ['m²', 'cm', 'mm', 'kg', 'kW', 'kVA', 'm', 'metres', 'V', 'amp', 'bar', 'litres?', 'miles?'],
   /** What to tell the visitor about each code the server may answer with. */
   errors: {
     emptyQuestion: 'Type a question first.',

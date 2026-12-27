@@ -34,9 +34,10 @@ test('a word is found in another case and without accents', () => {
 });
 
 test('an English word is found in its other forms, and the words of every question do not count', () => {
-  const FORMS = ['drill drills drilled drilling', 'delivery deliveries delivered', 'mix mixer mixing', 'hire hired hiring', 'sand sander sanding', 'pump pumps pumping', 'late later', 'customer customers customer\'s'];
+  const FORMS = ['drill drills drilled drilling', 'delivery deliveries delivered', 'mix mixer mixing', 'hire hired hiring', 'sand sander sanding', 'pump pumps pumping', 'late later', 'cut cutter cutting', 'chip chipper', 'trim trimmer', 'run running', 'week weekly', 'customer customers customer\'s'];
   for (const forms of FORMS) assert.equal(new Set(englishTermsOf(forms)).size, 1, `${forms}: ${englishTermsOf(forms)}`);
   assert.deepEqual(englishTermsOf('How much is it, and don’t we have the bus?'), ['bus']);
+  assert.deepEqual(englishTermsOf("What is the 'old list'?"), ['old', 'list']);
   assert.deepEqual(englishTermsOf('5kW for £60'), englishTermsOf('5 kW, 60'));
 });
 
@@ -66,10 +67,15 @@ test('the passages come in the order of the documents, each once', () => {
   assert.deepEqual(places, [...new Set(places)].toSorted((a, b) => a - b));
 });
 
-test('the safety rules come with every question, whatever it resembles', () => {
-  const safetyRules = PASSAGES.filter(({ document }) => document === 'plac');
-  const found = findPassages('Ile kosztuje młot?', storedVector('mlot/0'));
-  assert.deepEqual(found.filter(({ document }) => document === 'plac'), safetyRules);
+test('the rules for accidents come with every question, whatever it resembles', () => {
+  const RULES_FOR_ACCIDENTS = { pl: 'plac', en: 'emergencies' };
+  for (const [language, name] of Object.entries(RULES_FOR_ACCIDENTS)) {
+    const { passages, findPassages } = EDITIONS[language];
+    const rules = passages.filter(({ document }) => document === name);
+    const found = findPassages('zzz', Array(VECTORS_OF[language].DIMENSIONS).fill(1));
+    assert.ok(rules.length > 0);
+    assert.deepEqual(found.filter(({ document }) => document === name), rules);
+  }
 });
 
 test('what stands for a passage in the search says which document it is from', () => {

@@ -33,9 +33,11 @@ test('each page names itself and the other one the way search engines expect', (
   for (const [language, html] of Object.entries(PAGES)) {
     assert.match(html, new RegExp(`<html lang="${language}">`));
     assert.ok(html.includes(`<link rel="canonical" href="${HOST}${PATHS[language]}">`));
-    assert.ok(sitemap.includes(`<loc>${HOST}${PATHS[language]}</loc>`));
+    assert.ok(html.includes(`<meta property="og:url" content="${HOST}${PATHS[language]}">`));
+    const entry = sitemap.split('<url>').find((part) => part.includes(`<loc>${HOST}${PATHS[language]}</loc>`));
     for (const [hreflang, path] of [...Object.entries(PATHS), ['x-default', '/en/']]) {
       assert.ok(html.includes(`<link rel="alternate" hreflang="${hreflang}" href="${HOST}${path}">`), `${language}: ${hreflang}`);
+      assert.ok(entry.includes(`hreflang="${hreflang}" href="${HOST}${path}"/>`), `sitemap, ${language}: ${hreflang}`);
     }
     const [, description] = html.match(/<meta name="description" content="([^"]+)">/);
     const [, title] = html.match(/<title>(.+)<\/title>/);

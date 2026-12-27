@@ -84,6 +84,24 @@ test('a question without an answer shows the nearest rule and what to ask the ma
   assert.equal(await page.locator('#sheet h2').innerText(), 'Opening hours and bookings');
 });
 
+test('three places are listed the British way, and an amount stays on one line with its unit', async () => {
+  await sample(1).click();
+  await page.locator('.sources').waitFor();
+  assert.doesNotMatch(await page.locator('.sources').innerText(), /, and \d/);
+  await page.getByRole('button', { name: 'All documents' }).click();
+  await page.getByRole('button', { name: 'Petrol generator 3 kVA', exact: true }).click();
+  assert.match(await page.locator('#sheet').innerText(), /5\u00a0metres/);
+});
+
+test('the first sentence alone stands out before a pound sign and before a quotation', async () => {
+  for (const [text, first] of [['They owe £12. £6 an hour, twice.', 'They owe £12.'], ['No, keep it. "Late returns" says so.', 'No, keep it.']]) {
+    standIns.replies.anthropic = replyCiting('Late returns:', text);
+    await askOwn();
+    await page.getByText(first).waitFor();
+    assert.equal(await page.locator('.reply strong').innerText(), first);
+  }
+});
+
 test('the shelf of machines names them without the words they all begin with', async () => {
   await page.getByRole('button', { name: 'Submersible pump', exact: true }).click();
   assert.equal(await page.locator('#sheet h2').innerText(), 'Machine card: submersible pump');
